@@ -42,6 +42,15 @@ public record Personaje(String slug, String nombre, String alias, String descrip
 	}
 
 	/**
+	 * Valor numérico del precio referencial en Soles, usado como criterio de
+	 * ordenación en el catálogo sin añadir campos nuevos al registro.
+	 */
+	public int precioNumerico() {
+		String digitos = precioReferencial().replaceAll("\\D", "");
+		return digitos.isEmpty() ? 0 : Integer.parseInt(digitos);
+	}
+
+	/**
 	 * Ficha técnica ordenada construida a partir de los campos existentes del
 	 * registro, sin añadir campos nuevos ni modificar la firma del record.
 	 */

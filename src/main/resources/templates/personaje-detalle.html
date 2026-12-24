@@ -54,6 +54,10 @@
 						<span th:each="poder : ${personaje.poderes}" th:text="${poder}">Característica</span>
 					</div>
 					<div class="detalle-acciones">
+						<a class="btn btn-primario btn-grande btn-whatsapp" id="btn-cotizar-whatsapp"
+							th:href="${whatsappCotizacion}"
+							th:aria-label="|Cotizar ${personaje.nombre} / ${personaje.alias} por WhatsApp (se abre en una pestaña nueva)|"
+							target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
 						<button class="btn btn-fantasma btn-grande" id="btn-compartir" type="button"
 							aria-describedby="estado-compartir">Compartir modelo</button>
 						<p class="sr-only" id="estado-compartir" role="status" aria-live="polite"></p>

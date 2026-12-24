@@ -1,5 +1,7 @@
 package com.example.javatesting.personaje;
 
+import com.example.javatesting.configuracion.WhatsappConfiguracion;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,8 +15,11 @@ public class PersonajeController {
 
 	private final PersonajeService service;
 
-	public PersonajeController(PersonajeService service) {
+	private final WhatsappConfiguracion whatsapp;
+
+	public PersonajeController(PersonajeService service, WhatsappConfiguracion whatsapp) {
 		this.service = service;
+		this.whatsapp = whatsapp;
 	}
 
 	@GetMapping
@@ -36,6 +41,8 @@ public class PersonajeController {
 		Personaje personaje = service.buscarPorSlug(slug);
 		model.addAttribute("personaje", personaje);
 		model.addAttribute("relacionados", service.obtenerRelacionados(slug, 2));
+		model.addAttribute("whatsappCotizacion",
+				whatsapp.enlaceCotizacion(personaje.nombre(), personaje.precioReferencial()));
 		return "personaje-detalle";
 	}
 

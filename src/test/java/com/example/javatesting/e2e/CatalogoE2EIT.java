@@ -4,6 +4,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.Comparator;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.JavascriptExecutor;
@@ -106,6 +111,63 @@ class CatalogoE2EIT extends E2EBase {
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("paginas");
+			throw ex;
+		}
+	}
+
+	@Test
+	void ordenaElCatalogoEnClienteMantieneElConteoYMuestraElBadge2027() {
+		try {
+			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
+			assertEquals(13, catalogo.conteoMostrado());
+			assertEquals(13, catalogo.cantidadCursos());
+			assertTrue(catalogo.badgeDestacadoEnN160());
+
+			catalogo.ordenarPor("menor-precio");
+			List<Integer> menores = catalogo.preciosVisibles();
+			assertEquals(13, catalogo.conteoMostrado());
+			assertEquals(7490, menores.get(0));
+			assertEquals(menores.stream().sorted().toList(), menores);
+
+			catalogo.ordenarPor("mayor-precio");
+			List<Integer> mayores = catalogo.preciosVisibles();
+			assertEquals(13, catalogo.conteoMostrado());
+			assertEquals(15490, mayores.get(0));
+			assertEquals(menores.stream().sorted(Comparator.reverseOrder()).toList(), mayores);
+
+			catalogo.ordenarPor("mayor-cilindrada");
+			List<Integer> cilindradas = catalogo.cilindradasVisibles();
+			assertEquals(13, catalogo.conteoMostrado());
+			assertEquals(373, cilindradas.get(0));
+			assertEquals(cilindradas.stream().sorted(Comparator.reverseOrder()).toList(), cilindradas);
+
+			catalogo.ordenarPor("relevancia");
+			assertEquals(13, catalogo.conteoMostrado());
+			assertEquals(10545, catalogo.preciosVisibles().get(0));
+
+			catalogo.filtrarPorUniverso("N-SERIES");
+			assertEquals(3, catalogo.conteoMostrado());
+			assertEquals(3, catalogo.cantidadCursos());
+		}
+		catch (RuntimeException ex) {
+			guardarDiagnostico("ordenamiento");
+			throw ex;
+		}
+	}
+
+	@Test
+	void elDetalleOfreceCotizarPorWhatsappConModeloYPrecio() {
+		try {
+			PersonajeDetallePage detalle = new PersonajeDetallePage(driver, baseUrl()).abrir("pulsar-n160-fi-2027");
+			String enlace = detalle.enlaceWhatsapp();
+
+			assertTrue(enlace.startsWith("https://wa.me/51999999999?text="));
+			String mensaje = URLDecoder.decode(enlace.substring(enlace.indexOf("?text=") + 6), StandardCharsets.UTF_8);
+			assertTrue(mensaje.contains("Bajaj Pulsar N160 FI 2027"));
+			assertTrue(mensaje.contains("S/ 10,545"));
+		}
+		catch (RuntimeException ex) {
+			guardarDiagnostico("whatsapp");
 			throw ex;
 		}
 	}

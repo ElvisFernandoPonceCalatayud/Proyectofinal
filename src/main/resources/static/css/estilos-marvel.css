@@ -4807,5 +4807,96 @@ a:hover { color: var(--marvel-red-bright); }
 }
 
 /* =========================================================
+   v3: ordenamiento ligero, badge 2027 y cotización WhatsApp
+   ========================================================= */
+
+.catalogo-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.catalogo-orden-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.catalogo-orden-grupo label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marvel-gray-700);
+}
+
+.catalogo-orden {
+  appearance: none;
+  max-width: 100%;
+  min-width: 190px;
+  padding: 0.6rem 2.2rem 0.6rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--marvel-gray-900);
+  background-color: var(--marvel-white);
+  background-image: linear-gradient(45deg, transparent 50%, var(--marvel-red) 50%),
+    linear-gradient(135deg, var(--marvel-red) 50%, transparent 50%);
+  background-position: calc(100% - 1.1rem) 50%, calc(100% - 0.7rem) 50%;
+  background-size: 0.4rem 0.4rem, 0.4rem 0.4rem;
+  background-repeat: no-repeat;
+  border: 2px solid var(--marvel-red);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+  cursor: pointer;
+}
+
+.catalogo-orden:focus-visible {
+  outline: 3px solid var(--marvel-red-bright);
+  outline-offset: 2px;
+}
+
+/* Badge rojo destacado para la Bajaj Pulsar N160 FI 2027 */
+.curso-insignia-destacada {
+  background: linear-gradient(180deg, var(--marvel-red-light) 0%, var(--marvel-red-dark) 100%) !important;
+  color: var(--marvel-on-color) !important;
+  border-color: #ff8a8d !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7) !important;
+  box-shadow: 0 0 14px rgba(230, 36, 41, 0.65), 0 3px 0 #000 !important;
+}
+
+/* Botón destacado de cotización por WhatsApp */
+.btn-whatsapp {
+  border-color: #25d366;
+  box-shadow: 0 0 0 1px rgba(37, 211, 102, 0.35), var(--shadow-panel), var(--shadow-glow-red);
+}
+
+.btn-whatsapp::after {
+  content: '';
+  position: relative;
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.9);
+}
+
+.btn-whatsapp:hover {
+  border-color: #75e39b;
+  box-shadow: 0 0 0 1px rgba(37, 211, 102, 0.6), var(--shadow-panel-hover), var(--shadow-glow-red);
+}
+
+@media (max-width: 900px) {
+  .catalogo-controles { justify-content: space-between; width: 100%; }
+  .catalogo-orden { flex: 1 1 190px; }
+}
+
+/* =========================================================
    Fin del tema Marvel
    ========================================================= */

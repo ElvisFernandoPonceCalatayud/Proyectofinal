@@ -63,6 +63,16 @@ class CatalogoIntegracionTest {
 		assertTrue(html.contains("motos encontradas"));
 		assertTrue(html.contains("id=\"busqueda-catalogo\""));
 		assertTrue(html.contains("placeholder=\"Buscar modelo, cilindrada o categoría...\""));
+		assertTrue(html.contains("id=\"ordenar-catalogo\""));
+		assertTrue(html.contains("value=\"relevancia\""));
+		assertTrue(html.contains("value=\"menor-precio\""));
+		assertTrue(html.contains("value=\"mayor-precio\""));
+		assertTrue(html.contains("value=\"mayor-cilindrada\""));
+		assertTrue(html.contains("id=\"grid-catalogo\""));
+		assertTrue(html.contains("data-precio=\"10545\""));
+		assertTrue(html.contains("data-cilindrada=\"165\""));
+		assertTrue(html.contains("curso-insignia-destacada"));
+		assertTrue(html.contains(">NUEVO 2027</span>"));
 	}
 
 	@Test
@@ -164,6 +174,11 @@ class CatalogoIntegracionTest {
 		assertTrue(html.contains("/images/n160-fi.png"));
 		assertTrue(html.contains("this.src='/images/moto-default.svg'"));
 		assertTrue(html.contains("id=\"btn-compartir\""));
+		assertTrue(html.contains("id=\"btn-cotizar-whatsapp\""));
+		assertTrue(html.contains("Cotizar por WhatsApp"));
+		assertTrue(html.contains("https://wa.me/51999999999?text="));
+		assertTrue(html.contains("Bajaj+Pulsar+N160+FI+2027"));
+		assertTrue(html.contains("10%2C545"));
 		assertTrue(html.contains("id=\"titulo-relacionados\""));
 		assertTrue(html.contains("id=\"personaje-pulsar-150-fi\""));
 		assertTrue(html.contains("id=\"personaje-pulsar-n125\""));

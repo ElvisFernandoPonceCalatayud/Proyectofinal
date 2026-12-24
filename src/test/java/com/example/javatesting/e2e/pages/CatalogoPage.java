@@ -1,8 +1,11 @@
 package com.example.javatesting.e2e.pages;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 
 /**
  * Catálogo de motos: búsqueda por texto, filtros por categoría y apertura de una ficha.
@@ -84,6 +87,37 @@ public class CatalogoPage extends PaginaBase {
 
 	public boolean sinResultados() {
 		return espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("sin-resultados"))).isDisplayed();
+	}
+
+	public CatalogoPage ordenarPor(String opcion) {
+		Select selector = new Select(espera.until(ExpectedConditions.visibilityOfElementLocated(By.id("ordenar-catalogo"))));
+		selector.selectByValue(opcion);
+		esperarConteoEstable();
+		return this;
+	}
+
+	public int conteoMostrado() {
+		return Integer.parseInt(espera.until(ExpectedConditions.visibilityOfElementLocated(RESULTADO)).getText());
+	}
+
+	public List<Integer> preciosVisibles() {
+		return atributosNumericos("data-precio");
+	}
+
+	public List<Integer> cilindradasVisibles() {
+		return atributosNumericos("data-cilindrada");
+	}
+
+	private List<Integer> atributosNumericos(String atributo) {
+		return driver.findElements(By.cssSelector("#grid-catalogo .curso-card"))
+			.stream()
+			.map(tarjeta -> Integer.parseInt(tarjeta.getAttribute(atributo)))
+			.toList();
+	}
+
+	public boolean badgeDestacadoEnN160() {
+		return !driver.findElements(By.cssSelector(
+				"#grid-catalogo .curso-card[data-slug='pulsar-n160-fi-2027'] .curso-insignia-destacada")).isEmpty();
 	}
 
 }

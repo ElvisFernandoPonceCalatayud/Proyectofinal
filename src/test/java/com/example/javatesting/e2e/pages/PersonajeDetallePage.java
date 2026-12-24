@@ -51,6 +51,11 @@ public class PersonajeDetallePage extends PaginaBase {
 		click(By.id("btn-compartir"));
 	}
 
+	public String enlaceWhatsapp() {
+		return espera.until(ExpectedConditions.presenceOfElementLocated(By.id("btn-cotizar-whatsapp")))
+			.getAttribute("href");
+	}
+
 	private List<WebElement> arcos() {
 		return espera.until(ExpectedConditions.presenceOfAllElementsLocatedBy(ARCOS));
 	}

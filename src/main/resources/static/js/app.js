@@ -169,6 +169,58 @@
 		actualizarContador();
 	}
 
+	// Ordenamiento ligero en cliente sobre las tarjetas ya renderizadas (sin tocar la API).
+	const grillaCatalogo = document.getElementById('grid-catalogo');
+	const ordenarCatalogo = document.getElementById('ordenar-catalogo');
+	const conteoResultados = document.getElementById('conteo-resultados');
+
+	const sincronizarConteo = () => {
+		if (!conteoResultados) {
+			return;
+		}
+		const total = grillaCatalogo ? grillaCatalogo.querySelectorAll('.curso-card').length : 0;
+		const cifra = conteoResultados.querySelector('strong');
+		const etiqueta = conteoResultados.querySelector('span');
+		if (cifra) {
+			cifra.textContent = String(total);
+		}
+		if (etiqueta) {
+			etiqueta.textContent = total === 1 ? 'moto encontrada' : 'motos encontradas';
+		}
+	};
+
+	if (grillaCatalogo && ordenarCatalogo) {
+		const tarjetas = Array.from(grillaCatalogo.querySelectorAll('.curso-card'));
+		tarjetas.forEach((tarjeta, indice) => {
+			tarjeta.dataset.ordenOriginal = String(indice);
+		});
+
+		const numero = (tarjeta, clave) => Number(tarjeta.dataset[clave] || 0);
+		const porOrdenOriginal = (a, b) => numero(a, 'ordenOriginal') - numero(b, 'ordenOriginal');
+
+		const aplicarOrden = () => {
+			const opcion = ordenarCatalogo.value;
+			const ordenadas = [...tarjetas];
+			if (opcion === 'menor-precio') {
+				ordenadas.sort((a, b) => numero(a, 'precio') - numero(b, 'precio') || porOrdenOriginal(a, b));
+			}
+			else if (opcion === 'mayor-precio') {
+				ordenadas.sort((a, b) => numero(b, 'precio') - numero(a, 'precio') || porOrdenOriginal(a, b));
+			}
+			else if (opcion === 'mayor-cilindrada') {
+				ordenadas.sort((a, b) => numero(b, 'cilindrada') - numero(a, 'cilindrada') || porOrdenOriginal(a, b));
+			}
+			else {
+				ordenadas.sort(porOrdenOriginal);
+			}
+			ordenadas.forEach((tarjeta) => grillaCatalogo.appendChild(tarjeta));
+			sincronizarConteo();
+		};
+
+		ordenarCatalogo.addEventListener('change', aplicarOrden);
+	}
+	sincronizarConteo();
+
 	window.requestAnimationFrame(() => {
 		const error = document.getElementById('mensaje-error');
 		if (error && error.offsetParent !== null) {

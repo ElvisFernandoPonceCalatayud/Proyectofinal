@@ -151,6 +151,9 @@ class PersonajeServiceTest {
 		Personaje n160 = service.buscarPorSlug("pulsar-n160-fi-2027");
 
 		assertEquals("S/ 10,545", n160.precioReferencial());
+		assertEquals(10545, n160.precioNumerico());
+		assertEquals(15490, service.buscarPorSlug("pulsar-ns400z").precioNumerico());
+		assertEquals(7490, service.buscarPorSlug("pulsar-125").precioNumerico());
 		assertEquals("S/ 10,545", n160.fichaTecnica().get("Precio referencial"));
 		assertEquals("2027 · NUEVO 2027", n160.fichaTecnica().get("Año / edición"));
 		assertEquals("165 cc", n160.fichaTecnica().get("Cilindrada"));

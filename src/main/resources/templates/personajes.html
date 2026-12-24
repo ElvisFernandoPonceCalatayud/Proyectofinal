@@ -56,7 +56,7 @@
 			<div class="catalogo-cabecera">
 				<div>
 					<h2 id="titulo-resultados" class="sr-only">Resultados</h2>
-					<p class="resultado" role="status" aria-live="polite">
+					<p class="resultado" id="conteo-resultados" role="status" aria-live="polite">
 						<strong th:text="${#lists.size(personajes)}">13</strong>
 						<span th:text="${#lists.size(personajes) == 1} ? 'moto encontrada' : 'motos encontradas'">motos encontradas</span>
 					</p>
@@ -68,10 +68,21 @@
 						<a th:href="@{/personajes}" aria-label="Limpiar filtros y ver todos los modelos">Limpiar filtros</a>
 					</p>
 				</div>
-				<a class="enlace-ver" th:href="@{/ruta}">Ver categorías y modelos →</a>
+				<div class="catalogo-controles">
+					<div class="catalogo-orden-grupo">
+						<label for="ordenar-catalogo">Ordenar por</label>
+						<select id="ordenar-catalogo" class="catalogo-orden" aria-label="Ordenar resultados del catálogo">
+							<option value="relevancia" selected>Relevancia</option>
+							<option value="menor-precio">Menor precio</option>
+							<option value="mayor-precio">Mayor precio</option>
+							<option value="mayor-cilindrada">Mayor cilindrada</option>
+						</select>
+					</div>
+					<a class="enlace-ver" th:href="@{/ruta}">Ver categorías y modelos →</a>
+				</div>
 			</div>
 
-			<div class="grid-cursos" th:if="${!#lists.isEmpty(personajes)}">
+			<div class="grid-cursos" id="grid-catalogo" th:if="${!#lists.isEmpty(personajes)}">
 				<th:block th:each="personaje : ${personajes}">
 					<article th:replace="~{fragmentos/personaje-card :: tarjeta(${personaje})}"></article>
 				</th:block>

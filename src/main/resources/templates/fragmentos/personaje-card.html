@@ -3,9 +3,15 @@
 <body>
 
 <article class="curso-card" th:fragment="tarjeta(personaje)"
-	th:attr="aria-labelledby=|titulo-personaje-${personaje.slug}|">
+	th:attr="aria-labelledby=|titulo-personaje-${personaje.slug}|"
+	th:data-slug="${personaje.slug}"
+	th:data-precio="${personaje.precioNumerico()}"
+	th:data-cilindrada="${personaje.apariciones}">
 	<div class="curso-miniatura" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
-		<span class="curso-insignia" th:if="${!#strings.isEmpty(personaje.rareza)}" th:text="${personaje.rareza}">NUEVO 2027</span>
+		<span class="curso-insignia"
+			th:classappend="${personaje.slug == 'pulsar-n160-fi-2027'} ? 'curso-insignia-destacada'"
+			th:if="${!#strings.isEmpty(personaje.rareza)}"
+			th:text="${personaje.rareza}">NUEVO 2027</span>
 		<span class="curso-nivel" th:text="${personaje.universo}">Categoría</span>
 		<span class="curso-retrato" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">N</span>
 		<img class="curso-retrato-img" th:src="${personaje.imagenUrl}"
