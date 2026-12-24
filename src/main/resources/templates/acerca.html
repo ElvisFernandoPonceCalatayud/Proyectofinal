@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Acerca de Marvel Catalog', 'Marvel Catalog: el catálogo definitivo de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas. Proyecto educativo Java Testing con Spring Boot, Thymeleaf y 95 pruebas automatizadas.')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('acerca')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+	<section class="pagina-hero" aria-labelledby="titulo-acerca">
+		<div class="pagina-hero-interna">
+			<nav class="migas migas-claras" aria-label="Ruta de navegación">
+				<a th:href="@{/}">Inicio</a>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page">Acerca</span>
+			</nav>
+			<p class="seccion-etiqueta">El proyecto</p>
+			<h1 id="titulo-acerca">Acerca de Marvel Catalog</h1>
+			<p class="pagina-hero-texto">
+				Un catálogo de personajes Marvel construido como proyecto educativo de testing en Java.
+				18 personajes, 6 universos, 12+ arcos argumentales y 95 pruebas automatizadas.
+			</p>
+		</div>
+	</section>
+
+	<section class="acerca" aria-labelledby="titulo-mision">
+		<div class="acerca-interna">
+			<div class="acerca-texto">
+				<p class="seccion-etiqueta">Nuestra misión</p>
+				<h2 id="titulo-mision">El dominio perfecto para aprender testing</h2>
+				<p>
+					Marvel Catalog nace como proyecto formativo: un dominio rico (personajes, poderes, arcos, equipos, universos)
+					que permite demostrar patrones reales de testing —unitario, integración, E2E, BDD— con datos que importan.
+				</p>
+				<p>
+					Cada ficha es un aggregate root. Cada arco es un value object. Cada universo es un bounded context.
+					El testing no es un extra: es la forma en que validamos que el canon se respeta.
+				</p>
+				<div class="acerca-enlaces">
+					<a class="btn btn-primario" th:href="@{/personajes}">Explorar catálogo</a>
+					<a class="btn btn-fantasma" th:href="@{/ruta}">Ver universos</a>
+				</div>
+			</div>
+
+			<aside class="acerca-datos" aria-label="Estadísticas de Marvel Catalog">
+				<div class="dato">
+					<strong th:text="${estadisticas.totalPersonajes}">18</strong>
+					<span>personajes</span>
+				</div>
+				<div class="dato">
+					<strong th:text="${estadisticas.totalApariciones}">40000+</strong>
+					<span>apariciones totales</span>
+				</div>
+				<div class="dato">
+					<strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.5</strong>
+					<span>popularidad media</span>
+				</div>
+				<div class="dato">
+					<strong>95</strong>
+					<span>pruebas automatizadas</span>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="valores" aria-labelledby="titulo-valores">
+		<div class="valores-interna">
+			<div class="seccion-cabecera">
+				<div>
+					<p class="seccion-etiqueta">Principios de diseño</p>
+					<h2 id="titulo-valores">Tres pilares</h2>
+					<p class="seccion-subtitulo">Lo que guía cada decisión de arquitectura y testing.</p>
+				</div>
+			</div>
+			<div class="valores-grid">
+				<article class="valor-card">
+					<span class="valor-icono" aria-hidden="true">🕷️</span>
+					<h3>Dominio rico, tests expresivos</h3>
+					<p>Personajes, arcos, universos: el lenguaje del negocio dicta los nombres de las pruebas.</p>
+				</article>
+				<article class="valor-card">
+					<span class="valor-icono" aria-hidden="true">🧪</span>
+					<h3>Pirámide de testing real</h3>
+					<p>Unitarias rápidas (servicios), integración (controladores), E2E críticas (flujos de usuario).</p>
+				</article>
+				<article class="valor-card">
+					<span class="valor-icono" aria-hidden="true">🚀</span>
+					<h3>CSS como design system</h3>
+					<p>Variables, tokens, movimiento reducido, alto contraste, impresión. El tema Marvel es mantenible.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="historia" aria-labelledby="titulo-historia">
+		<div class="historia-interna">
+			<div>
+				<p class="seccion-etiqueta">Stack técnico</p>
+				<h2 id="titulo-historia">Tecnologías del proyecto</h2>
+				<p class="historia-texto">Elegidas por robustez, comunidad y curva de aprendizaje para el perfil formativo.</p>
+			</div>
+			<ol class="historia-pasos" aria-label="Capas tecnológicas">
+				<li>
+					<span class="historia-numero">01</span>
+					<div>
+						<strong>Backend</strong>
+						<p>Java 21 · Spring Boot 4.2 · Thymeleaf · Maven Wrapper · H2 (test) / PostgreSQL (prod)</p>
+					</div>
+				</li>
+				<li>
+					<span class="historia-numero">02</span>
+					<div>
+						<strong>Testing</strong>
+						<p>JUnit 5 · Mockito · AssertJ · Spring Boot Test · TestNG (DataProvider) · Selenium 4 · Page Object Model</p>
+					</div>
+				</li>
+				<li>
+					<span class="historia-numero">03</span>
+					<div>
+						<strong>Frontend &amp; CSS</strong>
+						<p>CSS custom properties · Design tokens · Mobile-first · prefers-reduced-motion · print styles · logo SVG local · Google Fonts (Anton, Oswald, Inter, JetBrains Mono)</p>
+					</div>
+				</li>
+				<li>
+					<span class="historia-numero">04</span>
+					<div>
+						<strong>Calidad &amp; CI</strong>
+						<p>GitHub Actions · Maven profiles · Cross-browser (Chrome, Edge, Firefox) · Headless mode · Screenshots on failure</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="stack" aria-labelledby="titulo-stack">
+		<div class="stack-interna">
+			<div>
+				<p class="seccion-etiqueta">Patrones de arquitectura</p>
+				<h2 id="titulo-stack">Aplicados en el código</h2>
+				<p class="seccion-subtitulo">No son teoría: cada uno resuelve un problema real del dominio Marvel.</p>
+			</div>
+			<div class="stack-chips" role="group" aria-label="Patrones aplicados">
+				<span>Aggregate Root (Personaje)</span>
+				<span>Value Object (ArcoArgumental)</span>
+				<span>Repository Pattern (PersonajeService)</span>
+				<span>Page Object Model (E2E)</span>
+				<span>DataProvider (TestNG)</span>
+				<span>Bounded Context (Universos)</span>
+				<span>Domain Events (futuro)</span>
+				<span>CQRS (lectura/escritura)</span>
+				<span>Event Sourcing (futuro)</span>
+				<span>Feature Flags (futuro)</span>
+			</div>
+		</div>
+	</section>
+
+	<section class="cta-final" aria-labelledby="titulo-cta-acerca">
+		<div class="cta-final-interna">
+			<div>
+				<p class="seccion-etiqueta">Código abierto</p>
+				<h2 id="titulo-cta-acerca">El catálogo es tuyo para aprender</h2>
+				<p>Clona el repo, ejecuta las pruebas, añade tu personaje favorito. Todo MIT.</p>
+			</div>
+			<div class="cta-final-acciones">
+				<a class="btn btn-primario btn-grande" href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Colaborar</a>
+			</div>
+		</div>
+	</section>
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "AboutPage",
+		"name": "Acerca de Marvel Catalog",
+		"description": "Marvel Catalog: catálogo de personajes del Universo Marvel como proyecto educativo de testing en Java con Spring Boot, Thymeleaf y 95 pruebas automatizadas.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" },
+		"about": { "@id": "/#organizacion" }
+	}
+	</script>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

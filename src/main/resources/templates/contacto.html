@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Contacto · Marvel Catalog', 'Contacta con Marvel Catalog para sugerir personajes, reportar errores en fichas, proponer arcos argumentales o colaborar con el catálogo.')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('contacto')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+	<section class="pagina-hero" aria-labelledby="titulo-contacto">
+		<div class="pagina-hero-interna">
+			<nav class="migas migas-claras" aria-label="Ruta de navegación">
+				<a th:href="@{/}">Inicio</a>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page">Contacto</span>
+			</nav>
+			<p class="seccion-etiqueta">Contacto</p>
+			<h1 id="titulo-contacto">Hablemos</h1>
+			<p class="pagina-hero-texto">
+				¿Falta tu personaje favorito? ¿Encontraste un error en una ficha? ¿Quieres proponer un arco argumental?
+				Escríbenos y lo revisamos.
+			</p>
+			<ul class="hero-metricas pagina-metricas" aria-label="Compromisos de respuesta">
+				<li><strong>&lt; 24 h</strong><span>respuesta</span></li>
+				<li><strong>100%</strong><span>gratuito</span></li>
+				<li><strong>Comunidad</strong><span>impulsado</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="contacto" aria-labelledby="titulo-formulario">
+		<div class="contacto-interna">
+			<div class="contacto-principal">
+				<p class="seccion-etiqueta">Escríbenos</p>
+				<h2 id="titulo-formulario">Envíanos un mensaje</h2>
+				<p class="contacto-intro" id="contacto-intro">Sugiere personajes, corrige datos, propone arcos o colabora con el catálogo. Cada mensaje lo revisa un fan.</p>
+
+				<div class="alerta exito" id="mensaje-exito" role="status"
+					th:if="${exito}" th:text="${exito}"></div>
+
+				<div class="alerta error" id="mensaje-error" role="alert" tabindex="-1"
+					th:if="${!#lists.isEmpty(errores)}">
+					<strong>Revisa el formulario:</strong>
+					<ul class="errores-lista" aria-label="Errores del formulario">
+						<li th:each="error : ${errores}" th:text="${error}">Error</li>
+					</ul>
+				</div>
+
+				<form class="contacto-form" method="post" th:action="@{/contacto}" id="form-contacto"
+					aria-labelledby="titulo-formulario" aria-describedby="contacto-intro">
+					<div class="campo">
+						<label for="nombre">Nombre</label>
+						<input id="nombre" name="nombre" type="text" maxlength="80" required
+							aria-required="true" enterkeyhint="next"
+							placeholder="Tu nombre" autocomplete="name" th:value="${nombre}">
+					</div>
+
+					<div class="campo">
+						<label for="email">Correo electrónico</label>
+						<input id="email" name="email" type="email" maxlength="120" required
+							aria-required="true" inputmode="email" autocapitalize="none" spellcheck="false"
+							placeholder="tu@correo.com" autocomplete="email" th:value="${email}">
+					</div>
+
+					<div class="campo">
+						<div class="campo-cabecera">
+							<label for="mensaje">Mensaje</label>
+							<span class="campo-ayuda" id="ayuda-mensaje">Mínimo 10 caracteres</span>
+							<span class="campo-contador" id="contador-mensaje" aria-live="polite">0/1000</span>
+						</div>
+						<textarea id="mensaje" name="mensaje" rows="7" maxlength="1000" required aria-required="true"
+							aria-describedby="ayuda-mensaje contador-mensaje"
+							placeholder="¿Qué personaje falta? ¿Qué error encontraste? ¿Qué arco propones? Cuéntanos."
+							th:text="${mensaje}"></textarea>
+					</div>
+
+					<div class="contacto-form-pie">
+						<button id="btn-enviar" type="submit" class="btn btn-primario btn-grande">
+							Enviar mensaje
+						</button>
+						<p>Al enviar, aceptas que te respondamos por correo. Sin spam.</p>
+					</div>
+				</form>
+			</div>
+
+			<aside class="contacto-lateral" aria-label="Información de contacto">
+				<div class="lateral-card">
+					<h3>Datos de contacto</h3>
+					<ul class="contacto-datos">
+						<li>
+							<span aria-hidden="true">✉️</span>
+							<a href="mailto:hola@marvelcatalog.dev">hola@marvelcatalog.dev</a>
+						</li>
+						<li>
+							<span aria-hidden="true">🕘</span>
+							<span>Lunes a viernes, 9:00–18:00</span>
+						</li>
+						<li>
+							<span aria-hidden="true">🌎</span>
+							<span>Respuesta en menos de 24 h</span>
+						</li>
+					</ul>
+				</div>
+
+				<div class="lateral-card">
+					<h3>Preguntas frecuentes</h3>
+					<div class="faq" role="group" aria-label="Preguntas frecuentes">
+						<details>
+							<summary>¿Puedo sugerir un personaje que falte?</summary>
+							<p>¡Por supuesto! El catálogo crece con la comunidad. Indica nombre, alias, poderes y arco principal.</p>
+						</details>
+						<details>
+							<summary>¿Cómo reporto un error en una ficha?</summary>
+							<p>Indica el slug del personaje (ej. spider-man), el campo incorrecto y la fuente canónica (cómic, número, página).</p>
+						</details>
+						<details>
+							<summary>¿Añadís personajes de MCU o solo cómics?</summary>
+							<p>El catálogo base es Marvel 616 (cómics). Las variantes MCU se documentan en la ficha como 'Adaptación MCU'.</p>
+						</details>
+					</div>
+				</div>
+
+				<div class="lateral-card lateral-oscura">
+					<p class="lateral-etiqueta">¿Prefieres explorar?</p>
+					<p>Consulta el catálogo completo y descubre los 18 personajes ya disponibles.</p>
+					<a class="btn btn-claro btn-bloque" th:href="@{/personajes}">Ver personajes</a>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "¿Puedo sugerir un personaje que falte?",
+				"acceptedAnswer": { "@type": "Answer", "text": "¡Por supuesto! El catálogo crece con la comunidad. Indica nombre, alias, poderes y arco principal." }
+			},
+			{
+				"@type": "Question",
+				"name": "¿Cómo reporto un error en una ficha?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Indica el slug del personaje (ej. spider-man), el campo incorrecto y la fuente canónica (cómic, número, página)." }
+			},
+			{
+				"@type": "Question",
+				"name": "¿Añadís personajes de MCU o solo cómics?",
+				"acceptedAnswer": { "@type": "Answer", "text": "El catálogo base es Marvel 616 (cómics). Las variantes MCU se documentan en la ficha como 'Adaptación MCU'." }
+			}
+		]
+	}
+	</script>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ContactPage",
+		"name": "Contacto · Marvel Catalog",
+		"description": "Contacta con Marvel Catalog para sugerir personajes, reportar errores en fichas, proponer arcos argumentales o colaborar.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" },
+		"mainEntity": {
+			"@type": "Organization",
+			"name": "Marvel Catalog",
+			"contactPoint": {
+				"@type": "ContactPoint",
+				"email": "hola@marvelcatalog.dev",
+				"contactType": "customer support",
+				"availableLanguage": "es"
+			}
+		}
+	}
+	</script>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

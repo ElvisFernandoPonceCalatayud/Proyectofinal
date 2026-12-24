@@ -1,0 +1,82 @@
+{
+  "id": "codelab-selenium-ide",
+  "version": "2.0",
+  "name": "CodeLab · Sesión N° 6",
+  "url": "http://localhost:8080",
+  "tests": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "name": "Navegar al catálogo y abrir Java desde cero",
+      "commands": [
+        {
+          "id": "c1",
+          "comment": "Abrir la página de inicio",
+          "command": "open",
+          "target": "/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c2",
+          "comment": "Comprobar el título de la página",
+          "command": "assertTitle",
+          "target": "Inicio · CodeLab",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c3",
+          "comment": "Entrar al catálogo desde la navegación",
+          "command": "click",
+          "target": "linkText=Cursos",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c4",
+          "comment": "Esperar el catálogo",
+          "command": "waitForTitle",
+          "target": "Cursos de programación · CodeLab",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c5",
+          "comment": "Verificar que hay tarjetas de cursos",
+          "command": "assertElementPresent",
+          "target": "css=.curso-card",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c6",
+          "comment": "Abrir el curso de Java",
+          "command": "click",
+          "target": "linkText=Java desde cero",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c7",
+          "comment": "Comprobar el detalle del curso",
+          "command": "waitForTitle",
+          "target": "Java desde cero · CodeLab",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "name": "CodeLab · Sesión N° 6",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": ["11111111-1111-1111-1111-111111111111"]
+    }
+  ],
+  "urls": ["http://localhost:8080"],
+  "plugins": []
+}

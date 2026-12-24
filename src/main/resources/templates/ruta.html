@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Universos y sagas · Marvel Catalog', 'Explora el Multiverso Marvel: Tierra-616, Cósmico, Místico, Mutante, Tecnológico y más. Sagas épicas, eventos crossover y líneas temporales alternativas.')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('ruta')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+	<section class="pagina-hero" aria-labelledby="titulo-ruta">
+		<div class="pagina-hero-interna">
+			<nav class="migas migas-claras" aria-label="Ruta de navegación">
+				<a th:href="@{/}">Inicio</a>
+				<span aria-hidden="true">/</span>
+				<span aria-current="page">Universos</span>
+			</nav>
+			<p class="seccion-etiqueta">El Multiverso Marvel</p>
+			<h1 id="titulo-ruta">Universos y sagas épicas</h1>
+			<p class="pagina-hero-texto">
+				Desde la Tierra-616 hasta el Lejano Futuro. Explora las continuidades, eventos crossover
+				y líneas temporales que definen la historia de Marvel.
+			</p>
+			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del multiverso">
+				<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes catalogados</span></li>
+				<li><strong th:text="${#lists.size(servicio.universos())}">6</strong><span>universos principales</span></li>
+				<li><strong>12+</strong><span>arcos argumentales</span></li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="ruta" aria-labelledby="titulo-universos">
+		<div class="ruta-interna">
+			<div>
+				<div class="ruta-intro">
+					<p class="seccion-etiqueta">Continuidades principales</p>
+					<h2 id="titulo-universos">Los mundos de Marvel</h2>
+					<p>Cada universo tiene su propia historia, héroes y leyes físicas. Aquí están los pilares del Multiverso.</p>
+				</div>
+				<ol class="ruta-fases" aria-label="Universos del Multiverso Marvel">
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">1</span>
+							<div>
+								<p class="seccion-etiqueta">Tierra Principal</p>
+								<h2>Marvel 616 · La continuidad principal</h2>
+							</div>
+						</div>
+						<p>
+							El universo original donde nacieron los Vengadores, los X-Men, los Cuatro Fantásticos
+							y la mayoría de héroes icónicos. Aquí ocurren Civil War, Secret Invasion, Dinastía de M.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Vengadores</span><span>X-Men</span><span>Spider-Man</span><span>Cuatro Fantásticos</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Personajes: Spider-Man, Iron Man, Capitán América, Thor, Hulk, Viuda Negra, Lobezno, Bruja Escarlata</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Marvel 616')}">Explorar 616 →</a>
+						</div>
+					</li>
+
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">2</span>
+							<div>
+								<p class="seccion-etiqueta">Más allá de la Tierra</p>
+								<h2>Cósmico · Guardianes, Inhumanos, Entidades</h2>
+							</div>
+						</div>
+						<p>
+							El lado espacial de Marvel: Imperios Kree/Skrull/Shi'ar, Nova Corps, Guardianes de la Galaxia,
+							Entidades Abstractas (Eternidad, Infinidad, Muerte, Oblivión) y el Tribunal Viviente.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Guardianes</span><span>Inhumanos</span><span>Nova Corps</span><span>Entidades Abstractas</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Personajes: Gamora, Rocket, Groot, Silver Surfer, Thanos, Adam Warlock</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Cosmico')}">Explorar Cósmico →</a>
+						</div>
+					</li>
+
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">3</span>
+							<div>
+								<p class="seccion-etiqueta">Homo Superior</p>
+								<h2>Mutante · Krakoa, X-Men, La Patrulla-X</h2>
+							</div>
+						</div>
+						<p>
+							La nación mutante de Krakoa, la resurrección por Los Cinco, el Consejo Silencioso,
+							la era de Krakoa y la caída. Magneto, Xavier, Apocalipsis, Fénix Oscura.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Krakoa</span><span>X-Men</span><span>Consejo Silencioso</span><span>Fénix</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Personajes: Tormenta, Lobezno, Magneto, Cíclope, Jean Grey, Emma Frost</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Mutante')}">Explorar Mutante →</a>
+						</div>
+					</li>
+
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">4</span>
+							<div>
+								<p class="seccion-etiqueta">Mística y artes ocultas</p>
+								<h2>Místico · Kamar-Taj, Hechiceros, Entidades</h2>
+							</div>
+						</div>
+						<p>
+							El dominio de las artes místicas: Kamar-Taj, el Ojo de Agamotto, la Dimensión Oscura,
+							Entidades (Dormammu, Shuma-Gorath), el Sanctum Sanctorum y el Hechicero Supremo.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Kamar-Taj</span><span>Ojo de Agamotto</span><span>Dimensión Oscura</span><span>Entidades Místicas</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Personajes: Doctor Extraño, Wong, Barón Mordo, Clea, Anciano</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='Mistico')}">Explorar Místico →</a>
+						</div>
+					</li>
+
+					<li class="fase">
+						<div class="fase-cabecera">
+							<span class="fase-numero">5</span>
+							<div>
+								<p class="seccion-etiqueta">Líneas alternativas</p>
+								<h2>What If... y Tierras alternativas</h2>
+							</div>
+						</div>
+						<p>
+							Realidades divergentes: Tierra-1610 (Ultimate), Tierra-199999 (MCU), Tierra-2149 (Marvel Zombies),
+							Tierra-807128 (Old Man Logan). El Multiverso es infinito.
+						</p>
+						<div class="curso-temas fase-temas">
+							<span>Ultimate</span><span>MCU</span><span>Zombies</span><span>Old Man Logan</span>
+						</div>
+						<div class="fase-pie">
+							<span class="fase-duracion">Explora variaciones de tus héroes favoritos</span>
+							<a class="curso-enlace" th:href="@{/personajes}">Ver todos los personajes →</a>
+						</div>
+					</li>
+				</ol>
+			</div>
+
+			<aside class="ruta-cta" aria-labelledby="titulo-cta-ruta">
+				<p class="seccion-etiqueta">Eventos crossover</p>
+				<h2 id="titulo-cta-ruta">Sagas que lo cambiaron todo</h2>
+				<p>Secret Wars, Infinity Gauntlet, Civil War, Dinastía de M, Guerra de los Reinos, Empyre.</p>
+				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/personajes}">Explorar personajes</a>
+				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Sugerir saga</a>
+				<div class="ruta-cta-nota">
+					<strong>Lectura recomendada</strong>
+					<p>Empieza por 'Infinity Gauntlet' (1991) para entender el Cósmico, luego 'Civil War' (2006) para 616.</p>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="ruta-resultados" aria-labelledby="titulo-resultados-ruta">
+		<div class="ruta-resultados-interna">
+			<div>
+				<p class="seccion-etiqueta">Para coleccionistas y lectores</p>
+				<h2 id="titulo-resultados-ruta">Cómo navegar el Multiverso</h2>
+			</div>
+			<div class="ruta-resultados-grid">
+				<div class="resultado-item">
+					<span aria-hidden="true">📚</span>
+					<strong>Orden de lectura</strong>
+					<p>Guías por evento, personaje y universo para no perderte.</p>
+				</div>
+				<div class="resultado-item">
+					<span aria-hidden="true">🔗</span>
+					<strong>Conexiones</strong>
+					<p>Cómo cada arco afecta a otros universos y personajes.</p>
+				</div>
+				<div class="resultado-item">
+					<span aria-hidden="true">🎬</span>
+					<strong>Adaptaciones MCU</strong>
+					<p>Diferencias entre cómics y películas para cada saga.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebPage",
+		"name": "Universos y sagas · Marvel Catalog",
+		"description": "Explora el Multiverso Marvel: Tierra-616, Cósmico, Místico, Mutante, Tecnológico y más. Sagas épicas y eventos crossover.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" }
+	}
+	</script>
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "ItemList",
+		"name": "Universos del Multiverso Marvel",
+		"numberOfItems": 6,
+		"itemListElement": [
+			{ "@type": "ListItem", "position": 1, "name": "Marvel 616 · Continuidad Principal" },
+			{ "@type": "ListItem", "position": 2, "name": "Cósmico · Guardianes y Entidades" },
+			{ "@type": "ListItem", "position": 3, "name": "Mutante · Krakoa y X-Men" },
+			{ "@type": "ListItem", "position": 4, "name": "Tecnológico y Místico · Stark, Wakanda, Kamar-Taj" },
+			{ "@type": "ListItem", "position": 5, "name": "What If... y Tierras Alternativas" },
+			{ "@type": "ListItem", "position": 6, "name": "Eventos Crossover · Secret Wars, Infinity Gauntlet, Civil War" }
+		]
+	}
+	</script>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

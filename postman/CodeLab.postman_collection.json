@@ -1,0 +1,245 @@
+{
+  "info": {
+    "_postman_id": "codelab-api-versiones",
+    "name": "CodeLab · Pruebas de integración",
+    "description": "Colección de integración para las sesiones N° 4 y N° 5 del sílabo: diseño de pruebas de API y automatización del flujo con Newman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Inicio responde y muestra la marca",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Muestra CodeLab', function () { pm.expect(pm.response.text()).to.include('CodeLab'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catálogo completo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cursos",
+          "host": ["{{baseUrl}}"],
+          "path": ["cursos"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Título del catálogo', function () { pm.expect(pm.response.text()).to.include('Cursos de programación'); });",
+              "pm.test('Incluye Java desde cero', function () { pm.expect(pm.response.text()).to.include('Java desde cero'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtro por nivel Principiante",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cursos?nivel=Principiante",
+          "host": ["{{baseUrl}}"],
+          "path": ["cursos"],
+          "query": [
+            { "key": "nivel", "value": "Principiante" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Incluye cursos principiantes', function () { pm.expect(pm.response.text()).to.include('Java desde cero'); });",
+              "pm.test('Excluye cursos de otros niveles', function () { pm.expect(pm.response.text()).to.not.include('Python para datos'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Búsqueda por texto",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cursos?q=python",
+          "host": ["{{baseUrl}}"],
+          "path": ["cursos"],
+          "query": [
+            { "key": "q", "value": "python" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Incluye Python para datos', function () { pm.expect(pm.response.text()).to.include('Python para datos'); });",
+              "pm.test('Excluye Java desde cero', function () { pm.expect(pm.response.text()).to.not.include('Java desde cero'); });",
+              "pm.test('Muestra el filtro de búsqueda', function () { pm.expect(pm.response.text()).to.include('Búsqueda:'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Búsqueda combinada con nivel",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cursos?nivel=Intermedio&q=testing",
+          "host": ["{{baseUrl}}"],
+          "path": ["cursos"],
+          "query": [
+            { "key": "nivel", "value": "Intermedio" },
+            { "key": "q", "value": "testing" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Incluye Testing automatizado', function () { pm.expect(pm.response.text()).to.include('Testing automatizado'); });",
+              "pm.test('Excluye Python para datos', function () { pm.expect(pm.response.text()).to.not.include('Python para datos'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Detalle de un curso",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cursos/java-desde-cero",
+          "host": ["{{baseUrl}}"],
+          "path": ["cursos", "java-desde-cero"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Título del curso', function () { pm.expect(pm.response.text()).to.include('Java desde cero'); });",
+              "pm.test('Incluye temario', function () { pm.expect(pm.response.text()).to.include('Temario'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacto válido",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "nombre", "value": "Ana Postman", "type": "text" },
+            { "key": "email", "value": "ana.postman@example.com", "type": "text" },
+            { "key": "mensaje", "value": "Quiero información sobre el curso de Java.", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/contacto",
+          "host": ["{{baseUrl}}"],
+          "path": ["contacto"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200 tras redirección', function () { pm.response.to.have.status(200); });",
+              "pm.test('Confirma el envío', function () { pm.expect(pm.response.text()).to.include('Mensaje enviado correctamente.'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacto inválido",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "nombre", "value": "Ana", "type": "text" },
+            { "key": "email", "value": "ana@example.com", "type": "text" },
+            { "key": "mensaje", "value": "Corto", "type": "text" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/contacto",
+          "host": ["{{baseUrl}}"],
+          "path": ["contacto"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Muestra el error de longitud', function () { pm.expect(pm.response.text()).to.include('El mensaje debe tener al menos 10 caracteres.'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}

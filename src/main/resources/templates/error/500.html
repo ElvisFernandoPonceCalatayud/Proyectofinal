@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Error interno · Marvel Catalog</title>
+	<meta name="description" content="Error interno del servidor en Marvel Catalog. Inténtalo de nuevo en unos minutos o contacta con el equipo si el problema persiste.">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="author" content="Marvel Catalog">
+	<meta name="theme-color" content="#050506">
+	<meta name="color-scheme" content="dark">
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=22)}">
+	<script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('')}"></header>
+
+<main class="error-pagina" id="contenido" tabindex="-1" aria-labelledby="titulo-error">
+	<p class="error-codigo" aria-hidden="true">500</p>
+	<p class="seccion-etiqueta">Error del servidor</p>
+	<h1 id="titulo-error">Algo salió mal en el Multiverso</h1>
+	<p>No pudimos completar tu solicitud. Nuestro equipo técnico (Tony Stark y Shuri) ya está investigando. Inténtalo de nuevo en unos minutos.</p>
+	<div class="error-acciones">
+		<a class="btn btn-primario btn-grande" th:href="@{/}">Volver al inicio</a>
+		<a class="btn btn-fantasma btn-grande" th:href="@{/personajes}">Ver personajes</a>
+	</div>
+	<nav class="error-sugerencias" aria-label="Sugerencias de navegación">
+		<p>Mientras tanto, puedes:</p>
+		<a th:href="@{/personajes}">Explorar el catálogo</a>
+		<a th:href="@{/ruta}">Ver universos</a>
+		<a th:href="@{/contacto}">Reportar el error</a>
+	</nav>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

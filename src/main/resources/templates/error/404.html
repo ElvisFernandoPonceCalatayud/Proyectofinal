@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Personaje no encontrado · Marvel Catalog</title>
+	<meta name="description" content="El personaje que buscas no existe en el catálogo o cambió de slug. Explora los 18 personajes disponibles o busca por nombre, alias o poder.">
+	<meta name="robots" content="noindex, nofollow">
+	<meta name="author" content="Marvel Catalog">
+	<meta name="theme-color" content="#050506">
+	<meta name="color-scheme" content="dark">
+	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+	<link rel="stylesheet" th:href="@{/css/estilos-marvel.css(v=22)}">
+	<script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('')}"></header>
+
+<main class="error-pagina" id="contenido" tabindex="-1" aria-labelledby="titulo-error">
+	<p class="error-codigo" aria-hidden="true">404</p>
+	<p class="seccion-etiqueta">Personaje no encontrado</p>
+	<h1 id="titulo-error">Personaje no encontrado</h1>
+	<p>El héroe o villano que buscas no existe en nuestra base de datos o su slug cambió. Tal vez esté en otra Tierra del Multiverso.</p>
+	<div class="error-acciones">
+		<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver todos los personajes</a>
+		<a class="btn btn-fantasma btn-grande" th:href="@{/}">Volver al inicio</a>
+	</div>
+	<form class="error-busqueda" th:action="@{/personajes}" method="get" role="search">
+		<label class="sr-only" for="busqueda-error">Buscar personaje</label>
+		<input id="busqueda-error" name="q" type="search" inputmode="search" enterkeyhint="search"
+			placeholder="Busca por nombre, alias, poder o universo...">
+		<button class="btn btn-oscuro" type="submit">Buscar</button>
+	</form>
+	<nav class="error-sugerencias" aria-label="Sugerencias de navegación">
+		<p>Quizá busques a:</p>
+		<a th:href="@{/personajes/spider-man}">Spider-Man</a>
+		<a th:href="@{/personajes/iron-man}">Iron Man</a>
+		<a th:href="@{/personajes/captain-america}">Capitán América</a>
+		<a th:href="@{/personajes/thor}">Thor</a>
+		<a th:href="@{/personajes/hulk}">Hulk</a>
+		<a th:href="@{/personajes/wolverine}">Lobezno</a>
+	</nav>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>

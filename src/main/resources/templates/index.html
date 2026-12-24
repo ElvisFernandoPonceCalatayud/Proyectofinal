@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/layout :: head('Inicio · Marvel Catalog', 'Catálogo oficial de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas. Explora a Spider-Man, Iron Man, Capitán América, Thor y más.')}"></head>
+<body>
+
+<a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+
+<header th:replace="~{fragmentos/layout :: cabecera('inicio')}"></header>
+
+<main id="contenido" tabindex="-1">
+
+	<section class="hero" aria-labelledby="titulo-hero">
+		<div class="hero-interna">
+			<div class="hero-texto">
+				<p class="hero-etiqueta">Marvel Catalog · Personajes oficiales</p>
+				<h1 id="titulo-hero">El Universo Marvel.<br><em>Un personaje a la vez.</em></h1>
+				<p class="hero-subtitulo">
+					Fichas completas de los héroes y villanos más icónicos.
+					<strong>Poderes</strong>, <strong>arcos argumentales</strong>, <strong>equipos</strong> y <strong>estadísticas</strong>.
+					Canon Marvel 616, Cósmico, Mutante, Místico y Tecnológico.
+				</p>
+				<div class="hero-acciones">
+					<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Explorar personajes</a>
+					<a class="btn btn-fantasma btn-grande" th:href="@{/ruta}">Ver universos</a>
+				</div>
+				<p class="hero-nota">Datos oficiales · Actualizado 2026 · Acceso libre</p>
+				<ul class="hero-metricas" aria-label="Resumen del catálogo">
+					<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes</span></li>
+					<li><strong th:text="${estadisticas.totalApariciones}">40000</strong><span>apariciones</span></li>
+					<li><strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.5</strong><span>popularidad media</span></li>
+				</ul>
+			</div>
+
+			<aside class="hero-tarjeta" aria-label="Personaje destacado" th:with="destacado=${personajes[0]}">
+				<span class="hero-tarjeta-badge" th:text="${destacado.rareza}">Legendario</span>
+				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo} miniatura-${destacado.slug}|">
+					<span class="hero-miniatura-inicial" aria-hidden="true" th:text="${#strings.substring(destacado.alias, 0, 1)}">S</span>
+					<img class="hero-miniatura-img" th:src="${destacado.imagenUrl}"
+						th:alt="|Ilustración de ${destacado.alias} (${destacado.nombre})|"
+						width="400" height="560" decoding="async" fetchpriority="high"
+						onerror="this.hidden=true">
+				</div>
+				<h2 th:text="${destacado.nombre} + ' / ' + ${destacado.alias}">Peter Parker / Spider-Man</h2>
+				<p class="hero-tarjeta-meta hero-tarjeta-descripcion" th:text="${destacado.descripcion}">El trepamuros de Queens...</p>
+				<div class="hero-tarjeta-rating">
+					<span class="estrellas" aria-hidden="true">★★★★★</span>
+					<strong th:text="${#numbers.formatDecimal(destacado.popularidad, 1, 1)}">9.8</strong>
+					<span th:text="|(${destacado.apariciones} apariciones)|">(3847 apariciones)</span>
+				</div>
+				<p class="hero-tarjeta-meta hero-tarjeta-universo" th:text="|${destacado.universo} · ${destacado.afiliacion}|">Marvel 616 · Vengadores</p>
+				<ul class="hero-miniatura-chips" aria-label="Poderes destacados">
+					<li class="miniatura-chip" th:each="poder : ${destacado.poderes}" th:text="${poder}">Sentido arácnido</li>
+				</ul>
+				<a class="btn btn-primario btn-bloque" th:href="@{/personajes/{slug}(slug=${destacado.slug})}">Ver ficha completa</a>
+				<p class="hero-tarjeta-precio">Gratis <span>· Acceso ilimitado</span></p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="niveles" id="personajes" aria-labelledby="titulo-personajes">
+		<div class="seccion-cabecera">
+			<div>
+				<p class="seccion-etiqueta">Catálogo</p>
+				<h2 id="titulo-personajes">Personajes del Universo Marvel</h2>
+				<p class="seccion-subtitulo">Desde los Vengadores originales hasta los Guardianes de la Galaxia. Explora, filtra y descubre.</p>
+			</div>
+			<a class="enlace-ver" th:href="@{/personajes}">Ver catálogo completo →</a>
+		</div>
+
+		<div class="grid-cursos">
+			<th:block th:each="personaje : ${personajes}">
+				<article th:replace="~{fragmentos/personaje-card :: tarjeta(${personaje})}"></article>
+			</th:block>
+		</div>
+	</section>
+
+	<section class="beneficios" aria-labelledby="titulo-beneficios">
+		<div class="beneficios-interna">
+			<div class="seccion-cabecera">
+				<div>
+					<p class="seccion-etiqueta">Por qué Marvel Catalog</p>
+					<h2 id="titulo-beneficios">El catálogo definitivo para fans y desarrolladores</h2>
+					<p class="seccion-subtitulo">Datos estructurados, API-ready y diseñado para aprender Java testing con un dominio que apasiona.</p>
+				</div>
+			</div>
+			<div class="beneficios-grid">
+				<article class="beneficio-card">
+					<span class="beneficio-icono" aria-hidden="true">🕷️</span>
+					<h3>Datos reales de Marvel</h3>
+					<p>18 personajes con fichas completas: poderes, arcos, equipos, aliados y estadísticas canon.</p>
+				</article>
+				<article class="beneficio-card">
+					<span class="beneficio-icono" aria-hidden="true">🧪</span>
+					<h3>Testing de verdad</h3>
+					<p>JUnit, Selenium, TestNG, H2. El dominio Marvel hace que cada prueba tenga sentido narrativo.</p>
+				</article>
+				<article class="beneficio-card">
+					<span class="beneficio-icono" aria-hidden="true">🚀</span>
+					<h3>Proyecto para tu portafolio</h3>
+					<p>Spring Boot + Thymeleaf + CSS moderno. Una app completa que demuestra arquitectura limpia.</p>
+				</article>
+			</div>
+
+			<div class="calidad-tira" role="group" aria-label="Capas de prueba del proyecto">
+				<div class="calidad-tira-cabecera">
+					<span class="calidad-tira-etiqueta">Calidad acumulada</span>
+					<strong>La suite crece cada sprint</strong>
+				</div>
+				<ul class="calidad-chips">
+					<li class="calidad-chip">Unitarias · JUnit 5</li>
+					<li class="calidad-chip">Integración · Spring Boot</li>
+					<li class="calidad-chip">API · Postman + Newman</li>
+					<li class="calidad-chip">Funcionales · Selenium IDE</li>
+					<li class="calidad-chip">E2E · Selenium WebDriver</li>
+					<li class="calidad-chip">Localizadores · CSS y XPath</li>
+					<li class="calidad-chip">Interacciones · formularios</li>
+					<li class="calidad-chip">Localizadores avanzados</li>
+					<li class="calidad-chip">Sincronización · esperas</li>
+					<li class="calidad-chip">Diagnóstico · errores y 404</li>
+					<li class="calidad-chip">Page Object Model</li>
+					<li class="calidad-chip">TestNG · DataProvider</li>
+					<li class="calidad-chip">Base de datos · H2</li>
+					<li class="calidad-chip">Aceptación · recorrido completo</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="demo" id="proyecto" aria-labelledby="titulo-proyecto">
+		<div class="demo-interna">
+			<div class="demo-principal">
+				<div class="demo-cabecera">
+					<div>
+						<p class="seccion-etiqueta">Proyecto técnico</p>
+						<h2 id="titulo-proyecto">Gestor de tareas Marvel</h2>
+						<p>La demo interactiva que construyes en el proyecto: tareas con estado, validación y pruebas E2E.</p>
+					</div>
+					<span class="insignia">demo en vivo</span>
+				</div>
+
+				<div th:if="${mensaje}" class="alerta exito" id="mensaje" role="status" th:text="${mensaje}"></div>
+				<div th:if="${error}" class="alerta error" id="mensaje-error" role="alert" tabindex="-1" th:text="${error}"></div>
+
+				<form class="formulario" method="post" th:action="@{/tareas}" id="form-tarea" aria-label="Añadir una tarea">
+					<label class="sr-only" for="titulo">Nueva tarea</label>
+					<input id="titulo" name="titulo" type="text" maxlength="100"
+						aria-describedby="lista-pista" enterkeyhint="done"
+						placeholder="Escribe una tarea y pulsa Añadir" autocomplete="off">
+					<button id="btn-crear" type="submit">Añadir tarea</button>
+				</form>
+
+				<div class="lista-cabecera">
+					<p class="contador" role="status" aria-live="polite" th:if="${!#lists.isEmpty(tareas)}">
+						<span th:text="${#lists.size(tareas)}">0</span> tarea(s) en total
+					</p>
+					<span class="lista-pista" id="lista-pista">Se guardan en memoria</span>
+				</div>
+
+				<p class="vacio" id="lista-vacia" role="status" aria-live="polite" th:if="${#lists.isEmpty(tareas)}">
+					Todavía no hay tareas. ¡Crea la primera!
+				</p>
+
+				<ul id="lista-tareas" class="lista-tareas" aria-live="polite" aria-label="Lista de tareas" th:if="${!#lists.isEmpty(tareas)}">
+					<li class="tarea" th:each="tarea : ${tareas}"
+						th:classappend="${tarea.completada} ? 'completada'"
+						th:attr="data-id=${tarea.id}">
+						<span class="tarea-titulo" th:text="${tarea.titulo}">Tarea</span>
+						<span class="estado" th:text="${tarea.completada} ? 'Completada' : 'Pendiente'">Pendiente</span>
+						<form method="post" th:action="@{/tareas/{id}/completar(id=${tarea.id})}">
+							<button type="submit" class="btn-completar"
+								th:aria-label="${tarea.completada} ? |Reabrir tarea: ${tarea.titulo}| : |Completar tarea: ${tarea.titulo}|"
+								th:text="${tarea.completada} ? 'Reabrir' : 'Completar'">Completar</button>
+						</form>
+						<form method="post" th:action="@{/tareas/{id}/eliminar(id=${tarea.id})}">
+							<button type="submit" class="btn-eliminar"
+								th:aria-label="|Eliminar tarea: ${tarea.titulo}|">Eliminar</button>
+						</form>
+					</li>
+				</ul>
+			</div>
+
+			<aside class="demo-lateral" aria-label="Stack técnico">
+				<div class="lateral-card">
+					<h3>Stack del proyecto</h3>
+					<ul class="checklist" aria-label="Stack técnico">
+						<li>Java 21 · Spring Boot 4.2</li>
+						<li>Thymeleaf · CSS Marvel Theme</li>
+						<li>JUnit 5 · Mockito · AssertJ</li>
+						<li>Selenium 4 · TestNG · H2</li>
+					</ul>
+				</div>
+				<div class="lateral-card lateral-oscura">
+					<p class="lateral-etiqueta">Comando completo</p>
+					<code>.\mvnw.cmd verify -Pe2e</code>
+					<p>Ejecuta pruebas: unitarias, integración, E2E cross-browser y TestNG.</p>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="como-ejecutar" id="ruta" aria-labelledby="titulo-ruta">
+		<div class="ejecutar-card">
+			<div class="ejecutar-texto">
+				<p class="seccion-etiqueta">Universos y sagas</p>
+				<h2 id="titulo-ruta">Explora el Multiverso Marvel</h2>
+				<p>Desde la Tierra-616 hasta el Cósmico, pasando por Krakoa y el Microverso.</p>
+				<a class="btn btn-primario" th:href="@{/ruta}">Ver universos</a>
+			</div>
+			<div class="ejecutar-pasos">
+				<div class="paso">
+					<span class="paso-numero">1</span>
+					<div>
+						<strong>Marvel 616</strong>
+						<p>La continuidad principal: Vengadores, X-Men, Cuatro Fantásticos.</p>
+					</div>
+				</div>
+				<div class="paso">
+					<span class="paso-numero">2</span>
+					<div>
+						<strong>Cósmico y Místico</strong>
+						<p>Guardianes, Inhumanos, Doctor Extraño, Entidades Abstractas.</p>
+					</div>
+				</div>
+				<div class="paso">
+					<span class="paso-numero">3</span>
+					<div>
+						<strong>Mutante y Tecnológico</strong>
+						<p>Krakoa, X-Men, Stark Industries, Wakanda, Arma X.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="testimonios" aria-labelledby="titulo-testimonios">
+		<div class="testimonios-interna">
+			<div class="seccion-cabecera">
+				<div>
+					<p class="seccion-etiqueta">Ejemplos de la comunidad</p>
+					<h2 id="titulo-testimonios">Lo que opinan desarrolladores y fans <small>(ejemplos)</small></h2>
+				</div>
+			</div>
+			<div class="testimonios-grid">
+				<article class="testimonio-card">
+					<p class="testimonio-texto">“Por fin un proyecto de testing con un dominio que me apasiona. Las pruebas de Spider-Man vs Venom tienen más sentido que cualquier TODO app.”</p>
+					<div class="testimonio-autor">
+						<span class="testimonio-avatar" aria-hidden="true">PR</span>
+						<div>
+							<strong>Pedro R.</strong>
+							<span>Full Stack Developer · Fan de Spider-Man</span>
+						</div>
+					</div>
+				</article>
+				<article class="testimonio-card">
+					<p class="testimonio-texto">“Los arcos argumentales como casos de prueba: 'Civil War' para test de integración, 'Infinity War' para E2E. Brillante diseño de dominio.”</p>
+					<div class="testimonio-autor">
+						<span class="testimonio-avatar" aria-hidden="true">LM</span>
+						<div>
+							<strong>Laura M.</strong>
+							<span>QA Lead · Lectora de cómics</span>
+						</div>
+					</div>
+				</article>
+				<article class="testimonio-card">
+					<p class="testimonio-texto">“El CSS Marvel Theme es una masterclass en diseño system: variables, animaciones reducidas, high contrast, print styles. Lo uso como referencia.”</p>
+					<div class="testimonio-autor">
+						<span class="testimonio-avatar" aria-hidden="true">JC</span>
+						<div>
+							<strong>Jorge C.</strong>
+							<span>Frontend Architect · Cosplayer de Iron Man</span>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="cta-final" aria-labelledby="titulo-cta">
+		<div class="cta-final-interna">
+			<div>
+				<p class="seccion-etiqueta">Empieza ya</p>
+				<h2 id="titulo-cta">Tu catálogo Marvel no se va a construir solo</h2>
+				<p>Clona el repo, ejecuta las pruebas y explora el código. <strong th:text="${estadisticas.totalPersonajes}">18</strong> personajes, pruebas reales, cero excusas.</p>
+			</div>
+			<div class="cta-final-acciones">
+				<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver personajes</a>
+				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Contactar</a>
+			</div>
+		</div>
+	</section>
+
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "WebPage",
+		"name": "Inicio · Marvel Catalog",
+		"description": "Catálogo oficial de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas.",
+		"inLanguage": "es",
+		"isPartOf": { "@id": "/#sitio" },
+		"about": { "@id": "/#organizacion" }
+	}
+	</script>
+</main>
+
+<footer th:replace="~{fragmentos/layout :: pie}"></footer>
+
+</body>
+</html>
