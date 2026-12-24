@@ -944,14 +944,14 @@ a:hover { color: var(--marvel-red-bright); }
 /* Grid de cursos estilo paneles de cómic */
 .grid-cursos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
   gap: var(--space-xl);
   margin-bottom: var(--space-2xl);
 }
 
 .grid-cursos-dos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: var(--space-lg);
 }
 
@@ -963,6 +963,8 @@ a:hover { color: var(--marvel-red-bright); }
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   background: var(--marvel-white);
   border: 3px solid var(--marvel-gray-200);
   border-radius: var(--radius-panel);
@@ -1087,9 +1089,12 @@ a:hover { color: var(--marvel-red-bright); }
   flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: var(--space-lg);
   gap: var(--space-md);
 }
+
+.curso-cuerpo > * { min-width: 0; }
 
 .curso-cabecera { display: flex; flex-direction: column; gap: var(--space-xs); }
 
@@ -1101,6 +1106,7 @@ a:hover { color: var(--marvel-red-bright); }
   color: var(--marvel-gray-900);
   margin: 0;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .curso-subtitulo {
@@ -1109,6 +1115,7 @@ a:hover { color: var(--marvel-red-bright); }
   font-weight: 500;
   margin: 0;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .curso-descripcion {
@@ -1121,12 +1128,15 @@ a:hover { color: var(--marvel-red-bright); }
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .curso-rating {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
+  max-width: 100%;
   padding: var(--space-sm) var(--space-md);
   background: rgba(255,215,0,0.15);
   border: 2px solid var(--marvel-gold);
@@ -1181,6 +1191,7 @@ a:hover { color: var(--marvel-red-bright); }
 
 .curso-pie {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
@@ -1481,7 +1492,9 @@ a:hover { color: var(--marvel-red-bright); }
   gap: var(--space-2xl);
 }
 
-.detalle-contenido { display: flex; flex-direction: column; gap: var(--space-2xl); }
+.detalle-contenido { display: flex; flex-direction: column; gap: var(--space-2xl); min-width: 0; }
+.detalle-contenido > * { min-width: 0; }
+.detalle-texto, .detalle-inscripcion { min-width: 0; }
 
 .detalle-contenido section { animation: section-enter 0.6s var(--transition-bounce) both; }
 .detalle-contenido section:nth-child(1) { animation-delay: 0ms; }
@@ -1502,6 +1515,48 @@ a:hover { color: var(--marvel-red-bright); }
   padding-bottom: var(--space-sm);
   border-bottom: 3px solid var(--marvel-red);
   display: inline-block;
+}
+
+/* Ficha técnica ordenada y legible */
+.ficha-tecnica-lista {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-lg);
+  background: linear-gradient(135deg, #16161b 0%, #0b0b0e 100%);
+  border: 2px solid rgba(230,36,41,0.45);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.ficha-fila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255,255,255,0.04);
+  border-left: 3px solid var(--marvel-red);
+  border-radius: var(--radius-sm);
+}
+
+.ficha-fila dt {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+.ficha-fila dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--marvel-on-color);
+  overflow-wrap: anywhere;
 }
 
 .checklist {
@@ -1844,8 +1899,9 @@ a:hover { color: var(--marvel-red-bright); }
 
 .inscripcion-precio {
   font-family: var(--font-display);
-  font-size: 3.5rem;
+  font-size: 2.6rem;
   font-weight: 800;
+  overflow-wrap: anywhere;
   color: var(--marvel-gold);
   text-shadow: 0 4px 0 var(--marvel-black), 0 0 30px var(--marvel-gold);
   line-height: 1;
@@ -2535,6 +2591,8 @@ a:hover { color: var(--marvel-red-bright); }
   display: flex;
   align-items: flex-start;
   gap: var(--space-md);
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: var(--space-lg);
   background: var(--marvel-white);
   border: 3px solid var(--marvel-gray-200);

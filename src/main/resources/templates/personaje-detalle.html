@@ -23,9 +23,9 @@
 				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
 					<span class="detalle-icono-inicial" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">N</span>
 					<img class="detalle-icono-img" th:src="${personaje.imagenUrl}"
-						th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"
+						th:alt="|Imagen de ${personaje.alias} (${personaje.nombre})|"
 						width="400" height="560" decoding="async" fetchpriority="high"
-						onerror="this.hidden=true">
+						onerror="this.onerror=null;this.src='/images/moto-default.svg';">
 				</div>
 				<div class="detalle-texto">
 					<div class="detalle-badges">
@@ -66,6 +66,17 @@
 	<section class="detalle-cuerpo" aria-label="Información del modelo">
 		<div class="detalle-grid">
 			<div class="detalle-contenido">
+				<section class="ficha-tecnica" aria-labelledby="titulo-ficha-tecnica">
+					<p class="seccion-etiqueta">Datos del modelo</p>
+					<h2 id="titulo-ficha-tecnica">Ficha técnica</h2>
+					<dl class="ficha-tecnica-lista">
+						<div class="ficha-fila" th:each="fila : ${personaje.fichaTecnica()}">
+							<dt th:text="${fila.key}">Precio referencial</dt>
+							<dd th:text="${fila.value}">S/ 10,545</dd>
+						</div>
+					</dl>
+				</section>
+
 				<section aria-labelledby="titulo-poderes">
 					<p class="seccion-etiqueta">Equipamiento y diseño</p>
 					<h2 id="titulo-poderes">Características principales</h2>
@@ -154,6 +165,8 @@
 			</div>
 
 			<aside class="detalle-inscripcion" aria-label="Datos del modelo">
+				<p class="inscripcion-etiqueta">Precio referencial</p>
+				<p class="inscripcion-precio" th:text="${personaje.precioReferencial()}">S/ 10,545</p>
 				<p class="inscripcion-etiqueta">Ficha rápida</p>
 				<div class="inscripcion-datos">
 					<div>

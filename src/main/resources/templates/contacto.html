@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Contacto · Pulsar Catalog', 'Contacta con Pulsar Catalog para sugerir modelos Bajaj Pulsar, reportar errores en fichas, corregir precios referenciales o colaborar con el catálogo.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Contacto · Henvi del Sur E.I.R.L. | Pulsar Catalog', 'Contacta con Henvi del Sur E.I.R.L. en Jr. Enrique Meiggs 105, Juliaca para consultas sobre venta de motocicletas Bajaj Pulsar y precios referenciales en Soles.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -16,16 +16,16 @@
 				<span aria-hidden="true">/</span>
 				<span aria-current="page">Contacto</span>
 			</nav>
-			<p class="seccion-etiqueta">Contacto</p>
+			<p class="seccion-etiqueta">Henvi del Sur E.I.R.L. · Juliaca</p>
 			<h1 id="titulo-contacto">Hablemos</h1>
 			<p class="pagina-hero-texto">
-				¿Falta tu modelo Bajaj Pulsar favorito? ¿Encontraste un precio o dato incorrecto? ¿Quieres proponer una mejora?
-				Escríbenos y lo revisamos.
+				¿Buscas una motocicleta Bajaj Pulsar nueva en Juliaca? Escríbenos para consultar modelos y precios referenciales.
+				Venta de motocicletas en <strong>Henvi del Sur E.I.R.L.</strong>, Jr. Enrique Meiggs 105, Juliaca.
 			</p>
-			<ul class="hero-metricas pagina-metricas" aria-label="Compromisos de respuesta">
-				<li><strong>&lt; 24 h</strong><span>respuesta</span></li>
-				<li><strong>100%</strong><span>gratuito</span></li>
-				<li><strong>Comunidad</strong><span>impulsado</span></li>
+			<ul class="hero-metricas pagina-metricas" aria-label="Datos de la tienda">
+				<li><strong>Juliaca</strong><span>Jr. Enrique Meiggs 105</span></li>
+				<li><strong>S/</strong><span>precios referenciales</span></li>
+				<li><strong>Motos</strong><span>venta exclusiva</span></li>
 			</ul>
 		</div>
 	</section>
@@ -35,7 +35,7 @@
 			<div class="contacto-principal">
 				<p class="seccion-etiqueta">Escríbenos</p>
 				<h2 id="titulo-formulario">Envíanos un mensaje</h2>
-				<p class="contacto-intro" id="contacto-intro">Sugiere modelos, corrige datos o precios en Soles, propone categorías o colabora con el catálogo. Cada mensaje lo revisa un fan.</p>
+				<p class="contacto-intro" id="contacto-intro">Consulta la disponibilidad de modelos Bajaj Pulsar, precios referenciales en Soles o agenda tu visita a nuestra tienda en Juliaca. Atención exclusiva para venta de motocicletas.</p>
 
 				<div class="alerta exito" id="mensaje-exito" role="status"
 					th:if="${exito}" th:text="${exito}"></div>
@@ -72,7 +72,7 @@
 						</div>
 						<textarea id="mensaje" name="mensaje" rows="7" maxlength="1000" required aria-required="true"
 							aria-describedby="ayuda-mensaje contador-mensaje"
-							placeholder="¿Qué modelo falta? ¿Qué dato o precio encontraste incorrecto? Cuéntanos."
+							placeholder="Cuéntanos qué modelo Bajaj Pulsar te interesa o qué consulta tienes."
 							th:text="${mensaje}"></textarea>
 					</div>
 
@@ -87,8 +87,20 @@
 
 			<aside class="contacto-lateral" aria-label="Información de contacto">
 				<div class="lateral-card">
-					<h3>Datos de contacto</h3>
+					<h3>Datos de la tienda</h3>
 					<ul class="contacto-datos">
+						<li>
+							<span aria-hidden="true">🏪</span>
+							<span>Henvi del Sur E.I.R.L.</span>
+						</li>
+						<li>
+							<span aria-hidden="true">📍</span>
+							<span>Jr. Enrique Meiggs 105, Juliaca</span>
+						</li>
+						<li>
+							<span aria-hidden="true">🏍️</span>
+							<span>Venta de motocicletas</span>
+						</li>
 						<li>
 							<span aria-hidden="true">✉️</span>
 							<a href="mailto:hola@pulsarcatalog.dev">hola@pulsarcatalog.dev</a>
@@ -97,10 +109,6 @@
 							<span aria-hidden="true">🕘</span>
 							<span>Lunes a viernes, 9:00–18:00</span>
 						</li>
-						<li>
-							<span aria-hidden="true">🌎</span>
-							<span>Respuesta en menos de 24 h</span>
-						</li>
 					</ul>
 				</div>
 
@@ -108,23 +116,23 @@
 					<h3>Preguntas frecuentes</h3>
 					<div class="faq" role="group" aria-label="Preguntas frecuentes">
 						<details>
-							<summary>¿Puedo sugerir un modelo que falte?</summary>
-							<p>¡Por supuesto! El catálogo crece con la comunidad. Indica modelo, categoría, cilindrada y precio referencial.</p>
+							<summary>¿Qué motocicletas venden?</summary>
+							<p>Vendemos motocicletas Bajaj Pulsar nuevas: N-SERIES, NS-SERIES, FI / UG, SPORT y URBANAS. Consulta los modelos y precios referenciales en Soles en el catálogo.</p>
 						</details>
 						<details>
-							<summary>¿Cómo reporto un error en una ficha?</summary>
-							<p>Indica el slug del modelo (ej. pulsar-n160-fi-2027), el campo incorrecto y la fuente de referencia.</p>
+							<summary>¿Dónde está la tienda?</summary>
+							<p>Henvi del Sur E.I.R.L. está en Jr. Enrique Meiggs 105, Juliaca. Atendemos consultas sobre venta de motocicletas.</p>
 						</details>
 						<details>
 							<summary>¿Los precios son oficiales?</summary>
-							<p>Son precios referenciales en Soles para el mercado peruano, editables en PersonajeService.java y sujetos a cambio sin previo aviso.</p>
+							<p>Son precios referenciales en Soles para el mercado peruano. Confirma el precio final y la disponibilidad con Henvi del Sur E.I.R.L.</p>
 						</details>
 					</div>
 				</div>
 
 				<div class="lateral-card lateral-oscura">
 					<p class="lateral-etiqueta">¿Prefieres explorar?</p>
-					<p>Consulta el catálogo completo y descubre los 13 modelos ya disponibles.</p>
+					<p>Consulta el catálogo completo y descubre los 13 modelos Bajaj Pulsar disponibles.</p>
 					<a class="btn btn-claro btn-bloque" th:href="@{/personajes}">Ver motos</a>
 				</div>
 			</aside>
@@ -138,18 +146,18 @@
 		"mainEntity": [
 			{
 				"@type": "Question",
-				"name": "¿Puedo sugerir un modelo que falte?",
-				"acceptedAnswer": { "@type": "Answer", "text": "¡Por supuesto! El catálogo crece con la comunidad. Indica modelo, categoría, cilindrada y precio referencial." }
+				"name": "¿Qué motocicletas venden?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Vendemos motocicletas Bajaj Pulsar nuevas: N-SERIES, NS-SERIES, FI / UG, SPORT y URBANAS. Consulta los modelos y precios referenciales en Soles en el catálogo." }
 			},
 			{
 				"@type": "Question",
-				"name": "¿Cómo reporto un error en una ficha?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Indica el slug del modelo (ej. pulsar-n160-fi-2027), el campo incorrecto y la fuente de referencia." }
+				"name": "¿Dónde está la tienda?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Henvi del Sur E.I.R.L. está en Jr. Enrique Meiggs 105, Juliaca. Atendemos consultas sobre venta de motocicletas." }
 			},
 			{
 				"@type": "Question",
 				"name": "¿Los precios son oficiales?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Son precios referenciales en Soles para el mercado peruano, editables en PersonajeService.java y sujetos a cambio sin previo aviso." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Son precios referenciales en Soles para el mercado peruano. Confirma el precio final y la disponibilidad con Henvi del Sur E.I.R.L." }
 			}
 		]
 	}
@@ -158,17 +166,23 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "ContactPage",
-		"name": "Contacto · Pulsar Catalog",
-		"description": "Contacta con Pulsar Catalog para sugerir modelos Bajaj Pulsar, reportar errores en fichas, corregir precios o colaborar.",
+		"name": "Contacto · Henvi del Sur E.I.R.L.",
+		"description": "Contacta con Henvi del Sur E.I.R.L. en Jr. Enrique Meiggs 105, Juliaca para consultas sobre venta de motocicletas Bajaj Pulsar.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" },
 		"mainEntity": {
 			"@type": "Organization",
-			"name": "Pulsar Catalog",
+			"name": "Henvi del Sur E.I.R.L.",
+			"address": {
+				"@type": "PostalAddress",
+				"streetAddress": "Jr. Enrique Meiggs 105",
+				"addressLocality": "Juliaca",
+				"addressCountry": "PE"
+			},
 			"contactPoint": {
 				"@type": "ContactPoint",
 				"email": "hola@pulsarcatalog.dev",
-				"contactType": "customer support",
+				"contactType": "sales",
 				"availableLanguage": "es"
 			}
 		}

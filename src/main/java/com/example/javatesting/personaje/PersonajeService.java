@@ -13,13 +13,21 @@ import org.springframework.stereotype.Service;
  *
  * Los precios referenciales en Soles (S/) se encuentran en el campo
  * {@code biografia} de cada registro y son fácilmente editables aquí mismo.
+ * Las fotos locales se ubican en {@code src/main/resources/static/images/};
+ * si un archivo PNG aún no existe, el atributo {@code onerror} de las vistas
+ * carga automáticamente {@code /images/moto-default.svg} sin mostrar imagen rota.
  * Los nombres de clases, campos y métodos se conservan intactos para no romper
  * el resto de la aplicación.
  */
 @Service
 public class PersonajeService {
 
-	private static final String IMAGEN_MODELO = "/img/pulsar-moto.svg";
+	private static final String IMAGEN_DEFAULT = "/images/moto-default.svg";
+	private static final String IMAGEN_N160_FI = "/images/n160-fi.png";
+	private static final String IMAGEN_NS200 = "/images/ns200.png";
+	private static final String IMAGEN_NS400Z = "/images/ns400z.png";
+	private static final String IMAGEN_N125 = "/images/n125.png";
+	private static final String IMAGEN_LS125 = "/images/ls125.png";
 	private static final String FABRICANTE = "Bajaj Auto";
 	private static final String ACTUALIZADO = "Diciembre 2026";
 
@@ -28,7 +36,7 @@ public class PersonajeService {
 			new Personaje("pulsar-n160-fi-2027", "Bajaj Pulsar N160 FI 2027", "N160 FI 2027",
 					"Diseño aerodinámico, foco LED y enfoque urbano para dominar la ciudad cada día.",
 					"N-SERIES", "Bajaj Auto · Línea N", 2027, 9.8, 165,
-					IMAGEN_MODELO, "clasico", "NUEVO 2027",
+					IMAGEN_N160_FI, "clasico", "NUEVO 2027",
 					FABRICANTE, "Urbana · Deportiva ligera",
 					"Precio referencial: S/ 10,545. Motor 164.82 cc con inyección electrónica FI, 15.5 HP, ABS doble canal, foco LED y diseño aerodinámico. Pensada para uso urbano con entrega lineal y bajo consumo.",
 					ACTUALIZADO,
@@ -52,7 +60,7 @@ public class PersonajeService {
 			new Personaje("pulsar-n150", "Bajaj Pulsar N150", "N150",
 					"Equilibrio entre economía, diseño moderno y respuesta ágil para el uso diario.",
 					"N-SERIES", "Bajaj Auto · Línea N", 2025, 9.3, 150,
-					IMAGEN_MODELO, "clasico", "URBANA",
+					IMAGEN_DEFAULT, "clasico", "URBANA",
 					FABRICANTE, "Urbana · Economy",
 					"Precio referencial: S/ 9,190. Motor 149.5 cc FI, 14 HP, foco LED y sillín cómodo. Una N-Series accesible con estética deportiva y mantenimiento económico.",
 					ACTUALIZADO,
@@ -76,7 +84,7 @@ public class PersonajeService {
 			new Personaje("pulsar-n125", "Bajaj Pulsar N125", "N125",
 					"Compacta, ligera y económica: la puerta de entrada a la familia N-Series.",
 					"N-SERIES", "Bajaj Auto · Línea N", 2025, 9.1, 125,
-					IMAGEN_MODELO, "espionaje", "URBANA",
+					IMAGEN_N125, "espionaje", "URBANA",
 					FABRICANTE, "Urbana · Entry",
 					"Precio referencial: S/ 8,490. Motor 125 cc FI, 12 HP, chasis ligero y foco LED. Ideal para desplazamientos cortos y tráfico denso.",
 					ACTUALIZADO,
@@ -101,7 +109,7 @@ public class PersonajeService {
 			new Personaje("pulsar-ns400z", "Bajaj Pulsar NS400Z", "NS400Z",
 					"La NS más potente: 373 cc, ADN pistero y tecnología para ir más allá.",
 					"NS-SERIES", "Bajaj Auto · Línea NS", 2025, 9.7, 373,
-					IMAGEN_MODELO, "simbionte", "INSIGNIA",
+					IMAGEN_NS400Z, "simbionte", "INSIGNIA",
 					FABRICANTE, "Sport · Naked potente",
 					"Precio referencial: S/ 15,490. Motor 373.3 cc DOHC, 40 HP, ABS doble canal, modos de ride y horquilla invertida. La referencia máxima de la NS-Series.",
 					ACTUALIZADO,
@@ -125,7 +133,7 @@ public class PersonajeService {
 			new Personaje("pulsar-ns200", "Bajaj Pulsar NS200", "NS200",
 					"El clásico de la NS-Series: 200 cc, triple disco y carácter sport urbano.",
 					"NS-SERIES", "Bajaj Auto · Línea NS", 2024, 9.6, 200,
-					IMAGEN_MODELO, "clasico", "CLÁSICO",
+					IMAGEN_NS200, "clasico", "CLÁSICO",
 					FABRICANTE, "Sport · Naked urbana",
 					"Precio referencial: S/ 11,990. Motor 199.5 cc DOHC, 24.5 HP, freno de triple disco con ABS y chasis tubular. Referente de la categoría 200 cc.",
 					ACTUALIZADO,
@@ -149,7 +157,7 @@ public class PersonajeService {
 			new Personaje("pulsar-ns160", "Bajaj Pulsar NS160", "NS160",
 					"Agilidad NS con motor 160 cc: equilibrio entre deportividad y uso diario.",
 					"NS-SERIES", "Bajaj Auto · Línea NS", 2024, 9.2, 160,
-					IMAGEN_MODELO, "tecnologico", "SPORT",
+					IMAGEN_DEFAULT, "tecnologico", "SPORT",
 					FABRICANTE, "Sport · Naked ligera",
 					"Precio referencial: S/ 10,290. Motor 160.3 cc, 17.2 HP, ABS y geometría ágil inspirada en la NS200.",
 					ACTUALIZADO,
@@ -174,7 +182,7 @@ public class PersonajeService {
 			new Personaje("pulsar-f125", "Bajaj Pulsar F125", "F125",
 					"Tecnología FI y diseño futurista en un paquete 125 cc lleno de equipamiento.",
 					"FI / UG", "Bajaj Auto · Serie FI", 2024, 9.1, 125,
-					IMAGEN_MODELO, "tecnologico", "FI",
+					IMAGEN_DEFAULT, "tecnologico", "FI",
 					FABRICANTE, "Urbana · Tecnológica",
 					"Precio referencial: S/ 9,790. Motor 124.45 cc FI, 11 HP, faro LED, tablero digital y doble disco. La 125 cc más equipada de la línea FI.",
 					ACTUALIZADO,
@@ -198,7 +206,7 @@ public class PersonajeService {
 			new Personaje("pulsar-150-fi", "Bajaj Pulsar 150 FI", "150 FI",
 					"El ícono 150 cc con inyección electrónica: confiable, económico y siempre vigente.",
 					"FI / UG", "Bajaj Auto · Serie FI", 2025, 9.4, 150,
-					IMAGEN_MODELO, "clasico", "CLÁSICO",
+					IMAGEN_DEFAULT, "clasico", "CLÁSICO",
 					FABRICANTE, "Urbana · Clásica FI",
 					"Precio referencial: S/ 8,790. Motor 149.5 cc FI, 14 HP, arranque eléctrico y diseño Pulsar clásico. Un referente de durabilidad en el segmento 150.",
 					ACTUALIZADO,
@@ -211,7 +219,7 @@ public class PersonajeService {
 									List.of("Motor 149.5 cc FI", "Diseño clásico", "Arranque eléctrico"),
 									List.of("150 FI", "UG150")),
 							new ArcoArgumental("Uso diario", "Confiabilidad para trabajo y estudio.", 150, 2,
-									List.of("Bajo consumo", "Repuestos accesibles", "14 HP"),
+									List.of("Bajo consumo", "Uso diario", "14 HP"),
 									List.of("150 FI", "N150")),
 							new ArcoArgumental("Precio referencial", "Referencial Perú del 150 FI.", 150, 2,
 									List.of("S/ 8,790", "Garantía oficial"),
@@ -222,7 +230,7 @@ public class PersonajeService {
 			new Personaje("pulsar-ug150", "Bajaj Pulsar UG150", "UG150",
 					"Versión Ultimate Gear del 150: equipamiento extra y presencia renovada.",
 					"FI / UG", "Bajaj Auto · Serie UG", 2024, 8.9, 150,
-					IMAGEN_MODELO, "espionaje", "UG",
+					IMAGEN_DEFAULT, "espionaje", "UG",
 					FABRICANTE, "Urbana · Equipada",
 					"Precio referencial: S/ 9,290. Motor 149.5 cc FI, 14 HP, grafos UG, foco LED y tablero digital. Una variante más completa del 150 clásico.",
 					ACTUALIZADO,
@@ -247,7 +255,7 @@ public class PersonajeService {
 			new Personaje("pulsar-rs200", "Bajaj Pulsar RS200", "RS200",
 					"Carenado completo, 200 cc y espíritu de pista para quienes buscan más.",
 					"SPORT", "Bajaj Auto · Línea RS", 2024, 9.5, 200,
-					IMAGEN_MODELO, "simbionte", "PISTERA",
+					IMAGEN_DEFAULT, "simbionte", "PISTERA",
 					FABRICANTE, "Sport · Carenada",
 					"Precio referencial: S/ 14,290. Motor 199.5 cc DOHC, 24.5 HP, carenado aerodinámico, ABS y faro LED. La Pulsar de enfoque más pistero.",
 					ACTUALIZADO,
@@ -271,7 +279,7 @@ public class PersonajeService {
 			new Personaje("pulsar-f250", "Bajaj Pulsar F250", "F250",
 					"Floating Pulsar: 250 cc, foco LED y estética moderna entre urbana y sport.",
 					"SPORT", "Bajaj Auto · Serie F", 2024, 9.5, 250,
-					IMAGEN_MODELO, "tecnologico", "SPORT",
+					IMAGEN_DEFAULT, "tecnologico", "SPORT",
 					FABRICANTE, "Sport · Naked moderna",
 					"Precio referencial: S/ 12,790. Motor 249.4 cc FI, 24.5 HP, faro LED exclusivo, doble disco y suspensión invertida. Una naked moderna con alma Pulsar.",
 					ACTUALIZADO,
@@ -296,7 +304,7 @@ public class PersonajeService {
 			new Personaje("pulsar-ls125", "Bajaj Pulsar LS125", "LS125",
 					"Altura de asiento reducida y manejo amable: urbana, práctica y accesible.",
 					"URBANAS", "Bajaj Auto · Serie LS", 2026, 9.0, 125,
-					IMAGEN_MODELO, "espionaje", "URBANA",
+					IMAGEN_LS125, "espionaje", "URBANA",
 					FABRICANTE, "Urbana · Low Seat",
 					"Precio referencial: S/ 7,690. Motor 125 cc FI, 12 HP, asiento bajo y peso contenido. Pensada para pilotos que buscan confianza y facilidad en la ciudad.",
 					ACTUALIZADO,
@@ -320,7 +328,7 @@ public class PersonajeService {
 			new Personaje("pulsar-125", "Bajaj Pulsar 125", "125",
 					"La Pulsar urbana por excelencia: simplicidad, economía y diseño reconocible.",
 					"URBANAS", "Bajaj Auto · Serie 125", 2024, 8.8, 125,
-					IMAGEN_MODELO, "clasico", "URBANA",
+					IMAGEN_DEFAULT, "clasico", "URBANA",
 					FABRICANTE, "Urbana · Clásica",
 					"Precio referencial: S/ 7,490. Motor 124.4 cc, 11.8 HP, asiento dividido y mantenimiento económico. Una opción práctica para el día a día.",
 					ACTUALIZADO,

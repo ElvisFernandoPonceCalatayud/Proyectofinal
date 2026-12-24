@@ -36,9 +36,9 @@
 				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo} miniatura-${destacado.slug}|">
 					<span class="hero-miniatura-inicial" aria-hidden="true" th:text="${#strings.substring(destacado.alias, 0, 1)}">N</span>
 					<img class="hero-miniatura-img" th:src="${destacado.imagenUrl}"
-						th:alt="|Ilustración de ${destacado.alias} (${destacado.nombre})|"
+						th:alt="|Imagen de ${destacado.alias} (${destacado.nombre})|"
 						width="400" height="560" decoding="async" fetchpriority="high"
-						onerror="this.hidden=true">
+						onerror="this.onerror=null;this.src='/images/moto-default.svg';">
 				</div>
 				<h2 th:text="${destacado.nombre} + ' / ' + ${destacado.alias}">Bajaj Pulsar N160 FI 2027 / N160 FI 2027</h2>
 				<p class="hero-tarjeta-meta hero-tarjeta-descripcion" th:text="${destacado.descripcion}">Diseño aerodinámico, foco LED y enfoque urbano.</p>

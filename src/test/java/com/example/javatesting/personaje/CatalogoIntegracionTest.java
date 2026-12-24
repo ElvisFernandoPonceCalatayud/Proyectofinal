@@ -157,6 +157,12 @@ class CatalogoIntegracionTest {
 		assertTrue(html.contains("Motor y rendimiento"));
 		assertTrue(html.contains("Precio y disponibilidad"));
 		assertTrue(html.contains("S/ 10,545"));
+		assertTrue(html.contains("Ficha técnica"));
+		assertTrue(html.contains("Año / edición"));
+		assertTrue(html.contains("Tipo de motor"));
+		assertTrue(html.contains("Iluminación y frenos"));
+		assertTrue(html.contains("/images/n160-fi.png"));
+		assertTrue(html.contains("this.src='/images/moto-default.svg'"));
 		assertTrue(html.contains("id=\"btn-compartir\""));
 		assertTrue(html.contains("id=\"titulo-relacionados\""));
 		assertTrue(html.contains("id=\"personaje-pulsar-150-fi\""));
@@ -188,18 +194,33 @@ class CatalogoIntegracionTest {
 	}
 
 	@Test
-	void laPaginaAcercaMuestraLaMisionElStackYLosPatrones() throws Exception {
+	void laPaginaAcercaMuestraLosDatosDeHenviDelSur() throws Exception {
 		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/acerca"))
 			.andReturn();
 		String html = result.getResponse().getContentAsString();
 
-		assertTrue(html.contains("Acerca de Pulsar Catalog"));
-		assertTrue(html.contains("El dominio perfecto para aprender testing"));
-		assertTrue(html.contains("Tres pilares"));
-		assertTrue(html.contains("Stack técnico"));
-		assertTrue(html.contains("Patrones de arquitectura"));
-		assertTrue(html.contains("Aggregate Root"));
-		assertTrue(html.contains("Page Object Model"));
+		assertTrue(html.contains("Acerca de Henvi del Sur E.I.R.L."));
+		assertTrue(html.contains("Venta de motocicletas en Juliaca"));
+		assertTrue(html.contains("Jr. Enrique Meiggs 105, Juliaca"));
+		assertTrue(html.contains("Tres pilares de Henvi del Sur"));
+		assertTrue(html.contains("Visítanos en Juliaca"));
+		assertTrue(html.contains("Modelos Bajaj Pulsar en catálogo"));
+		assertFalse(html.toLowerCase().contains("repuesto"));
+		assertFalse(html.toLowerCase().contains("servicio técnico"));
+	}
+
+	@Test
+	void laPaginaContactoMuestraLaTiendaYElFormulario() throws Exception {
+		MvcResult result = mockMvc.perform(MockMvcRequestBuilders.get("/contacto"))
+			.andReturn();
+		String html = result.getResponse().getContentAsString();
+
+		assertTrue(html.contains("Henvi del Sur E.I.R.L."));
+		assertTrue(html.contains("Jr. Enrique Meiggs 105, Juliaca"));
+		assertTrue(html.contains("Venta de motocicletas"));
+		assertTrue(html.contains("id=\"form-contacto\""));
+		assertFalse(html.toLowerCase().contains("repuesto"));
+		assertFalse(html.toLowerCase().contains("servicio técnico"));
 	}
 
 	@Test

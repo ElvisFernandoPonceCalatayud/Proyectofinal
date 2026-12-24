@@ -135,4 +135,29 @@ class PersonajeServiceTest {
 				&& p.totalCapitulos() >= p.arcosCount()));
 	}
 
+	@Test
+	void losModelosApuntanAImagenesLocalesSinEspacios() {
+		assertEquals("/images/n160-fi.png", service.buscarPorSlug("pulsar-n160-fi-2027").imagenUrl());
+		assertEquals("/images/ns200.png", service.buscarPorSlug("pulsar-ns200").imagenUrl());
+		assertEquals("/images/ns400z.png", service.buscarPorSlug("pulsar-ns400z").imagenUrl());
+		assertEquals("/images/n125.png", service.buscarPorSlug("pulsar-n125").imagenUrl());
+		assertEquals("/images/ls125.png", service.buscarPorSlug("pulsar-ls125").imagenUrl());
+		assertTrue(service.listar().stream().allMatch(p -> p.imagenUrl().startsWith("/images/")
+				&& !p.imagenUrl().contains(" ")));
+	}
+
+	@Test
+	void laFichaTecnicaResumeLosCamposExistentes() {
+		Personaje n160 = service.buscarPorSlug("pulsar-n160-fi-2027");
+
+		assertEquals("S/ 10,545", n160.precioReferencial());
+		assertEquals("S/ 10,545", n160.fichaTecnica().get("Precio referencial"));
+		assertEquals("2027 · NUEVO 2027", n160.fichaTecnica().get("Año / edición"));
+		assertEquals("165 cc", n160.fichaTecnica().get("Cilindrada"));
+		assertEquals("Motor 165 cc FI", n160.fichaTecnica().get("Tipo de motor"));
+		assertEquals("Foco LED · ABS doble canal", n160.fichaTecnica().get("Iluminación y frenos"));
+		assertEquals("N-SERIES", n160.fichaTecnica().get("Categoría"));
+		assertTrue(service.listar().stream().allMatch(p -> p.fichaTecnica().size() == 6));
+	}
+
 }

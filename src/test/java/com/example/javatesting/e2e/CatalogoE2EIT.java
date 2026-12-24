@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.Dimension;
+import org.openqa.selenium.JavascriptExecutor;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import com.example.javatesting.e2e.pages.AcercaPage;
@@ -99,13 +101,59 @@ class CatalogoE2EIT extends E2EBase {
 			assertTrue(ruta.fuente().contains("N-SERIES"));
 
 			AcercaPage acerca = new InicioPage(driver, baseUrl()).abrir().irAAcerca();
-			assertEquals("Acerca de Pulsar Catalog", acerca.titulo());
-			assertTrue(acerca.fuente().contains("El dominio perfecto para aprender testing"));
+			assertEquals("Acerca de Henvi del Sur E.I.R.L.", acerca.titulo());
+			assertTrue(acerca.fuente().contains("Jr. Enrique Meiggs 105, Juliaca"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("paginas");
 			throw ex;
 		}
+	}
+
+	private void redimensionar(int ancho, int alto) {
+		driver.manage().window().setSize(new Dimension(ancho, alto));
+	}
+
+	@Test
+	void lasImagenesTienenRespaldoYNoHayDesbordesEnEscritorioNiMovil() {
+		try {
+			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
+			redimensionar(1280, 800);
+			esperarImagenDeRespaldo();
+			assertTrue(sinDesbordamientoHorizontal(), "Desbordamiento horizontal en catálogo de escritorio");
+
+			redimensionar(390, 844);
+			assertTrue(sinDesbordamientoHorizontal(), "Desbordamiento horizontal en catálogo móvil");
+
+			PersonajeDetallePage detalle = new PersonajeDetallePage(driver, baseUrl()).abrir("pulsar-n160-fi-2027");
+			redimensionar(1280, 800);
+			esperarImagenDeRespaldo();
+			assertTrue(detalle.fuente().contains("Ficha técnica"));
+			assertTrue(sinDesbordamientoHorizontal(), "Desbordamiento horizontal en detalle de escritorio");
+
+			redimensionar(390, 844);
+			assertTrue(sinDesbordamientoHorizontal(), "Desbordamiento horizontal en detalle móvil");
+		}
+		catch (RuntimeException ex) {
+			guardarDiagnostico("responsive");
+			throw ex;
+		}
+	}
+
+	private void esperarImagenDeRespaldo() {
+		espera.until(d -> {
+			JavascriptExecutor js = (JavascriptExecutor) d;
+			return Boolean.TRUE.equals(js.executeScript(
+					"var img = document.querySelector('img.curso-retrato-img, img.detalle-icono-img, img.hero-miniatura-img');"
+					+ "return !!(img && img.complete && img.naturalWidth > 0 && img.currentSrc.indexOf('/images/') !== -1);"));
+		});
+	}
+
+	private boolean sinDesbordamientoHorizontal() {
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		long anchoDocumento = ((Number) js.executeScript("return document.documentElement.scrollWidth;")).longValue();
+		long anchoVentana = ((Number) js.executeScript("return window.innerWidth;")).longValue();
+		return anchoDocumento <= anchoVentana + 1;
 	}
 
 	@Test

@@ -9,9 +9,9 @@
 		<span class="curso-nivel" th:text="${personaje.universo}">Categoría</span>
 		<span class="curso-retrato" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">N</span>
 		<img class="curso-retrato-img" th:src="${personaje.imagenUrl}"
-			th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"
+			th:alt="|Imagen de ${personaje.alias} (${personaje.nombre})|"
 			width="400" height="560" loading="lazy" decoding="async"
-			onerror="this.hidden=true">
+			onerror="this.onerror=null;this.src='/images/moto-default.svg';">
 		<span class="curso-horas" th:text="|${personaje.anioDebut}|">2027</span>
 	</div>
 	<div class="curso-cuerpo">

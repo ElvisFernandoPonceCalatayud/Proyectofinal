@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Acerca de Pulsar Catalog', 'Pulsar Catalog: catálogo de modelos Bajaj Pulsar con fichas detalladas, categorías, cilindrada y precios referenciales en Soles. Proyecto educativo Java Testing con Spring Boot, Thymeleaf y pruebas automatizadas.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Acerca de Henvi del Sur E.I.R.L. · Pulsar Catalog', 'Henvi del Sur E.I.R.L.: tienda de venta de motocicletas en Jr. Enrique Meiggs 105, Juliaca. Modelos Bajaj Pulsar con fichas técnicas y precios referenciales en Soles.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -16,11 +16,12 @@
 				<span aria-hidden="true">/</span>
 				<span aria-current="page">Acerca</span>
 			</nav>
-			<p class="seccion-etiqueta">El proyecto</p>
-			<h1 id="titulo-acerca">Acerca de Pulsar Catalog</h1>
+			<p class="seccion-etiqueta">Nuestra tienda</p>
+			<h1 id="titulo-acerca">Acerca de Henvi del Sur E.I.R.L.</h1>
 			<p class="pagina-hero-texto">
-				Un catálogo de modelos Bajaj Pulsar construido como proyecto educativo de testing en Java.
-				13 modelos, 5 categorías, fichas técnicas y precios referenciales en Soles.
+				Tienda dedicada exclusivamente a la venta de motocicletas en Juliaca.
+				Te presentamos los modelos Bajaj Pulsar con fichas técnicas claras y precios referenciales en Soles.
+				Visítanos en Jr. Enrique Meiggs 105, Juliaca.
 			</p>
 		</div>
 	</section>
@@ -29,37 +30,38 @@
 		<div class="acerca-interna">
 			<div class="acerca-texto">
 				<p class="seccion-etiqueta">Nuestra misión</p>
-				<h2 id="titulo-mision">El dominio perfecto para aprender testing</h2>
+				<h2 id="titulo-mision">Venta de motocicletas en Juliaca</h2>
 				<p>
-					Pulsar Catalog nace como proyecto formativo: un dominio rico (modelos, cilindrada, categorías, equipamiento, precios)
-					que permite demostrar patrones reales de testing —unitario, integración, E2E, BDD— con datos cercanos y editables.
+					En <strong>Henvi del Sur E.I.R.L.</strong> nos especializamos únicamente en la venta de motocicletas nuevas.
+					Ayudamos a elegir la Bajaj Pulsar adecuada para cada recorrido: modelos urbanos, sport y pisteros,
+					con información clara de cilindrada, categoría, equipamiento y precio referencial en Soles.
 				</p>
 				<p>
-					Cada ficha es un aggregate root. Cada sección es un value object. Cada categoría es un bounded context.
-					El testing no es un extra: es la forma en que validamos que los datos del catálogo se mantienen coherentes.
+					Nuestra tienda está en <strong>Jr. Enrique Meiggs 105, Juliaca</strong>.
+					Explora el catálogo en línea, compara modelos y escríbenos para consultar disponibilidad o precio final.
 				</p>
 				<div class="acerca-enlaces">
 					<a class="btn btn-primario" th:href="@{/personajes}">Explorar catálogo</a>
-					<a class="btn btn-fantasma" th:href="@{/ruta}">Ver categorías</a>
+					<a class="btn btn-fantasma" th:href="@{/contacto}">Escríbenos</a>
 				</div>
 			</div>
 
-			<aside class="acerca-datos" aria-label="Estadísticas de Pulsar Catalog">
+			<aside class="acerca-datos" aria-label="Datos de Henvi del Sur E.I.R.L.">
 				<div class="dato">
 					<strong th:text="${estadisticas.totalPersonajes}">13</strong>
-					<span>modelos</span>
+					<span>modelos en catálogo</span>
 				</div>
 				<div class="dato">
 					<strong th:text="${estadisticas.totalApariciones}">2130+</strong>
 					<span>cc en catálogo</span>
 				</div>
 				<div class="dato">
-					<strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.3</strong>
-					<span>popularidad media</span>
+					<strong>Juliaca</strong>
+					<span>nuestra tienda</span>
 				</div>
 				<div class="dato">
-					<strong>95</strong>
-					<span>pruebas automatizadas</span>
+					<strong>S/</strong>
+					<span>precios referenciales</span>
 				</div>
 			</aside>
 		</div>
@@ -69,26 +71,26 @@
 		<div class="valores-interna">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">Principios de diseño</p>
-					<h2 id="titulo-valores">Tres pilares</h2>
-					<p class="seccion-subtitulo">Lo que guía cada decisión de arquitectura y testing.</p>
+					<p class="seccion-etiqueta">Por qué elegirnos</p>
+					<h2 id="titulo-valores">Tres pilares de Henvi del Sur</h2>
+					<p class="seccion-subtitulo">Compromiso claro en cada motocicleta que ofrecemos.</p>
 				</div>
 			</div>
 			<div class="valores-grid">
 				<article class="valor-card">
 					<span class="valor-icono" aria-hidden="true">🏍️</span>
-					<h3>Dominio rico, tests expresivos</h3>
-					<p>Modelos, categorías y cilindradas: el lenguaje del negocio dicta los nombres de las pruebas.</p>
+					<h3>Solo venta de motocicletas</h3>
+					<p>Nos dedicamos exclusivamente a la venta de motocicletas Bajaj Pulsar nuevas, sin otros rubros.</p>
 				</article>
 				<article class="valor-card">
-					<span class="valor-icono" aria-hidden="true">🧪</span>
-					<h3>Pirámide de testing real</h3>
-					<p>Unitarias rápidas (servicios), integración (controladores), E2E críticas (flujos de usuario).</p>
+					<span class="valor-icono" aria-hidden="true">💰</span>
+					<h3>Precios claros en Soles</h3>
+					<p>Cada ficha muestra un precio referencial en Soles para que compares modelos antes de visitarnos.</p>
 				</article>
 				<article class="valor-card">
-					<span class="valor-icono" aria-hidden="true">🚀</span>
-					<h3>CSS como design system</h3>
-					<p>Variables, tokens, movimiento reducido, alto contraste, impresión. El tema Pulsar es mantenible.</p>
+					<span class="valor-icono" aria-hidden="true">📍</span>
+					<h3>Atención en Juliaca</h3>
+					<p>Estamos en Jr. Enrique Meiggs 105, Juliaca. Escríbenos para consultar modelos y disponibilidad.</p>
 				</article>
 			</div>
 		</div>
@@ -97,37 +99,37 @@
 	<section class="historia" aria-labelledby="titulo-historia">
 		<div class="historia-interna">
 			<div>
-				<p class="seccion-etiqueta">Stack técnico</p>
-				<h2 id="titulo-historia">Tecnologías del proyecto</h2>
-				<p class="historia-texto">Elegidas por robustez, comunidad y curva de aprendizaje para el perfil formativo.</p>
+				<p class="seccion-etiqueta">Dónde estamos</p>
+				<h2 id="titulo-historia">Visítanos en Juliaca</h2>
+				<p class="historia-texto">Henvi del Sur E.I.R.L. · Venta de motocicletas.</p>
 			</div>
-			<ol class="historia-pasos" aria-label="Capas tecnológicas">
+			<ol class="historia-pasos" aria-label="Datos de la tienda">
 				<li>
 					<span class="historia-numero">01</span>
 					<div>
-						<strong>Backend</strong>
-						<p>Java 21 · Spring Boot 4.2 · Thymeleaf · Maven Wrapper · H2 (test) / PostgreSQL (prod)</p>
+						<strong>Razón social</strong>
+						<p>Henvi del Sur E.I.R.L.</p>
 					</div>
 				</li>
 				<li>
 					<span class="historia-numero">02</span>
 					<div>
-						<strong>Testing</strong>
-						<p>JUnit 5 · Mockito · AssertJ · Spring Boot Test · TestNG (DataProvider) · Selenium 4 · Page Object Model</p>
+						<strong>Dirección</strong>
+						<p>Jr. Enrique Meiggs 105, Juliaca</p>
 					</div>
 				</li>
 				<li>
 					<span class="historia-numero">03</span>
 					<div>
-						<strong>Frontend &amp; CSS</strong>
-						<p>CSS custom properties · Design tokens · Mobile-first · prefers-reduced-motion · print styles · logo SVG local · Google Fonts (Anton, Oswald, Inter, JetBrains Mono)</p>
+						<strong>Actividad</strong>
+						<p>Venta de motocicletas Bajaj Pulsar nuevas.</p>
 					</div>
 				</li>
 				<li>
 					<span class="historia-numero">04</span>
 					<div>
-						<strong>Calidad &amp; CI</strong>
-						<p>GitHub Actions · Maven profiles · Cross-browser (Chrome, Edge, Firefox) · Headless mode · Screenshots on failure</p>
+						<strong>Consultas</strong>
+						<p>Escríbenos desde la página de contacto para consultar modelos, precios y disponibilidad.</p>
 					</div>
 				</li>
 			</ol>
@@ -137,21 +139,21 @@
 	<section class="stack" aria-labelledby="titulo-stack">
 		<div class="stack-interna">
 			<div>
-				<p class="seccion-etiqueta">Patrones de arquitectura</p>
-				<h2 id="titulo-stack">Aplicados en el código</h2>
-				<p class="seccion-subtitulo">No son teoría: cada uno resuelve un problema real del dominio del catálogo.</p>
+				<p class="seccion-etiqueta">Líneas disponibles</p>
+				<h2 id="titulo-stack">Modelos Bajaj Pulsar en catálogo</h2>
+				<p class="seccion-subtitulo">Urbanas, sport y pisteras para distintos estilos de conducción.</p>
 			</div>
-			<div class="stack-chips" role="group" aria-label="Patrones aplicados">
-				<span>Aggregate Root (Personaje)</span>
-				<span>Value Object (ArcoArgumental)</span>
-				<span>Repository Pattern (PersonajeService)</span>
-				<span>Page Object Model (E2E)</span>
-				<span>DataProvider (TestNG)</span>
-				<span>Bounded Context (Categorías)</span>
-				<span>Domain Events (futuro)</span>
-				<span>CQRS (lectura/escritura)</span>
-				<span>Event Sourcing (futuro)</span>
-				<span>Feature Flags (futuro)</span>
+			<div class="stack-chips" role="group" aria-label="Categorías de motocicletas">
+				<span>N-SERIES</span>
+				<span>NS-SERIES</span>
+				<span>FI / UG</span>
+				<span>SPORT</span>
+				<span>URBANAS</span>
+				<span>Pulsar N160 FI 2027</span>
+				<span>Pulsar NS200</span>
+				<span>Pulsar NS400Z</span>
+				<span>Pulsar N125</span>
+				<span>Pulsar LS125</span>
 			</div>
 		</div>
 	</section>
@@ -159,13 +161,13 @@
 	<section class="cta-final" aria-labelledby="titulo-cta-acerca">
 		<div class="cta-final-interna">
 			<div>
-				<p class="seccion-etiqueta">Código abierto</p>
-				<h2 id="titulo-cta-acerca">El catálogo es tuyo para aprender</h2>
-				<p>Clona el repo, ejecuta las pruebas, añade tu modelo favorito. Todo MIT.</p>
+				<p class="seccion-etiqueta">Tu próxima moto</p>
+				<h2 id="titulo-cta-acerca">Elige tu Bajaj Pulsar en Henvi del Sur</h2>
+				<p>Compara los <strong th:text="${estadisticas.totalPersonajes}">13</strong> modelos del catálogo y visítanos en Jr. Enrique Meiggs 105, Juliaca.</p>
 			</div>
 			<div class="cta-final-acciones">
-				<a class="btn btn-primario btn-grande" href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
-				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Colaborar</a>
+				<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver motos →</a>
+				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Consultar</a>
 			</div>
 		</div>
 	</section>
@@ -174,8 +176,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "AboutPage",
-		"name": "Acerca de Pulsar Catalog",
-		"description": "Pulsar Catalog: catálogo de modelos Bajaj Pulsar como proyecto educativo de testing en Java con Spring Boot, Thymeleaf y pruebas automatizadas.",
+		"name": "Acerca de Henvi del Sur E.I.R.L.",
+		"description": "Henvi del Sur E.I.R.L.: venta de motocicletas Bajaj Pulsar en Jr. Enrique Meiggs 105, Juliaca. Fichas técnicas y precios referenciales en Soles.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" },
 		"about": { "@id": "/#organizacion" }
