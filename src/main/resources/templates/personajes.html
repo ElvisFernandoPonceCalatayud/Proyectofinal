@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Personajes · Marvel Catalog', 'Catálogo de personajes del Universo Marvel. Filtra por universo o busca por nombre, alias, poder o equipo. Fichas detalladas con arcos argumentales, poderes y estadísticas.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Modelos Bajaj Pulsar · Pulsar Catalog', 'Catálogo de modelos Bajaj Pulsar. Filtra por categoría o busca por modelo, cilindrada o categoría. Fichas detalladas con características, precios referenciales en Soles y estadísticas.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -14,18 +14,18 @@
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span aria-current="page">Personajes</span>
+				<span aria-current="page">Motos</span>
 			</nav>
 			<p class="seccion-etiqueta">Catálogo completo</p>
-			<h1 id="titulo-catalogo">Personajes de Marvel</h1>
+			<h1 id="titulo-catalogo">Modelos Bajaj Pulsar</h1>
 			<p class="pagina-hero-texto">
-				Dieciocho iconos del Universo Marvel, seis universos y un catálogo: el tuyo.
-				Busca por nombre, alias, poder, equipo o universo, y descubre cada ficha.
+				Motos lineales urbanas, sport y pisteras con la identidad Bajaj Pulsar.
+				Busca por modelo, cilindrada o categoría, y descubre cada ficha con precio referencial en Soles.
 			</p>
 			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del catálogo">
-				<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes</span></li>
-				<li><strong th:text="${estadisticas.totalApariciones}">40000</strong><span>apariciones totales</span></li>
-				<li><strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.5</strong><span>popularidad media</span></li>
+				<li><strong th:text="${estadisticas.totalPersonajes}">13</strong><span>modelos disponibles</span></li>
+				<li><strong th:text="${#numbers.formatDecimal(1.0 * estadisticas.totalApariciones / estadisticas.totalPersonajes, 1, 0)}">177</strong><span>cilindrada promedio (cc)</span></li>
+				<li><strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.3</strong><span>popularidad media</span></li>
 			</ul>
 		</div>
 	</section>
@@ -34,22 +34,22 @@
 		<div class="catalogo-interna">
 			<div class="catalogo-herramientas">
 				<form class="catalogo-busqueda" method="get" th:action="@{/personajes}" role="search">
-					<label class="sr-only" for="busqueda-catalogo">Buscar personajes</label>
+					<label class="sr-only" for="busqueda-catalogo">Buscar modelos</label>
 					<span class="catalogo-busqueda-icono" aria-hidden="true">⌕</span>
 					<input id="busqueda-catalogo" name="q" type="search" inputmode="search" enterkeyhint="search" th:value="${busqueda}"
-						placeholder="Busca por personaje, alias, poder, equipo o universo...">
+						placeholder="Buscar modelo, cilindrada o categoría...">
 					<input type="hidden" name="universo" th:if="${!#strings.isEmpty(universoActivo)}" th:value="${universoActivo}">
 					<button class="btn btn-oscuro" type="submit">Buscar</button>
 				</form>
 
-				<nav class="filtros" aria-label="Filtrar personajes por universo">
+				<nav class="filtros" aria-label="Filtrar motos por categoría">
 					<a class="filtro" th:href="@{/personajes(q=${busqueda})}"
 						th:classappend="${#strings.isEmpty(universoActivo)} ? 'activo'"
-						th:attr="aria-current=${#strings.isEmpty(universoActivo)} ? 'true' : null">Todos</a>
+						th:attr="aria-current=${#strings.isEmpty(universoActivo)} ? 'true' : null">TODOS</a>
 					<a class="filtro" th:each="universo : ${universos}" th:href="@{/personajes(universo=${universo},q=${busqueda})}"
 						th:classappend="${universo == universoActivo} ? 'activo'"
 						th:attr="aria-current=${universo == universoActivo} ? 'true' : null"
-						th:text="${universo}">Marvel 616</a>
+						th:text="${universo}">N-SERIES</a>
 				</nav>
 			</div>
 
@@ -57,18 +57,18 @@
 				<div>
 					<h2 id="titulo-resultados" class="sr-only">Resultados</h2>
 					<p class="resultado" role="status" aria-live="polite">
-						<strong th:text="${#lists.size(personajes)}">18</strong>
-						<span th:text="${#lists.size(personajes) == 1} ? 'personaje encontrado' : 'personajes encontrados'">personajes encontrados</span>
+						<strong th:text="${#lists.size(personajes)}">13</strong>
+						<span th:text="${#lists.size(personajes) == 1} ? 'moto encontrada' : 'motos encontradas'">motos encontradas</span>
 					</p>
 					<p class="catalogo-filtro-activo" th:if="${hayFiltros}">
 						<span class="filtro-punto" aria-hidden="true"></span>
-						<span th:if="${!#strings.isEmpty(universoActivo)}" th:text="|Universo: ${universoActivo}|">Universo: Marvel 616</span>
+						<span th:if="${!#strings.isEmpty(universoActivo)}" th:text="|Categoría: ${universoActivo}|">Categoría: N-SERIES</span>
 						<span th:if="${!#strings.isEmpty(universoActivo) and busqueda != null}"> · </span>
-						<span th:if="${busqueda != null}" th:text="|Búsqueda: “${busqueda}”|">Búsqueda: “spider”</span>
-						<a th:href="@{/personajes}" aria-label="Limpiar filtros y ver todos los personajes">Limpiar filtros</a>
+						<span th:if="${busqueda != null}" th:text="|Búsqueda: “${busqueda}”|">Búsqueda: “n160”</span>
+						<a th:href="@{/personajes}" aria-label="Limpiar filtros y ver todos los modelos">Limpiar filtros</a>
 					</p>
 				</div>
-				<a class="enlace-ver" th:href="@{/ruta}">Ver universos y sagas →</a>
+				<a class="enlace-ver" th:href="@{/ruta}">Ver categorías y modelos →</a>
 			</div>
 
 			<div class="grid-cursos" th:if="${!#lists.isEmpty(personajes)}">
@@ -79,24 +79,24 @@
 
 			<div class="vacio catalogo-vacio" id="sin-resultados" role="status" aria-live="polite" th:if="${#lists.isEmpty(personajes)}">
 				<span class="vacio-icono" aria-hidden="true">⌕</span>
-				<h2>No encontramos ese personaje</h2>
-				<p th:if="${busqueda == null}">No hay personajes para este universo.</p>
+				<h2>No encontramos ese modelo</h2>
+				<p th:if="${busqueda == null}">No hay motos para esta categoría.</p>
 				<p th:if="${busqueda != null}">
-					No hay resultados para <strong th:text="|“${busqueda}”|">“spider”</strong>.
-					Prueba con otro nombre, poder o universo, o explora todo el catálogo.
+					No hay resultados para <strong th:text="|“${busqueda}”|">“n160”</strong>.
+					Prueba con otro modelo, cilindrada o categoría, o explora todo el catálogo.
 				</p>
-				<a class="btn btn-primario" th:href="@{/personajes}">Ver todos los personajes</a>
+				<a class="btn btn-primario" th:href="@{/personajes}">Ver todas las motos</a>
 			</div>
 
 			<div class="catalogo-ayuda" role="region" aria-labelledby="titulo-ayuda-catalogo">
 				<div>
 					<p class="seccion-etiqueta">¿Por dónde empezar?</p>
-					<h2 id="titulo-ayuda-catalogo">Elige por universo, no solo por popularidad</h2>
-					<p>Si te gustan los héroes callejeros, explora Marvel 616. Si prefieres lo cósmico, ve a Guardianes. Si buscas mutantes, filtra por Krakoa.</p>
+					<h2 id="titulo-ayuda-catalogo">Elige por categoría, no solo por cilindrada</h2>
+					<p>Si buscas agilidad diaria, explora URBANAS o N-SERIES. Si prefieres potencia y estilo naked, ve a NS-SERIES. Para motos sport y pisteras, revisa SPORT.</p>
 				</div>
 				<div class="catalogo-ayuda-acciones">
-					<a class="btn btn-primario" th:href="@{/ruta}">Ver todos los universos</a>
-					<a class="btn btn-fantasma" th:href="@{/contacto}">Sugerir personaje</a>
+					<a class="btn btn-primario" th:href="@{/ruta}">Ver todas las categorías</a>
+					<a class="btn btn-fantasma" th:href="@{/contacto}">Sugerir modelo</a>
 				</div>
 			</div>
 		</div>
@@ -106,8 +106,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "CollectionPage",
-		"name": "Personajes · Marvel Catalog",
-		"description": "Catálogo de personajes del Universo Marvel. Filtra por universo o busca por nombre, alias, poder o equipo.",
+		"name": "Modelos Bajaj Pulsar · Pulsar Catalog",
+		"description": "Catálogo de modelos Bajaj Pulsar. Filtra por categoría o busca por modelo, cilindrada o categoría.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" }
 	}

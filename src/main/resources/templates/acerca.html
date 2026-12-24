@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Acerca de Marvel Catalog', 'Marvel Catalog: el catálogo definitivo de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas. Proyecto educativo Java Testing con Spring Boot, Thymeleaf y 95 pruebas automatizadas.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Acerca de Pulsar Catalog', 'Pulsar Catalog: catálogo de modelos Bajaj Pulsar con fichas detalladas, categorías, cilindrada y precios referenciales en Soles. Proyecto educativo Java Testing con Spring Boot, Thymeleaf y pruebas automatizadas.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -17,10 +17,10 @@
 				<span aria-current="page">Acerca</span>
 			</nav>
 			<p class="seccion-etiqueta">El proyecto</p>
-			<h1 id="titulo-acerca">Acerca de Marvel Catalog</h1>
+			<h1 id="titulo-acerca">Acerca de Pulsar Catalog</h1>
 			<p class="pagina-hero-texto">
-				Un catálogo de personajes Marvel construido como proyecto educativo de testing en Java.
-				18 personajes, 6 universos, 12+ arcos argumentales y 95 pruebas automatizadas.
+				Un catálogo de modelos Bajaj Pulsar construido como proyecto educativo de testing en Java.
+				13 modelos, 5 categorías, fichas técnicas y precios referenciales en Soles.
 			</p>
 		</div>
 	</section>
@@ -31,30 +31,30 @@
 				<p class="seccion-etiqueta">Nuestra misión</p>
 				<h2 id="titulo-mision">El dominio perfecto para aprender testing</h2>
 				<p>
-					Marvel Catalog nace como proyecto formativo: un dominio rico (personajes, poderes, arcos, equipos, universos)
-					que permite demostrar patrones reales de testing —unitario, integración, E2E, BDD— con datos que importan.
+					Pulsar Catalog nace como proyecto formativo: un dominio rico (modelos, cilindrada, categorías, equipamiento, precios)
+					que permite demostrar patrones reales de testing —unitario, integración, E2E, BDD— con datos cercanos y editables.
 				</p>
 				<p>
-					Cada ficha es un aggregate root. Cada arco es un value object. Cada universo es un bounded context.
-					El testing no es un extra: es la forma en que validamos que el canon se respeta.
+					Cada ficha es un aggregate root. Cada sección es un value object. Cada categoría es un bounded context.
+					El testing no es un extra: es la forma en que validamos que los datos del catálogo se mantienen coherentes.
 				</p>
 				<div class="acerca-enlaces">
 					<a class="btn btn-primario" th:href="@{/personajes}">Explorar catálogo</a>
-					<a class="btn btn-fantasma" th:href="@{/ruta}">Ver universos</a>
+					<a class="btn btn-fantasma" th:href="@{/ruta}">Ver categorías</a>
 				</div>
 			</div>
 
-			<aside class="acerca-datos" aria-label="Estadísticas de Marvel Catalog">
+			<aside class="acerca-datos" aria-label="Estadísticas de Pulsar Catalog">
 				<div class="dato">
-					<strong th:text="${estadisticas.totalPersonajes}">18</strong>
-					<span>personajes</span>
+					<strong th:text="${estadisticas.totalPersonajes}">13</strong>
+					<span>modelos</span>
 				</div>
 				<div class="dato">
-					<strong th:text="${estadisticas.totalApariciones}">40000+</strong>
-					<span>apariciones totales</span>
+					<strong th:text="${estadisticas.totalApariciones}">2130+</strong>
+					<span>cc en catálogo</span>
 				</div>
 				<div class="dato">
-					<strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.5</strong>
+					<strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.3</strong>
 					<span>popularidad media</span>
 				</div>
 				<div class="dato">
@@ -76,9 +76,9 @@
 			</div>
 			<div class="valores-grid">
 				<article class="valor-card">
-					<span class="valor-icono" aria-hidden="true">🕷️</span>
+					<span class="valor-icono" aria-hidden="true">🏍️</span>
 					<h3>Dominio rico, tests expresivos</h3>
-					<p>Personajes, arcos, universos: el lenguaje del negocio dicta los nombres de las pruebas.</p>
+					<p>Modelos, categorías y cilindradas: el lenguaje del negocio dicta los nombres de las pruebas.</p>
 				</article>
 				<article class="valor-card">
 					<span class="valor-icono" aria-hidden="true">🧪</span>
@@ -88,7 +88,7 @@
 				<article class="valor-card">
 					<span class="valor-icono" aria-hidden="true">🚀</span>
 					<h3>CSS como design system</h3>
-					<p>Variables, tokens, movimiento reducido, alto contraste, impresión. El tema Marvel es mantenible.</p>
+					<p>Variables, tokens, movimiento reducido, alto contraste, impresión. El tema Pulsar es mantenible.</p>
 				</article>
 			</div>
 		</div>
@@ -139,7 +139,7 @@
 			<div>
 				<p class="seccion-etiqueta">Patrones de arquitectura</p>
 				<h2 id="titulo-stack">Aplicados en el código</h2>
-				<p class="seccion-subtitulo">No son teoría: cada uno resuelve un problema real del dominio Marvel.</p>
+				<p class="seccion-subtitulo">No son teoría: cada uno resuelve un problema real del dominio del catálogo.</p>
 			</div>
 			<div class="stack-chips" role="group" aria-label="Patrones aplicados">
 				<span>Aggregate Root (Personaje)</span>
@@ -147,7 +147,7 @@
 				<span>Repository Pattern (PersonajeService)</span>
 				<span>Page Object Model (E2E)</span>
 				<span>DataProvider (TestNG)</span>
-				<span>Bounded Context (Universos)</span>
+				<span>Bounded Context (Categorías)</span>
 				<span>Domain Events (futuro)</span>
 				<span>CQRS (lectura/escritura)</span>
 				<span>Event Sourcing (futuro)</span>
@@ -161,7 +161,7 @@
 			<div>
 				<p class="seccion-etiqueta">Código abierto</p>
 				<h2 id="titulo-cta-acerca">El catálogo es tuyo para aprender</h2>
-				<p>Clona el repo, ejecuta las pruebas, añade tu personaje favorito. Todo MIT.</p>
+				<p>Clona el repo, ejecuta las pruebas, añade tu modelo favorito. Todo MIT.</p>
 			</div>
 			<div class="cta-final-acciones">
 				<a class="btn btn-primario btn-grande" href="https://github.com/miguelgom0509-byte/java-testing" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
@@ -174,8 +174,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "AboutPage",
-		"name": "Acerca de Marvel Catalog",
-		"description": "Marvel Catalog: catálogo de personajes del Universo Marvel como proyecto educativo de testing en Java con Spring Boot, Thymeleaf y 95 pruebas automatizadas.",
+		"name": "Acerca de Pulsar Catalog",
+		"description": "Pulsar Catalog: catálogo de modelos Bajaj Pulsar como proyecto educativo de testing en Java con Spring Boot, Thymeleaf y pruebas automatizadas.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" },
 		"about": { "@id": "/#organizacion" }

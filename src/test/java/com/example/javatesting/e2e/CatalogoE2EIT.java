@@ -18,25 +18,25 @@ import com.example.javatesting.e2e.pages.RutaPage;
 class CatalogoE2EIT extends E2EBase {
 
 	@Test
-	void navegaPorElCatalogoFiltraYAbreUnPersonaje() {
+	void navegaPorElCatalogoFiltraYAbreUnModelo() {
 		try {
 			InicioPage inicio = new InicioPage(driver, baseUrl()).abrir();
-			assertTrue(inicio.tituloDocumento().contains("Marvel Catalog"));
+			assertTrue(inicio.tituloDocumento().contains("Pulsar Catalog"));
 
 			CatalogoPage catalogo = inicio.irACursos();
-			assertEquals("Personajes de Marvel", catalogo.titulo());
+			assertEquals("Modelos Bajaj Pulsar", catalogo.titulo());
 
-			catalogo.filtrarPorUniverso("Marvel 616");
-			assertTrue(catalogo.contieneCurso("Spider-Man"));
-			assertTrue(catalogo.contieneCurso("Capitán América"));
-			assertFalse(catalogo.contieneCurso("Gamora"));
+			catalogo.filtrarPorUniverso("N-SERIES");
+			assertTrue(catalogo.contieneCurso("N160 FI 2027"));
+			assertTrue(catalogo.contieneCurso("N125"));
+			assertFalse(catalogo.contieneCurso("NS400Z"));
 
-			PersonajeDetallePage detalle = catalogo.abrirPersonaje("spider-man");
-			assertEquals("Peter Parker / Spider-Man", detalle.titulo());
-			assertTrue(detalle.fuente().contains("Arcos argumentales"));
-			assertTrue(detalle.fuente().contains("Poderes principales"));
-			assertTrue(detalle.fuente().contains("Equipos principales"));
-			assertTrue(detalle.fuente().contains("Aliados"));
+			PersonajeDetallePage detalle = catalogo.abrirPersonaje("pulsar-n160-fi-2027");
+			assertEquals("Bajaj Pulsar N160 FI 2027 / N160 FI 2027", detalle.titulo());
+			assertTrue(detalle.fuente().contains("Secciones de la ficha"));
+			assertTrue(detalle.fuente().contains("Características principales"));
+			assertTrue(detalle.fuente().contains("Categorías principales"));
+			assertTrue(detalle.fuente().contains("Modelos relacionados"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("catalogo");
@@ -45,22 +45,21 @@ class CatalogoE2EIT extends E2EBase {
 	}
 
 	@Test
-	void buscaPersonajesPorTextoYCombinaConElUniverso() {
+	void buscaModelosPorTextoYCombinaConLaCategoria() {
 		try {
 			CatalogoPage catalogo = new CatalogoPage(driver, baseUrl()).abrir();
 
-			catalogo.buscar("spider");
-			// "spider" coincide con Spider-Man, Miles Morales, Venom, Daredevil, Punisher, Luke Cage, Ms. Marvel, Sentry, Captain Marvel
-			assertEquals(9, catalogo.cantidadCursos());
-			assertTrue(catalogo.contieneCurso("Spider-Man"));
-			assertFalse(catalogo.contieneCurso("Iron Man"));
+			catalogo.buscar("n160");
+			// "n160" coincide con N160 FI 2027 y con modelos que lo mencionan como aliado
+			assertEquals(3, catalogo.cantidadCursos());
+			assertTrue(catalogo.contieneCurso("N160 FI 2027"));
+			assertFalse(catalogo.contieneCurso("NS400Z"));
 
 			catalogo.limpiarFiltros();
-			catalogo.filtrarPorUniverso("Cosmico");
-			catalogo.buscar("gamora");
-			// "gamora" en universo Cosmico coincide con Gamora, Rocket, Groot, Silver Surfer (mencionan a Gamora en arcos/aliados)
-			assertEquals(4, catalogo.cantidadCursos());
-			assertTrue(catalogo.contieneCurso("Gamora"));
+			catalogo.filtrarPorUniverso("NS-SERIES");
+			catalogo.buscar("400");
+			assertEquals(2, catalogo.cantidadCursos());
+			assertTrue(catalogo.contieneCurso("NS400Z"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("catalogo-busqueda");
@@ -69,38 +68,38 @@ class CatalogoE2EIT extends E2EBase {
 	}
 
 	@Test
-	void despliegaLosArcosYPoderesDelPersonaje() {
+	void despliegaLasSeccionesYCaracteristicasDelModelo() {
 		try {
-			PersonajeDetallePage detalle = new PersonajeDetallePage(driver, baseUrl()).abrir("spider-man");
+			PersonajeDetallePage detalle = new PersonajeDetallePage(driver, baseUrl()).abrir("pulsar-n160-fi-2027");
 
 			assertTrue(detalle.cantidadArcos() > 1);
 			assertFalse(detalle.arcoAbierto(1));
 
 			detalle.abrirArco(1);
 			assertTrue(detalle.arcoAbierto(1));
-			// Verificar que el arco tiene contenido (no está vacío)
+			// Verificar que la sección tiene contenido (no está vacía)
 			String contenido = detalle.contenidoArco(1);
-			assertTrue(contenido.length() > 50, "El arco debería tener contenido sustancial: " + contenido);
+			assertTrue(contenido.length() > 50, "La sección debería tener contenido sustancial: " + contenido);
 
 			detalle.compartir();
 		}
 		catch (RuntimeException ex) {
-			guardarDiagnostico("detalle-personaje");
+			guardarDiagnostico("detalle-modelo");
 			throw ex;
 		}
 	}
 
 	@Test
-	void navegaPorLosUniversosYLaPaginaAcerca() {
+	void navegaPorLasCategoriasYLaPaginaAcerca() {
 		try {
 			InicioPage inicio = new InicioPage(driver, baseUrl()).abrir();
 
 			RutaPage ruta = inicio.irARuta();
-			assertEquals("Universos y sagas épicas", ruta.titulo());
-			assertTrue(ruta.fuente().contains("Marvel 616"));
+			assertEquals("Categorías y líneas Pulsar", ruta.titulo());
+			assertTrue(ruta.fuente().contains("N-SERIES"));
 
 			AcercaPage acerca = new InicioPage(driver, baseUrl()).abrir().irAAcerca();
-			assertEquals("Acerca de Marvel Catalog", acerca.titulo());
+			assertEquals("Acerca de Pulsar Catalog", acerca.titulo());
 			assertTrue(acerca.fuente().contains("El dominio perfecto para aprender testing"));
 		}
 		catch (RuntimeException ex) {
@@ -116,7 +115,7 @@ class CatalogoE2EIT extends E2EBase {
 			assertEquals("Hablemos", contacto.titulo());
 
 			contacto.completar("Fan E2E", "fan.e2e@example.com",
-					"Quiero sugerir a Deadpool para el catálogo.").enviar();
+					"Quiero sugerir la Bajaj Pulsar RS200 para el catálogo.").enviar();
 
 			assertTrue(contacto.mensajeExito().contains("Mensaje enviado correctamente."));
 			assertTrue(contacto.urlActual().endsWith("/contacto"));

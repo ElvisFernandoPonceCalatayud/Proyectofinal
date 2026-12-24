@@ -14,7 +14,7 @@ class TareasE2EIT extends E2EBase {
 	void flujoCompletoCrearCompletarYEliminar() {
 		try {
 			TareasPage tareas = new TareasPage(driver, baseUrl()).abrir();
-			assertTrue(tareas.tituloDocumento().contains("Marvel Catalog"));
+			assertTrue(tareas.tituloDocumento().contains("Pulsar Catalog"));
 
 			String titulo = "Tarea E2E " + System.currentTimeMillis();
 			tareas.crear(titulo);

@@ -5,47 +5,47 @@
 <article class="curso-card" th:fragment="tarjeta(personaje)"
 	th:attr="aria-labelledby=|titulo-personaje-${personaje.slug}|">
 	<div class="curso-miniatura" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
-		<span class="curso-insignia" th:if="${!#strings.isEmpty(personaje.rareza)}" th:text="${personaje.rareza}">Legendario</span>
-		<span class="curso-nivel" th:text="${personaje.universo}">Universo</span>
-		<span class="curso-retrato" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">S</span>
+		<span class="curso-insignia" th:if="${!#strings.isEmpty(personaje.rareza)}" th:text="${personaje.rareza}">NUEVO 2027</span>
+		<span class="curso-nivel" th:text="${personaje.universo}">Categoría</span>
+		<span class="curso-retrato" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">N</span>
 		<img class="curso-retrato-img" th:src="${personaje.imagenUrl}"
 			th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"
 			width="400" height="560" loading="lazy" decoding="async"
 			onerror="this.hidden=true">
-		<span class="curso-horas" th:text="|${personaje.anioDebut}|">1962</span>
+		<span class="curso-horas" th:text="|${personaje.anioDebut}|">2027</span>
 	</div>
 	<div class="curso-cuerpo">
 		<div class="curso-cabecera">
-			<h3 th:id="|titulo-personaje-${personaje.slug}|" th:text="${personaje.nombre} + ' / ' + ${personaje.alias}">Personaje</h3>
-			<p class="curso-subtitulo" th:text="${personaje.descripcion}">Descripción del personaje</p>
+			<h3 th:id="|titulo-personaje-${personaje.slug}|" th:text="${personaje.nombre} + ' / ' + ${personaje.alias}">Bajaj Pulsar</h3>
+			<p class="curso-subtitulo" th:text="${personaje.descripcion}">Descripción del modelo</p>
 		</div>
-		<p class="curso-descripcion" th:text="${personaje.biografia}">Biografía del personaje.</p>
+		<p class="curso-descripcion" th:text="${personaje.biografia}">Precio referencial y ficha técnica.</p>
 		<div class="curso-rating">
 			<span class="estrellas" aria-hidden="true">★★★★★</span>
 			<strong th:text="${#numbers.formatDecimal(personaje.popularidad, 1, 1)}">9.5</strong>
-			<span th:text="|(${personaje.apariciones} apariciones)|">(1000 apariciones)</span>
+			<span th:text="|(${personaje.apariciones} cc)|">(165 cc)</span>
 		</div>
 		<div class="curso-meta">
-			<span th:text="|Universo: ${personaje.universo}|">Universo</span>
+			<span th:text="|Categoría: ${personaje.universo}|">Categoría: N-SERIES</span>
 			<span aria-hidden="true">·</span>
-			<span th:text="|Afiliación: ${personaje.afiliacion}|">Equipo</span>
+			<span th:text="|Línea: ${personaje.afiliacion}|">Bajaj Auto</span>
 		</div>
-		<div class="equipos-lista" th:if="${!#lists.isEmpty(personaje.equipos)}" aria-label="Equipos del personaje">
+		<div class="equipos-lista" th:if="${!#lists.isEmpty(personaje.equipos)}" aria-label="Categorías del modelo">
 			<span th:each="equipo : ${personaje.equipos}" class="equipo-item">
-				<span class="equipo-logo" th:attr="title=${equipo}" role="img" th:aria-label="|Logo de ${equipo}|">
-					<img th:src="@{/img/teams/{slug}(slug=${#strings.toLowerCase(#strings.replace(equipo, ' ', '-'))} + '.png')}" th:alt="|Logo de ${equipo}|" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-					<span class="equipo-fallback" style="display:none;" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">AVG</span>
+				<span class="equipo-logo" th:attr="title=${equipo}" role="img" th:aria-label="|Insignia de ${equipo}|">
+					<img th:src="@{/img/teams/{slug}(slug=${#strings.toLowerCase(#strings.replace(equipo, ' ', '-'))} + '.png')}" th:alt="|Insignia de ${equipo}|" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+					<span class="equipo-fallback" style="display:none;" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">N-S</span>
 				</span>
-				<span th:text="${equipo}">Equipo</span>
+				<span th:text="${equipo}">Categoría</span>
 			</span>
 		</div>
 		<div class="curso-temas">
-			<span th:each="poder : ${personaje.poderes}" th:text="${poder}">Poder</span>
+			<span th:each="poder : ${personaje.poderes}" th:text="${poder}">Característica</span>
 		</div>
 		<div class="curso-pie">
 			<span class="curso-instructor">
-				<span class="instructor-mini" aria-hidden="true" th:text="${#strings.substring(personaje.creador, 0, 1)}">C</span>
-				<span th:text="${personaje.creador}">Creador</span>
+				<span class="instructor-mini" aria-hidden="true" th:text="${#strings.substring(personaje.creador, 0, 1)}">B</span>
+				<span th:text="${personaje.creador}">Bajaj Auto</span>
 			</span>
 			<a class="curso-enlace" th:href="@{/personajes/{slug}(slug=${personaje.slug})}"
 				th:id="|personaje-${personaje.slug}|"

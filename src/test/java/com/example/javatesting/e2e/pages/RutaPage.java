@@ -3,7 +3,7 @@ package com.example.javatesting.e2e.pages;
 import org.openqa.selenium.WebDriver;
 
 /**
- * Ruta de aprendizaje en tres fases.
+ * Página de categorías y líneas del catálogo.
  */
 public class RutaPage extends PaginaBase {
 

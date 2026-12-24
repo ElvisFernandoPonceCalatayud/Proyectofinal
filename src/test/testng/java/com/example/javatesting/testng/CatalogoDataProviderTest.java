@@ -29,17 +29,17 @@ public class CatalogoDataProviderTest {
 	@DataProvider(name = "personajes")
 	public Object[][] personajes() {
 		return new Object[][] {
-				{ "spider-man", "Peter Parker", "Spider-Man", "Marvel 616" },
-				{ "iron-man", "Tony Stark", "Iron Man", "Marvel 616" },
-				{ "captain-america", "Steve Rogers", "Capitán América", "Marvel 616" },
-				{ "thor", "Thor Odinson", "Thor", "Marvel 616" },
-				{ "hulk", "Bruce Banner", "Hulk", "Marvel 616" },
-				{ "black-widow", "Natasha Romanoff", "Viuda Negra", "Marvel 616" },
-				{ "wolverine", "James Howlett / Logan", "Lobezno", "Mutante" },
-				{ "scarlet-witch", "Wanda Maximoff", "Bruja Escarlata", "Mutante" } };
+				{ "pulsar-n160-fi-2027", "Bajaj Pulsar N160 FI 2027", "N160 FI 2027", "N-SERIES" },
+				{ "pulsar-ns400z", "Bajaj Pulsar NS400Z", "NS400Z", "NS-SERIES" },
+				{ "pulsar-ns200", "Bajaj Pulsar NS200", "NS200", "NS-SERIES" },
+				{ "pulsar-n125", "Bajaj Pulsar N125", "N125", "N-SERIES" },
+				{ "pulsar-ls125", "Bajaj Pulsar LS125", "LS125", "URBANAS" },
+				{ "pulsar-rs200", "Bajaj Pulsar RS200", "RS200", "SPORT" },
+				{ "pulsar-f125", "Bajaj Pulsar F125", "F125", "FI / UG" },
+				{ "pulsar-150-fi", "Bajaj Pulsar 150 FI", "150 FI", "FI / UG" } };
 	}
 
-	@Test(dataProvider = "personajes", description = "Cada personaje se recupera por su slug")
+	@Test(dataProvider = "personajes", description = "Cada modelo se recupera por su slug")
 	public void recuperaCadaPersonaje(String slug, String nombre, String alias, String universo) {
 		Personaje personaje = servicio.buscarPorSlug(slug);
 		assertEquals(personaje.nombre(), nombre);
@@ -51,18 +51,19 @@ public class CatalogoDataProviderTest {
 	@DataProvider(name = "busquedas")
 	public Object[][] busquedas() {
 		return new Object[][] {
-				{ "spider", null, 9 },
-				{ "tony stark", null, 3 },
-				{ "steve rogers", null, 1 },
-				{ "thor odinson", null, 1 },
-				{ "bruce banner", null, 1 },
-				{ "marvel 616", "Marvel 616", 20 },
-				{ "cosmico", "Cosmico", 6 },
-				{ "mutante", "Mutante", 4 },
+				{ "n160", null, 3 },
+				{ "ns400z", null, 4 },
+				{ "bajaj pulsar", null, 13 },
+				{ "373", null, 1 },
+				{ null, "N-SERIES", 3 },
+				{ null, "NS-SERIES", 3 },
+				{ null, "FI / UG", 3 },
+				{ null, "SPORT", 2 },
+				{ null, "URBANAS", 2 },
 				{ "noexiste", null, 0 } };
 	}
 
-	@Test(dataProvider = "busquedas", description = "La búsqueda combina texto y universo")
+	@Test(dataProvider = "busquedas", description = "La búsqueda combina texto y categoría")
 	public void buscaPorTextoYUniverso(String texto, String universo, int esperados) {
 		List<Personaje> resultados = servicio.buscar(universo, texto);
 		assertEquals(resultados.size(), esperados);
@@ -71,7 +72,7 @@ public class CatalogoDataProviderTest {
 	@Test(description = "Las estadísticas resumen el catálogo")
 	public void calculaEstadisticas() {
 		var estadisticas = servicio.estadisticas();
-		assertEquals(estadisticas.totalPersonajes(), 34);
+		assertEquals(estadisticas.totalPersonajes(), 13);
 		assertTrue(estadisticas.totalApariciones() > 0);
 		assertTrue(estadisticas.popularidadMedia() >= 9.0);
 	}

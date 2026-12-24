@@ -9,7 +9,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
- * Detalle de un personaje: arcos argumentales, poderes y acciones de compartir.
+ * Detalle de un modelo: secciones de la ficha, características y acciones de compartir.
  */
 public class PersonajeDetallePage extends PaginaBase {
 

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Inicio · Marvel Catalog', 'Catálogo oficial de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas. Explora a Spider-Man, Iron Man, Capitán América, Thor y más.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Inicio · Pulsar Catalog', 'Catálogo de modelos Bajaj Pulsar. Fichas detalladas, categorías, cilindrada, características y precios referenciales en Soles. Explora la N160 FI 2027, NS200, NS400Z, N125 y más.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -12,47 +12,47 @@
 	<section class="hero" aria-labelledby="titulo-hero">
 		<div class="hero-interna">
 			<div class="hero-texto">
-				<p class="hero-etiqueta">Marvel Catalog · Personajes oficiales</p>
-				<h1 id="titulo-hero">El Universo Marvel.<br><em>Un personaje a la vez.</em></h1>
+				<p class="hero-etiqueta">Pulsar Catalog · Modelos Bajaj Pulsar</p>
+				<h1 id="titulo-hero">La familia Bajaj Pulsar.<br><em>Una moto a la vez.</em></h1>
 				<p class="hero-subtitulo">
-					Fichas completas de los héroes y villanos más icónicos.
-					<strong>Poderes</strong>, <strong>arcos argumentales</strong>, <strong>equipos</strong> y <strong>estadísticas</strong>.
-					Canon Marvel 616, Cósmico, Mutante, Místico y Tecnológico.
+					Fichas completas de motos lineales urbanas, sport y pisteras.
+					<strong>Cilindrada</strong>, <strong>características</strong>, <strong>categorías</strong> y <strong>precios referenciales en Soles</strong>.
+					Categorías N-SERIES, NS-SERIES, FI / UG, SPORT y URBANAS.
 				</p>
 				<div class="hero-acciones">
-					<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Explorar personajes</a>
-					<a class="btn btn-fantasma btn-grande" th:href="@{/ruta}">Ver universos</a>
+					<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Explorar motos</a>
+					<a class="btn btn-fantasma btn-grande" th:href="@{/ruta}">Ver categorías</a>
 				</div>
-				<p class="hero-nota">Datos oficiales · Actualizado 2026 · Acceso libre</p>
+				<p class="hero-nota">Precios referenciales en Soles · Actualizado 2026 · Acceso libre</p>
 				<ul class="hero-metricas" aria-label="Resumen del catálogo">
-					<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes</span></li>
-					<li><strong th:text="${estadisticas.totalApariciones}">40000</strong><span>apariciones</span></li>
-					<li><strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.5</strong><span>popularidad media</span></li>
+					<li><strong th:text="${estadisticas.totalPersonajes}">13</strong><span>modelos disponibles</span></li>
+					<li><strong th:text="${estadisticas.totalApariciones}">2130</strong><span>cilindrada total (cc)</span></li>
+					<li><strong th:text="${#numbers.formatDecimal(estadisticas.popularidadMedia, 1, 1)}">9.3</strong><span>popularidad media</span></li>
 				</ul>
 			</div>
 
-			<aside class="hero-tarjeta" aria-label="Personaje destacado" th:with="destacado=${personajes[0]}">
-				<span class="hero-tarjeta-badge" th:text="${destacado.rareza}">Legendario</span>
+			<aside class="hero-tarjeta" aria-label="Modelo destacado" th:with="destacado=${personajes[0]}">
+				<span class="hero-tarjeta-badge" th:text="${destacado.rareza}">NUEVO 2027</span>
 				<div class="hero-miniatura" th:classappend="|miniatura-${destacado.estilo} miniatura-${destacado.slug}|">
-					<span class="hero-miniatura-inicial" aria-hidden="true" th:text="${#strings.substring(destacado.alias, 0, 1)}">S</span>
+					<span class="hero-miniatura-inicial" aria-hidden="true" th:text="${#strings.substring(destacado.alias, 0, 1)}">N</span>
 					<img class="hero-miniatura-img" th:src="${destacado.imagenUrl}"
 						th:alt="|Ilustración de ${destacado.alias} (${destacado.nombre})|"
 						width="400" height="560" decoding="async" fetchpriority="high"
 						onerror="this.hidden=true">
 				</div>
-				<h2 th:text="${destacado.nombre} + ' / ' + ${destacado.alias}">Peter Parker / Spider-Man</h2>
-				<p class="hero-tarjeta-meta hero-tarjeta-descripcion" th:text="${destacado.descripcion}">El trepamuros de Queens...</p>
+				<h2 th:text="${destacado.nombre} + ' / ' + ${destacado.alias}">Bajaj Pulsar N160 FI 2027 / N160 FI 2027</h2>
+				<p class="hero-tarjeta-meta hero-tarjeta-descripcion" th:text="${destacado.descripcion}">Diseño aerodinámico, foco LED y enfoque urbano.</p>
 				<div class="hero-tarjeta-rating">
 					<span class="estrellas" aria-hidden="true">★★★★★</span>
 					<strong th:text="${#numbers.formatDecimal(destacado.popularidad, 1, 1)}">9.8</strong>
-					<span th:text="|(${destacado.apariciones} apariciones)|">(3847 apariciones)</span>
+					<span th:text="|(${destacado.apariciones} cc)|">(165 cc)</span>
 				</div>
-				<p class="hero-tarjeta-meta hero-tarjeta-universo" th:text="|${destacado.universo} · ${destacado.afiliacion}|">Marvel 616 · Vengadores</p>
-				<ul class="hero-miniatura-chips" aria-label="Poderes destacados">
-					<li class="miniatura-chip" th:each="poder : ${destacado.poderes}" th:text="${poder}">Sentido arácnido</li>
+				<p class="hero-tarjeta-meta hero-tarjeta-universo" th:text="|${destacado.universo} · ${destacado.afiliacion}|">N-SERIES · Bajaj Auto · Línea N</p>
+				<ul class="hero-miniatura-chips" aria-label="Características destacadas">
+					<li class="miniatura-chip" th:each="poder : ${destacado.poderes}" th:text="${poder}">Foco LED</li>
 				</ul>
 				<a class="btn btn-primario btn-bloque" th:href="@{/personajes/{slug}(slug=${destacado.slug})}">Ver ficha completa</a>
-				<p class="hero-tarjeta-precio">Gratis <span>· Acceso ilimitado</span></p>
+				<p class="hero-tarjeta-precio">Precio referencial en Soles <span>· Consulta la ficha</span></p>
 			</aside>
 		</div>
 	</section>
@@ -61,8 +61,8 @@
 		<div class="seccion-cabecera">
 			<div>
 				<p class="seccion-etiqueta">Catálogo</p>
-				<h2 id="titulo-personajes">Personajes del Universo Marvel</h2>
-				<p class="seccion-subtitulo">Desde los Vengadores originales hasta los Guardianes de la Galaxia. Explora, filtra y descubre.</p>
+				<h2 id="titulo-personajes">Modelos Bajaj Pulsar</h2>
+				<p class="seccion-subtitulo">Desde las urbanas 125 cc hasta las NS de mayor cilindrada. Explora, filtra y compara.</p>
 			</div>
 			<a class="enlace-ver" th:href="@{/personajes}">Ver catálogo completo →</a>
 		</div>
@@ -78,21 +78,21 @@
 		<div class="beneficios-interna">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">Por qué Marvel Catalog</p>
-					<h2 id="titulo-beneficios">El catálogo definitivo para fans y desarrolladores</h2>
-					<p class="seccion-subtitulo">Datos estructurados, API-ready y diseñado para aprender Java testing con un dominio que apasiona.</p>
+					<p class="seccion-etiqueta">Por qué Pulsar Catalog</p>
+					<h2 id="titulo-beneficios">El catálogo práctico para moteros y desarrolladores</h2>
+					<p class="seccion-subtitulo">Datos estructurados, precios editables y diseñado para aprender Java testing con un dominio que apasiona.</p>
 				</div>
 			</div>
 			<div class="beneficios-grid">
 				<article class="beneficio-card">
-					<span class="beneficio-icono" aria-hidden="true">🕷️</span>
-					<h3>Datos reales de Marvel</h3>
-					<p>18 personajes con fichas completas: poderes, arcos, equipos, aliados y estadísticas canon.</p>
+					<span class="beneficio-icono" aria-hidden="true">🏍️</span>
+					<h3>Modelos Bajaj Pulsar</h3>
+					<p>13 modelos con fichas completas: cilindrada, equipamiento, categorías y precios referenciales en Soles.</p>
 				</article>
 				<article class="beneficio-card">
 					<span class="beneficio-icono" aria-hidden="true">🧪</span>
 					<h3>Testing de verdad</h3>
-					<p>JUnit, Selenium, TestNG, H2. El dominio Marvel hace que cada prueba tenga sentido narrativo.</p>
+					<p>JUnit, Selenium, TestNG, H2. El dominio de motos hace que cada prueba tenga sentido concreto.</p>
 				</article>
 				<article class="beneficio-card">
 					<span class="beneficio-icono" aria-hidden="true">🚀</span>
@@ -132,7 +132,7 @@
 				<div class="demo-cabecera">
 					<div>
 						<p class="seccion-etiqueta">Proyecto técnico</p>
-						<h2 id="titulo-proyecto">Gestor de tareas Marvel</h2>
+						<h2 id="titulo-proyecto">Gestor de tareas Pulsar</h2>
 						<p>La demo interactiva que construyes en el proyecto: tareas con estado, validación y pruebas E2E.</p>
 					</div>
 					<span class="insignia">demo en vivo</span>
@@ -184,7 +184,7 @@
 					<h3>Stack del proyecto</h3>
 					<ul class="checklist" aria-label="Stack técnico">
 						<li>Java 21 · Spring Boot 4.2</li>
-						<li>Thymeleaf · CSS Marvel Theme</li>
+						<li>Thymeleaf · CSS Pulsar Theme</li>
 						<li>JUnit 5 · Mockito · AssertJ</li>
 						<li>Selenium 4 · TestNG · H2</li>
 					</ul>
@@ -201,31 +201,31 @@
 	<section class="como-ejecutar" id="ruta" aria-labelledby="titulo-ruta">
 		<div class="ejecutar-card">
 			<div class="ejecutar-texto">
-				<p class="seccion-etiqueta">Universos y sagas</p>
-				<h2 id="titulo-ruta">Explora el Multiverso Marvel</h2>
-				<p>Desde la Tierra-616 hasta el Cósmico, pasando por Krakoa y el Microverso.</p>
-				<a class="btn btn-primario" th:href="@{/ruta}">Ver universos</a>
+				<p class="seccion-etiqueta">Categorías y líneas</p>
+				<h2 id="titulo-ruta">Explora las categorías Pulsar</h2>
+				<p>De las urbanas 125 cc hasta la NS400Z de 373 cc, pasando por las clásicas FI / UG.</p>
+				<a class="btn btn-primario" th:href="@{/ruta}">Ver categorías</a>
 			</div>
 			<div class="ejecutar-pasos">
 				<div class="paso">
 					<span class="paso-numero">1</span>
 					<div>
-						<strong>Marvel 616</strong>
-						<p>La continuidad principal: Vengadores, X-Men, Cuatro Fantásticos.</p>
+						<strong>N-SERIES y URBANAS</strong>
+						<p>Líneas ágiles y económicas: N160 FI 2027, N150, N125, LS125 y Pulsar 125.</p>
 					</div>
 				</div>
 				<div class="paso">
 					<span class="paso-numero">2</span>
 					<div>
-						<strong>Cósmico y Místico</strong>
-						<p>Guardianes, Inhumanos, Doctor Extraño, Entidades Abstractas.</p>
+						<strong>NS-SERIES y SPORT</strong>
+						<p>Carácter deportivo y pistero: NS400Z, NS200, NS160, RS200 y F250.</p>
 					</div>
 				</div>
 				<div class="paso">
 					<span class="paso-numero">3</span>
 					<div>
-						<strong>Mutante y Tecnológico</strong>
-						<p>Krakoa, X-Men, Stark Industries, Wakanda, Arma X.</p>
+						<strong>FI / UG</strong>
+						<p>Inyección electrónica y equipamiento: F125, 150 FI y UG150.</p>
 					</div>
 				</div>
 			</div>
@@ -237,37 +237,37 @@
 			<div class="seccion-cabecera">
 				<div>
 					<p class="seccion-etiqueta">Ejemplos de la comunidad</p>
-					<h2 id="titulo-testimonios">Lo que opinan desarrolladores y fans <small>(ejemplos)</small></h2>
+					<h2 id="titulo-testimonios">Lo que opinan desarrolladores y moteros <small>(ejemplos)</small></h2>
 				</div>
 			</div>
 			<div class="testimonios-grid">
 				<article class="testimonio-card">
-					<p class="testimonio-texto">“Por fin un proyecto de testing con un dominio que me apasiona. Las pruebas de Spider-Man vs Venom tienen más sentido que cualquier TODO app.”</p>
+					<p class="testimonio-texto">“Por fin un proyecto de testing con un dominio que me apasiona. Comparar la N160 FI 2027 con la NS200 en las pruebas tiene más sentido que cualquier TODO app.”</p>
 					<div class="testimonio-autor">
 						<span class="testimonio-avatar" aria-hidden="true">PR</span>
 						<div>
 							<strong>Pedro R.</strong>
-							<span>Full Stack Developer · Fan de Spider-Man</span>
+							<span>Full Stack Developer · Fan de Bajaj Pulsar</span>
 						</div>
 					</div>
 				</article>
 				<article class="testimonio-card">
-					<p class="testimonio-texto">“Los arcos argumentales como casos de prueba: 'Civil War' para test de integración, 'Infinity War' para E2E. Brillante diseño de dominio.”</p>
+					<p class="testimonio-texto">“Las categorías como casos de prueba: 'N-SERIES' para test de integración, 'NS-SERIES' para E2E. Brillante diseño de dominio.”</p>
 					<div class="testimonio-autor">
 						<span class="testimonio-avatar" aria-hidden="true">LM</span>
 						<div>
 							<strong>Laura M.</strong>
-							<span>QA Lead · Lectora de cómics</span>
+							<span>QA Lead · Motociclista urbana</span>
 						</div>
 					</div>
 				</article>
 				<article class="testimonio-card">
-					<p class="testimonio-texto">“El CSS Marvel Theme es una masterclass en diseño system: variables, animaciones reducidas, high contrast, print styles. Lo uso como referencia.”</p>
+					<p class="testimonio-texto">“El CSS Pulsar Theme es una masterclass en diseño system: variables, animaciones reducidas, high contrast, print styles. Lo uso como referencia.”</p>
 					<div class="testimonio-autor">
 						<span class="testimonio-avatar" aria-hidden="true">JC</span>
 						<div>
 							<strong>Jorge C.</strong>
-							<span>Frontend Architect · Cosplayer de Iron Man</span>
+							<span>Frontend Architect · Aficionado a las sport</span>
 						</div>
 					</div>
 				</article>
@@ -279,11 +279,11 @@
 		<div class="cta-final-interna">
 			<div>
 				<p class="seccion-etiqueta">Empieza ya</p>
-				<h2 id="titulo-cta">Tu catálogo Marvel no se va a construir solo</h2>
-				<p>Clona el repo, ejecuta las pruebas y explora el código. <strong th:text="${estadisticas.totalPersonajes}">18</strong> personajes, pruebas reales, cero excusas.</p>
+				<h2 id="titulo-cta">Tu catálogo Bajaj Pulsar no se va a construir solo</h2>
+				<p>Clona el repo, ejecuta las pruebas y explora el código. <strong th:text="${estadisticas.totalPersonajes}">13</strong> modelos, pruebas reales, cero excusas.</p>
 			</div>
 			<div class="cta-final-acciones">
-				<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver personajes</a>
+				<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver motos</a>
 				<a class="btn btn-fantasma btn-grande" th:href="@{/contacto}">Contactar</a>
 			</div>
 		</div>
@@ -293,8 +293,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "WebPage",
-		"name": "Inicio · Marvel Catalog",
-		"description": "Catálogo oficial de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes, equipos y estadísticas.",
+		"name": "Inicio · Pulsar Catalog",
+		"description": "Catálogo de modelos Bajaj Pulsar. Fichas detalladas, categorías, cilindrada, características y precios referenciales en Soles.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" },
 		"about": { "@id": "/#organizacion" }

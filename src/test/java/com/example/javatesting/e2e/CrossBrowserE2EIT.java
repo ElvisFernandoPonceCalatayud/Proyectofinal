@@ -35,14 +35,14 @@ class CrossBrowserE2EIT {
 		try {
 			String baseUrl = baseUrl();
 			InicioPage inicio = new InicioPage(driver, baseUrl).abrir();
-			assertTrue(inicio.tituloDocumento().contains("Marvel Catalog"));
+			assertTrue(inicio.tituloDocumento().contains("Pulsar Catalog"));
 
 			CatalogoPage catalogo = inicio.irACursos();
-			assertEquals("Personajes de Marvel", catalogo.titulo());
+			assertEquals("Modelos Bajaj Pulsar", catalogo.titulo());
 
-			PersonajeDetallePage detalle = catalogo.abrirPersonaje("spider-man");
-			assertEquals("Peter Parker / Spider-Man", detalle.titulo());
-			assertTrue(detalle.fuente().contains("Arcos argumentales"));
+			PersonajeDetallePage detalle = catalogo.abrirPersonaje("pulsar-n160-fi-2027");
+			assertEquals("Bajaj Pulsar N160 FI 2027 / N160 FI 2027", detalle.titulo());
+			assertTrue(detalle.fuente().contains("Secciones de la ficha"));
 		}
 		finally {
 			driver.quit();

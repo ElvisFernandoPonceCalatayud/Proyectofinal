@@ -13,7 +13,7 @@ import com.example.javatesting.e2e.pages.PersonajeDetallePage;
 import com.example.javatesting.e2e.pages.TareasPage;
 
 /**
- * Prueba de aceptación del proyecto final: un fan busca un personaje, lo
+ * Prueba de aceptación del proyecto final: un motero busca un modelo, lo
  * consulta, envía una sugerencia y usa el gestor de tareas.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -23,22 +23,22 @@ class ProyectoFinalE2EIT extends E2EBase {
 	void recorridoCompletoDeUnFan() {
 		try {
 			InicioPage inicio = new InicioPage(driver, baseUrl()).abrir();
-			assertTrue(inicio.tituloDocumento().contains("Marvel Catalog"));
+			assertTrue(inicio.tituloDocumento().contains("Pulsar Catalog"));
 
-			CatalogoPage catalogo = inicio.buscar("gamora");
-			assertEquals("Personajes de Marvel", catalogo.titulo());
-			assertEquals(4, catalogo.cantidadCursos());
-			assertTrue(catalogo.contieneCurso("Gamora"));
+			CatalogoPage catalogo = inicio.buscar("n160");
+			assertEquals("Modelos Bajaj Pulsar", catalogo.titulo());
+			assertEquals(3, catalogo.cantidadCursos());
+			assertTrue(catalogo.contieneCurso("N160 FI 2027"));
 
-			PersonajeDetallePage detalle = catalogo.abrirPersonaje("gamora");
-			assertEquals("Gamora Zen Whoberi Ben Titan / La mujer más letal de la galaxia", detalle.titulo());
+			PersonajeDetallePage detalle = catalogo.abrirPersonaje("pulsar-n160-fi-2027");
+			assertEquals("Bajaj Pulsar N160 FI 2027 / N160 FI 2027", detalle.titulo());
 			detalle.abrirArco(0);
 			assertTrue(detalle.arcoAbierto(0));
-			assertTrue(detalle.contenidoArco(0).contains("Zen-Whoberi"));
+			assertTrue(detalle.contenidoArco(0).contains("Foco LED delantero"));
 
 			ContactoPage contacto = new ContactoPage(driver, baseUrl()).abrir();
 			contacto.completar("Fan Final", "final@example.com",
-					"Quiero sugerir a Rocket para el catálogo.").enviar();
+					"Quiero sugerir la NS400Z para el catálogo.").enviar();
 			assertTrue(contacto.mensajeExito().contains("Mensaje enviado correctamente."));
 
 			TareasPage tareas = new TareasPage(driver, baseUrl()).abrir();

@@ -34,12 +34,12 @@ class NavegacionE2EIT extends E2EBase {
 	@Test
 	void muestraUnaPagina404Amigable() {
 		try {
-			Pagina404Page pagina = new Pagina404Page(driver, baseUrl()).abrir("/personajes/personaje-que-no-existe");
+			Pagina404Page pagina = new Pagina404Page(driver, baseUrl()).abrir("/personajes/modelo-que-no-existe");
 
-			assertEquals("Personaje no encontrado", pagina.titulo());
+			assertEquals("Moto no encontrada", pagina.titulo());
 			assertEquals("404", pagina.codigo());
 			assertTrue(pagina.ofreceVolverAlInicio());
-			assertTrue(pagina.fuente().contains("Universos y sagas"));
+			assertTrue(pagina.fuente().contains("Categorías y modelos"));
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("pagina-404");
@@ -57,9 +57,9 @@ class NavegacionE2EIT extends E2EBase {
 			ContactoPage contacto = new ContactoPage(driver, baseUrl());
 			assertEquals("Hablemos", contacto.titulo());
 
-			contacto.clickEnPie("Todos los personajes");
+			contacto.clickEnPie("Todas las motos");
 			espera.until(ExpectedConditions.urlContains("/personajes"));
-			assertEquals("Personajes de Marvel", new CatalogoPage(driver, baseUrl()).titulo());
+			assertEquals("Modelos Bajaj Pulsar", new CatalogoPage(driver, baseUrl()).titulo());
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("pie-pagina");
@@ -77,9 +77,9 @@ class NavegacionE2EIT extends E2EBase {
 			assertTrue(catalogo.menuAbierto());
 			assertEquals("true", catalogo.ariaMenu());
 
-			catalogo.clickEnMenu("Universos");
+			catalogo.clickEnMenu("Categorías");
 			espera.until(ExpectedConditions.urlContains("/ruta"));
-			assertEquals("Universos y sagas épicas", new RutaPage(driver, baseUrl()).titulo());
+			assertEquals("Categorías y líneas Pulsar", new RutaPage(driver, baseUrl()).titulo());
 		}
 		catch (RuntimeException ex) {
 			guardarDiagnostico("menu-movil");

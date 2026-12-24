@@ -1,10 +1,10 @@
 /* =========================================================
-   CodeLab — Marvel Catalog Theme
-   Estética de cómic: paneles, colores heroicos, tarjetas de personaje
+   CodeLab — Pulsar Catalog Theme
+   Estética motera: paneles, rojo Pulsar, tarjetas de modelo
    ========================================================= */
 
 :root {
-  /* Paleta Marvel — tema oscuro con fondo negro */
+  /* Paleta Pulsar — tema oscuro con acentos rojos */
   --marvel-red: #e62429;
   --marvel-red-dark: #b71c1c;
   --marvel-red-light: #ff5252;
@@ -30,7 +30,7 @@
   --marvel-gray-800: #dedee6;
   --marvel-gray-900: #f5f5f8;
 
-  /* Tipografía editorial con carácter de cómic */
+  /* Tipografía editorial con carácter motero */
   --font-display: 'Oswald', 'Bebas Neue', 'Anton', system-ui, sans-serif;
   --font-hero: 'Anton', 'Oswald', 'Bebas Neue', system-ui, sans-serif;
   --font-body: 'Inter', 'Roboto', system-ui, sans-serif;
@@ -59,7 +59,7 @@
   --radius-panel: 16px;
   --radius-full: 9999px;
 
-  /* Sombras estilo cómic */
+  /* Sombras estilo motero */
   --shadow-panel: 0 4px 0 0 #000000, 0 10px 28px rgba(0,0,0,0.55);
   --shadow-panel-hover: 0 6px 0 0 #000000, 0 18px 40px rgba(0,0,0,0.65);
   --shadow-glow-red: 0 0 20px rgba(230,36,41,0.5), 0 0 40px rgba(230,36,41,0.3);
@@ -237,7 +237,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Patrón sutil de puntos estilo cómic */
+/* Patrón sutil de puntos estilo motero */
 body::before {
   content: '';
   position: fixed;
@@ -320,7 +320,7 @@ p { margin: 0 0 var(--space-md); color: var(--marvel-gray-800); text-wrap: prett
 a { color: var(--marvel-blue-bright); text-decoration: none; transition: color var(--transition-fast); }
 a:hover { color: var(--marvel-red-bright); }
 
-/* Selección de texto estilo cómic */
+/* Selección de texto estilo motero */
 ::selection { background: var(--marvel-red); color: var(--marvel-on-color); }
 ::-moz-selection { background: var(--marvel-red); color: var(--marvel-on-color); }
 
@@ -332,7 +332,7 @@ a:hover { color: var(--marvel-red-bright); }
 }
 
 /* =========================================================
-   Botones estilo cómic
+   Botones estilo motero
    ========================================================= */
 
 .btn {
@@ -482,7 +482,7 @@ a:hover { color: var(--marvel-red-bright); }
   margin-left: var(--space-xs);
 }
 
-/* Buscador estilo cómic */
+/* Buscador estilo motero */
 .buscador {
   position: relative;
   flex: 1;
@@ -762,7 +762,7 @@ a:hover { color: var(--marvel-red-bright); }
 }
 
 /* =========================================================
-   Catálogo — Grid estilo cómic
+   Catálogo — Grid estilo motero
    ========================================================= */
 
 .catalogo { padding: var(--space-2xl) var(--space-xl); }
@@ -1245,7 +1245,7 @@ a:hover { color: var(--marvel-red-bright); }
 }
 
 /* =========================================================
-   Estado vacío estilo cómic
+   Estado vacío estilo motero
    ========================================================= */
 
 .vacio,
@@ -2801,7 +2801,7 @@ a:hover { color: var(--marvel-red-bright); }
 }
 .error-sugerencias a:hover { background: var(--marvel-blue); color: var(--marvel-on-color); box-shadow: var(--shadow-panel), var(--shadow-glow-blue); transform: translateY(-2px); }
 
-/* Pie de página estilo cómic */
+/* Pie de página estilo motero */
 .pie {
   background: linear-gradient(180deg, #0d0d12 0%, #060608 100%);
   color: var(--marvel-on-color);
@@ -2932,78 +2932,48 @@ a:hover { color: var(--marvel-red-bright); }
 .miniatura-simbionte { background: linear-gradient(135deg, #000000 0%, #263238 55%, var(--marvel-red) 100%); }
 
 /* =========================================================
-   Gradientes personalizados por personaje (18 héroes)
-   Cada gradiente usa los colores icónicos del personaje
+   Gradientes personalizados por modelo Bajaj Pulsar (13 modelos)
+   Cada gradiente evoca el carácter de la categoría y del modelo
    ========================================================= */
 
-/* Spider-Man: Rojo y azul clásico de Queens */
-.miniatura-spider-man { background: linear-gradient(135deg, #e62429 0%, #1e3a5f 50%, #0d1b2a 100%); }
+/* N160 FI 2027: Rojo Pulsar, negro y destello LED */
+.miniatura-pulsar-n160-fi-2027 { background: linear-gradient(135deg, #e62429 0%, #b71c1c 45%, #050506 100%); }
 
-/* Iron Man: Rojo y dorado de la armadura Mark */
-.miniatura-iron-man { background: linear-gradient(135deg, #e62429 0%, #c41e3a 40%, #ffd700 70%, #fff8e1 100%); }
+/* N150: Rojo equilibrado con acento dorado */
+.miniatura-pulsar-n150 { background: linear-gradient(135deg, #e62429 0%, #7f1010 50%, #ffb300 100%); }
 
-/* Capitán América: Rojo, blanco y azul patriótico */
-.miniatura-captain-america { background: linear-gradient(135deg, #e62429 0%, #ffffff 33%, #1e3a5f 66%, #0d1b2a 100%); }
+/* N125: Urbana ligera, rojo y grafito */
+.miniatura-pulsar-n125 { background: linear-gradient(135deg, #101010 0%, #37474f 55%, var(--marvel-red) 100%); }
 
-/* Thor: Azul asgardiano, dorado y relámpago */
-.miniatura-thor { background: linear-gradient(135deg, #1e3a5f 0%, #4527a0 35%, #ffd700 65%, #ff7043 100%); }
+/* NS400Z: Insignia NS, negro y rojo intenso */
+.miniatura-pulsar-ns400z { background: linear-gradient(135deg, #000000 0%, #263238 45%, #e62429 100%); }
 
-/* Hulk: Verde gamma radiactivo con brillo */
-.miniatura-hulk { background: linear-gradient(135deg, #14401a 0%, #2e7d32 40%, #4caf50 60%, #c6ff00 100%); }
+/* NS200: Clásico NS con rojo y azul metálico */
+.miniatura-pulsar-ns200 { background: linear-gradient(135deg, #e62429 0%, #1e3a5f 50%, #0d1b2a 100%); }
 
-/* Viuda Negra: Negro sigilo con acento rojo */
-.miniatura-black-widow { background: linear-gradient(135deg, #050505 0%, #1a1a2e 40%, #e62429 100%); }
+/* NS160: Deportiva ágil, rojo y acero */
+.miniatura-pulsar-ns160 { background: linear-gradient(135deg, #b71c1c 0%, #37474f 55%, #050506 100%); }
 
-/* Lobezno: Amarillo/azul clásico + marrón adamantium */
-.miniatura-wolverine { background: linear-gradient(135deg, #ffd700 0%, #e62429 30%, #1e3a5f 60%, #3d2b1f 100%); }
+/* F125: Tecnológica, azul profundo y LED */
+.miniatura-pulsar-f125 { background: linear-gradient(135deg, var(--marvel-blue-dark) 0%, var(--marvel-blue) 55%, var(--marvel-gold) 100%); }
 
-/* Doctor Extraño: Azul místico, dorado y naranja mágico */
-.miniatura-doctor-strange { background: linear-gradient(135deg, #0d1b2a 0%, #4527a0 40%, #ffd700 65%, #ff7043 100%); }
+/* 150 FI: Legado Pulsar, rojo cálido y negro */
+.miniatura-pulsar-150-fi { background: linear-gradient(135deg, #7f1010 0%, var(--marvel-red) 55%, #050506 100%); }
 
-/* Bruja Escarlata: Rojo caos y púrpura mágico */
-.miniatura-scarlet-witch { background: linear-gradient(135deg, #8e24aa 0%, #e62429 50%, #4a148c 100%); }
+/* UG150: Acabado UG, rojo, plata y dorado */
+.miniatura-pulsar-ug150 { background: linear-gradient(135deg, #050505 0%, #c0c0c0 45%, #e62429 100%); }
 
-/* Deadpool: Rojo mercenario y negro tactico */
-.miniatura-deadpool { background: linear-gradient(135deg, #e62429 0%, #b71c1c 40%, #050505 100%); }
+/* RS200: Carenada pistera, rojo y negro */
+.miniatura-pulsar-rs200 { background: linear-gradient(135deg, #e62429 0%, #b71c1c 40%, #050505 100%); }
 
-/* Capitana Marvel: Rojo, azul y dorado cósmico (binario) */
-.miniatura-captain-marvel { background: linear-gradient(135deg, #e62429 0%, #1e3a5f 45%, #ffd700 75%, #ffffff 100%); }
+/* F250: Naked moderna, azul y rojo */
+.miniatura-pulsar-f250 { background: linear-gradient(135deg, #0d1b2a 0%, #1e3a5f 45%, #e62429 100%); }
 
-/* Pantera Negra: Negro vibranium, plata y azul tecnológico */
-.miniatura-black-panther { background: linear-gradient(135deg, #050505 0%, #1a1a2e 35%, #c0c0c0 60%, #00bcd4 100%); }
+/* LS125: Low seat, carbón y acento rojo */
+.miniatura-pulsar-ls125 { background: linear-gradient(135deg, #101010 0%, #1a1a2e 40%, #e62429 100%); }
 
-/* Tormenta: Blanco plateado, azul cielo y dorado real */
-.miniatura-storm { background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 25%, #00bcd4 55%, #ffd700 100%); }
-
-/* Gamora: Verde zen-whoberi y negro asesina */
-.miniatura-gamora { background: linear-gradient(135deg, #14401a 0%, #2e7d32 45%, #050505 100%); }
-
-/* Rocket Raccoon: Marrón pelaje, naranja armadura, negro espacio */
-.miniatura-rocket-raccoon { background: linear-gradient(135deg, #8d6e63 0%, #e62429 45%, #050505 100%); }
-
-/* Groot: Marrón corteza y verde vida */
-.miniatura-groot { background: linear-gradient(135deg, #8d6e63 0%, #5d4037 40%, #2e7d32 70%, #4caf50 100%); }
-
-/* Venom: Negro simbionte, blanco dientes, rojo lengua */
-.miniatura-venom { background: linear-gradient(135deg, #050505 0%, #1a1a1a 40%, #ffffff 60%, #e62429 100%); }
-
-/* Ant-Man: Rojo hormiga, negro traje, gris tecnología Pym */
-.miniatura-ant-man { background: linear-gradient(135deg, #e62429 0%, #b71c1c 35%, #050505 60%, #808080 100%); }
-
-/* Blade: Rojo sangre, negro vampiro, plata armas */
-.miniatura-blade { background: linear-gradient(135deg, #e62429 0%, #8b0000 40%, #050505 70%, #c0c0c0 100%); }
-
-/* Black Knight: Negro ébano, dorado espada, plateado armadura */
-.miniatura-black-knight { background: linear-gradient(135deg, #050505 0%, #1a1a2e 40%, #ffd700 70%, #c0c0c0 100%); }
-
-/* Hércules: Dorado olímpico, rojo griego, blanco mármol */
-.miniatura-hercules { background: linear-gradient(135deg, #ffd700 0%, #e62429 40%, #ffffff 80%, #f5f5f5 100%); }
-
-/* Namor: Azul atlante, verde mar, dorado real */
-.miniatura-namor { background: linear-gradient(135deg, #006994 0%, #004d7a 40%, #00bcd4 60%, #ffd700 100%); }
-
-/* Sentry: Dorado solar, blanco radiante, negro vacío */
-.miniatura-sentry { background: linear-gradient(135deg, #ffd700 0%, #fff8e1 50%, #050505 100%); }
+/* Pulsar 125: Clásica urbana, rojo y gris */
+.miniatura-pulsar-125 { background: linear-gradient(135deg, #e62429 0%, #5a5a69 60%, #050506 100%); }
 
 /* =========================================================
    Logos de equipos / afiliaciones (Team Logos)
@@ -4320,7 +4290,7 @@ a:hover { color: var(--marvel-red-bright); }
    v22 — Tipografía editorial, logo Marvel y acabado metálico
    ========================================================= */
 
-/* Marca con logo oficial local de Marvel */
+/* Marca con logo local de Pulsar */
 .marca { gap: var(--space-md); }
 .marca-logo {
   display: block;

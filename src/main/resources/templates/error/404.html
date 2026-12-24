@@ -3,10 +3,10 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Personaje no encontrado · Marvel Catalog</title>
-	<meta name="description" content="El personaje que buscas no existe en el catálogo o cambió de slug. Explora los 18 personajes disponibles o busca por nombre, alias o poder.">
+	<title>Modelo no encontrado · Pulsar Catalog</title>
+	<meta name="description" content="El modelo que buscas no existe en el catálogo o cambió de slug. Explora los 13 modelos Bajaj Pulsar disponibles o busca por modelo, cilindrada o categoría.">
 	<meta name="robots" content="noindex, nofollow">
-	<meta name="author" content="Marvel Catalog">
+	<meta name="author" content="Pulsar Catalog">
 	<meta name="theme-color" content="#050506">
 	<meta name="color-scheme" content="dark">
 	<link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
@@ -21,27 +21,27 @@
 
 <main class="error-pagina" id="contenido" tabindex="-1" aria-labelledby="titulo-error">
 	<p class="error-codigo" aria-hidden="true">404</p>
-	<p class="seccion-etiqueta">Personaje no encontrado</p>
-	<h1 id="titulo-error">Personaje no encontrado</h1>
-	<p>El héroe o villano que buscas no existe en nuestra base de datos o su slug cambió. Tal vez esté en otra Tierra del Multiverso.</p>
+	<p class="seccion-etiqueta">Modelo no encontrado</p>
+	<h1 id="titulo-error">Moto no encontrada</h1>
+	<p>El modelo que buscas no existe en nuestro catálogo o su slug cambió. Tal vez esté en otra categoría Pulsar.</p>
 	<div class="error-acciones">
-		<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver todos los personajes</a>
+		<a class="btn btn-primario btn-grande" th:href="@{/personajes}">Ver todas las motos</a>
 		<a class="btn btn-fantasma btn-grande" th:href="@{/}">Volver al inicio</a>
 	</div>
 	<form class="error-busqueda" th:action="@{/personajes}" method="get" role="search">
-		<label class="sr-only" for="busqueda-error">Buscar personaje</label>
+		<label class="sr-only" for="busqueda-error">Buscar modelo</label>
 		<input id="busqueda-error" name="q" type="search" inputmode="search" enterkeyhint="search"
-			placeholder="Busca por nombre, alias, poder o universo...">
+			placeholder="Busca por modelo, cilindrada o categoría...">
 		<button class="btn btn-oscuro" type="submit">Buscar</button>
 	</form>
 	<nav class="error-sugerencias" aria-label="Sugerencias de navegación">
 		<p>Quizá busques a:</p>
-		<a th:href="@{/personajes/spider-man}">Spider-Man</a>
-		<a th:href="@{/personajes/iron-man}">Iron Man</a>
-		<a th:href="@{/personajes/captain-america}">Capitán América</a>
-		<a th:href="@{/personajes/thor}">Thor</a>
-		<a th:href="@{/personajes/hulk}">Hulk</a>
-		<a th:href="@{/personajes/wolverine}">Lobezno</a>
+		<a th:href="@{/personajes/pulsar-n160-fi-2027}">Bajaj Pulsar N160 FI 2027</a>
+		<a th:href="@{/personajes/pulsar-ns200}">Bajaj Pulsar NS200</a>
+		<a th:href="@{/personajes/pulsar-ns400z}">Bajaj Pulsar NS400Z</a>
+		<a th:href="@{/personajes/pulsar-n125}">Bajaj Pulsar N125</a>
+		<a th:href="@{/personajes/pulsar-ls125}">Bajaj Pulsar LS125</a>
+		<a th:href="@{/personajes/pulsar-rs200}">Bajaj Pulsar RS200</a>
 	</nav>
 </main>
 

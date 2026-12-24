@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Universos y sagas · Marvel Catalog', 'Explora el Multiverso Marvel: Tierra-616, Cósmico, Místico, Mutante, Tecnológico y más. Sagas épicas, eventos crossover y líneas temporales alternativas.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Categorías y líneas · Pulsar Catalog', 'Explora las categorías de Bajaj Pulsar: N-SERIES, NS-SERIES, FI / UG, SPORT y URBANAS. Modelos urbanos, sport y pisteros con fichas técnicas y precios referenciales en Soles.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -14,18 +14,18 @@
 			<nav class="migas migas-claras" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<span aria-current="page">Universos</span>
+				<span aria-current="page">Categorías</span>
 			</nav>
-			<p class="seccion-etiqueta">El Multiverso Marvel</p>
-			<h1 id="titulo-ruta">Universos y sagas épicas</h1>
+			<p class="seccion-etiqueta">Guía de categorías</p>
+			<h1 id="titulo-ruta">Categorías y líneas Pulsar</h1>
 			<p class="pagina-hero-texto">
-				Desde la Tierra-616 hasta el Lejano Futuro. Explora las continuidades, eventos crossover
-				y líneas temporales que definen la historia de Marvel.
+				De las urbanas ligeras a las pisteras de mayor cilindrada.
+				Explora las cinco categorías internas del catálogo y encuentra la Bajaj Pulsar que encaja contigo.
 			</p>
-			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del multiverso">
-				<li><strong th:text="${estadisticas.totalPersonajes}">18</strong><span>personajes catalogados</span></li>
-				<li><strong th:text="${#lists.size(servicio.universos())}">6</strong><span>universos principales</span></li>
-				<li><strong>12+</strong><span>arcos argumentales</span></li>
+			<ul class="hero-metricas pagina-metricas" aria-label="Resumen del catálogo">
+				<li><strong th:text="${estadisticas.totalPersonajes}">13</strong><span>modelos catalogados</span></li>
+				<li><strong th:text="${#lists.size(servicio.universos())}">5</strong><span>categorías principales</span></li>
+				<li><strong>125–373</strong><span>cc disponibles</span></li>
 			</ul>
 		</div>
 	</section>
@@ -34,29 +34,29 @@
 		<div class="ruta-interna">
 			<div>
 				<div class="ruta-intro">
-					<p class="seccion-etiqueta">Continuidades principales</p>
-					<h2 id="titulo-universos">Los mundos de Marvel</h2>
-					<p>Cada universo tiene su propia historia, héroes y leyes físicas. Aquí están los pilares del Multiverso.</p>
+					<p class="seccion-etiqueta">Líneas de producto</p>
+					<h2 id="titulo-universos">Las categorías de Bajaj Pulsar</h2>
+					<p>Cada categoría agrupa modelos con un enfoque de uso, cilindrada y equipamiento propio.</p>
 				</div>
-				<ol class="ruta-fases" aria-label="Universos del Multiverso Marvel">
+				<ol class="ruta-fases" aria-label="Categorías de Bajaj Pulsar">
 					<li class="fase">
 						<div class="fase-cabecera">
 							<span class="fase-numero">1</span>
 							<div>
-								<p class="seccion-etiqueta">Tierra Principal</p>
-								<h2>Marvel 616 · La continuidad principal</h2>
+								<p class="seccion-etiqueta">Diseño moderno y uso diario</p>
+								<h2>N-SERIES · Agilidad urbana</h2>
 							</div>
 						</div>
 						<p>
-							El universo original donde nacieron los Vengadores, los X-Men, los Cuatro Fantásticos
-							y la mayoría de héroes icónicos. Aquí ocurren Civil War, Secret Invasion, Dinastía de M.
+							La línea más versátil para la ciudad: entrega lineal, foco LED y diseño aerodinámico.
+							Incluye la nueva N160 FI 2027 con inyección electrónica, ABS doble canal y precio referencial de S/ 10,545.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Vengadores</span><span>X-Men</span><span>Spider-Man</span><span>Cuatro Fantásticos</span>
+							<span>N160 FI 2027</span><span>N150</span><span>N125</span><span>Foco LED</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Personajes: Spider-Man, Iron Man, Capitán América, Thor, Hulk, Viuda Negra, Lobezno, Bruja Escarlata</span>
-							<a class="curso-enlace" th:href="@{/personajes(universo='Marvel 616')}">Explorar 616 →</a>
+							<span class="fase-duracion">Modelos: Bajaj Pulsar N160 FI 2027, N150, N125</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='N-SERIES')}">Explorar N-SERIES →</a>
 						</div>
 					</li>
 
@@ -64,20 +64,20 @@
 						<div class="fase-cabecera">
 							<span class="fase-numero">2</span>
 							<div>
-								<p class="seccion-etiqueta">Más allá de la Tierra</p>
-								<h2>Cósmico · Guardianes, Inhumanos, Entidades</h2>
+								<p class="seccion-etiqueta">Naked deportivas</p>
+								<h2>NS-SERIES · Potencia y carácter</h2>
 							</div>
 						</div>
 						<p>
-							El lado espacial de Marvel: Imperios Kree/Skrull/Shi'ar, Nova Corps, Guardianes de la Galaxia,
-							Entidades Abstractas (Eternidad, Infinidad, Muerte, Oblivión) y el Tribunal Viviente.
+							El ADN deportivo de Pulsar: chasis ágil, triple disco y motores de 160 a 373 cc.
+							Aquí están la NS200 y la NS400Z, la más potente de la gama.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Guardianes</span><span>Inhumanos</span><span>Nova Corps</span><span>Entidades Abstractas</span>
+							<span>NS400Z</span><span>NS200</span><span>NS160</span><span>Triple disco</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Personajes: Gamora, Rocket, Groot, Silver Surfer, Thanos, Adam Warlock</span>
-							<a class="curso-enlace" th:href="@{/personajes(universo='Cosmico')}">Explorar Cósmico →</a>
+							<span class="fase-duracion">Modelos: Bajaj Pulsar NS400Z, NS200, NS160</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='NS-SERIES')}">Explorar NS-SERIES →</a>
 						</div>
 					</li>
 
@@ -85,20 +85,20 @@
 						<div class="fase-cabecera">
 							<span class="fase-numero">3</span>
 							<div>
-								<p class="seccion-etiqueta">Homo Superior</p>
-								<h2>Mutante · Krakoa, X-Men, La Patrulla-X</h2>
+								<p class="seccion-etiqueta">Inyección y equipamiento</p>
+								<h2>FI / UG · Tecnología Pulsar</h2>
 							</div>
 						</div>
 						<p>
-							La nación mutante de Krakoa, la resurrección por Los Cinco, el Consejo Silencioso,
-							la era de Krakoa y la caída. Magneto, Xavier, Apocalipsis, Fénix Oscura.
+							Versiones con inyección electrónica FI y acabados UG (Ultimate Gear):
+							tablero digital, foco LED y el clásico equilibrio de la Pulsar 150.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Krakoa</span><span>X-Men</span><span>Consejo Silencioso</span><span>Fénix</span>
+							<span>F125</span><span>150 FI</span><span>UG150</span><span>Inyección FI</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Personajes: Tormenta, Lobezno, Magneto, Cíclope, Jean Grey, Emma Frost</span>
-							<a class="curso-enlace" th:href="@{/personajes(universo='Mutante')}">Explorar Mutante →</a>
+							<span class="fase-duracion">Modelos: Bajaj Pulsar F125, 150 FI, UG150</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='FI / UG')}">Explorar FI / UG →</a>
 						</div>
 					</li>
 
@@ -106,20 +106,20 @@
 						<div class="fase-cabecera">
 							<span class="fase-numero">4</span>
 							<div>
-								<p class="seccion-etiqueta">Mística y artes ocultas</p>
-								<h2>Místico · Kamar-Taj, Hechiceros, Entidades</h2>
+								<p class="seccion-etiqueta">Carenado y circuito</p>
+								<h2>SPORT · Espíritu pistero</h2>
 							</div>
 						</div>
 						<p>
-							El dominio de las artes místicas: Kamar-Taj, el Ojo de Agamotto, la Dimensión Oscura,
-							Entidades (Dormammu, Shuma-Gorath), el Sanctum Sanctorum y el Hechicero Supremo.
+							Motos con aerodinámica cuidada y entrega deportiva: la RS200 carenada
+							y la F250 de diseño flotante con suspensión invertida.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Kamar-Taj</span><span>Ojo de Agamotto</span><span>Dimensión Oscura</span><span>Entidades Místicas</span>
+							<span>RS200</span><span>F250</span><span>Carenado</span><span>Suspensión invertida</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Personajes: Doctor Extraño, Wong, Barón Mordo, Clea, Anciano</span>
-							<a class="curso-enlace" th:href="@{/personajes(universo='Mistico')}">Explorar Místico →</a>
+							<span class="fase-duracion">Modelos: Bajaj Pulsar RS200, F250</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='SPORT')}">Explorar SPORT →</a>
 						</div>
 					</li>
 
@@ -127,34 +127,34 @@
 						<div class="fase-cabecera">
 							<span class="fase-numero">5</span>
 							<div>
-								<p class="seccion-etiqueta">Líneas alternativas</p>
-								<h2>What If... y Tierras alternativas</h2>
+								<p class="seccion-etiqueta">Comodidad y economía</p>
+								<h2>URBANAS · Practicidad 125 cc</h2>
 							</div>
 						</div>
 						<p>
-							Realidades divergentes: Tierra-1610 (Ultimate), Tierra-199999 (MCU), Tierra-2149 (Marvel Zombies),
-							Tierra-807128 (Old Man Logan). El Multiverso es infinito.
+							Pensadas para el tráfico diario, con peso contenido y bajo consumo.
+							La LS125 destaca por su asiento bajo y manejo amable, junto a la Pulsar 125 clásica.
 						</p>
 						<div class="curso-temas fase-temas">
-							<span>Ultimate</span><span>MCU</span><span>Zombies</span><span>Old Man Logan</span>
+							<span>LS125</span><span>Pulsar 125</span><span>Asiento bajo</span><span>Bajo consumo</span>
 						</div>
 						<div class="fase-pie">
-							<span class="fase-duracion">Explora variaciones de tus héroes favoritos</span>
-							<a class="curso-enlace" th:href="@{/personajes}">Ver todos los personajes →</a>
+							<span class="fase-duracion">Modelos: Bajaj Pulsar LS125, Pulsar 125</span>
+							<a class="curso-enlace" th:href="@{/personajes(universo='URBANAS')}">Explorar URBANAS →</a>
 						</div>
 					</li>
 				</ol>
 			</div>
 
 			<aside class="ruta-cta" aria-labelledby="titulo-cta-ruta">
-				<p class="seccion-etiqueta">Eventos crossover</p>
-				<h2 id="titulo-cta-ruta">Sagas que lo cambiaron todo</h2>
-				<p>Secret Wars, Infinity Gauntlet, Civil War, Dinastía de M, Guerra de los Reinos, Empyre.</p>
-				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/personajes}">Explorar personajes</a>
-				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Sugerir saga</a>
+				<p class="seccion-etiqueta">Comparativa rápida</p>
+				<h2 id="titulo-cta-ruta">Elige según tu uso</h2>
+				<p>¿Tráfico diario? N-SERIES o URBANAS. ¿Buscas potencia naked? NS-SERIES. ¿Estilo sport y pista? SPORT.</p>
+				<a class="btn btn-primario btn-grande btn-bloque" th:href="@{/personajes}">Explorar motos</a>
+				<a class="btn btn-fantasma btn-grande btn-bloque" th:href="@{/contacto}">Sugerir modelo</a>
 				<div class="ruta-cta-nota">
-					<strong>Lectura recomendada</strong>
-					<p>Empieza por 'Infinity Gauntlet' (1991) para entender el Cósmico, luego 'Civil War' (2006) para 616.</p>
+					<strong>Recomendación</strong>
+					<p>Empieza por la N160 FI 2027 (S/ 10,545) si quieres equilibrio entre diseño, tecnología y consumo urbano.</p>
 				</div>
 			</aside>
 		</div>
@@ -163,24 +163,24 @@
 	<section class="ruta-resultados" aria-labelledby="titulo-resultados-ruta">
 		<div class="ruta-resultados-interna">
 			<div>
-				<p class="seccion-etiqueta">Para coleccionistas y lectores</p>
-				<h2 id="titulo-resultados-ruta">Cómo navegar el Multiverso</h2>
+				<p class="seccion-etiqueta">Para elegir con criterio</p>
+				<h2 id="titulo-resultados-ruta">Cómo navegar el catálogo</h2>
 			</div>
 			<div class="ruta-resultados-grid">
 				<div class="resultado-item">
-					<span aria-hidden="true">📚</span>
-					<strong>Orden de lectura</strong>
-					<p>Guías por evento, personaje y universo para no perderte.</p>
+					<span aria-hidden="true">🏍️</span>
+					<strong>Filtra por categoría</strong>
+					<p>Usa TODOS, N-SERIES, NS-SERIES, FI / UG, SPORT o URBANAS.</p>
 				</div>
 				<div class="resultado-item">
-					<span aria-hidden="true">🔗</span>
-					<strong>Conexiones</strong>
-					<p>Cómo cada arco afecta a otros universos y personajes.</p>
+					<span aria-hidden="true">⌕</span>
+					<strong>Busca por cilindrada</strong>
+					<p>Escribe 125, 160, 200, 250 o 373 para comparar modelos.</p>
 				</div>
 				<div class="resultado-item">
-					<span aria-hidden="true">🎬</span>
-					<strong>Adaptaciones MCU</strong>
-					<p>Diferencias entre cómics y películas para cada saga.</p>
+					<span aria-hidden="true">💲</span>
+					<strong>Precios referenciales</strong>
+					<p>Cada ficha incluye un precio en Soles fácilmente editable en el archivo de datos.</p>
 				</div>
 			</div>
 		</div>
@@ -190,8 +190,8 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "WebPage",
-		"name": "Universos y sagas · Marvel Catalog",
-		"description": "Explora el Multiverso Marvel: Tierra-616, Cósmico, Místico, Mutante, Tecnológico y más. Sagas épicas y eventos crossover.",
+		"name": "Categorías y líneas · Pulsar Catalog",
+		"description": "Explora las categorías de Bajaj Pulsar: N-SERIES, NS-SERIES, FI / UG, SPORT y URBANAS.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" }
 	}
@@ -200,15 +200,14 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "ItemList",
-		"name": "Universos del Multiverso Marvel",
-		"numberOfItems": 6,
+		"name": "Categorías de Bajaj Pulsar",
+		"numberOfItems": 5,
 		"itemListElement": [
-			{ "@type": "ListItem", "position": 1, "name": "Marvel 616 · Continuidad Principal" },
-			{ "@type": "ListItem", "position": 2, "name": "Cósmico · Guardianes y Entidades" },
-			{ "@type": "ListItem", "position": 3, "name": "Mutante · Krakoa y X-Men" },
-			{ "@type": "ListItem", "position": 4, "name": "Tecnológico y Místico · Stark, Wakanda, Kamar-Taj" },
-			{ "@type": "ListItem", "position": 5, "name": "What If... y Tierras Alternativas" },
-			{ "@type": "ListItem", "position": 6, "name": "Eventos Crossover · Secret Wars, Infinity Gauntlet, Civil War" }
+			{ "@type": "ListItem", "position": 1, "name": "N-SERIES · Agilidad urbana" },
+			{ "@type": "ListItem", "position": 2, "name": "NS-SERIES · Potencia y carácter" },
+			{ "@type": "ListItem", "position": 3, "name": "FI / UG · Tecnología Pulsar" },
+			{ "@type": "ListItem", "position": 4, "name": "SPORT · Espíritu pistero" },
+			{ "@type": "ListItem", "position": 5, "name": "URBANAS · Practicidad 125 cc" }
 		]
 	}
 	</script>

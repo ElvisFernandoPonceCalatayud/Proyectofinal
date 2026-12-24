@@ -3,7 +3,7 @@ package com.example.javatesting.e2e.pages;
 import org.openqa.selenium.WebDriver;
 
 /**
- * Página institucional de la academia.
+ * Página institucional del proyecto.
  */
 public class AcercaPage extends PaginaBase {
 

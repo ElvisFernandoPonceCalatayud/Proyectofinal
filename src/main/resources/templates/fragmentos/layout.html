@@ -3,13 +3,13 @@
 <head th:fragment="head(titulo, descripcion)">
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title th:text="${titulo}">Marvel Catalog</title>
+	<title th:text="${titulo}">Pulsar Catalog</title>
 	<meta name="description" th:content="${descripcion}">
-	<meta name="author" content="Marvel Catalog">
+	<meta name="author" content="Pulsar Catalog">
 	<meta name="robots" content="index, follow">
 	<meta name="theme-color" content="#050506">
 	<meta name="color-scheme" content="dark">
-	<meta property="og:site_name" content="Marvel Catalog">
+	<meta property="og:site_name" content="Pulsar Catalog">
 	<meta property="og:title" th:content="${titulo}">
 	<meta property="og:description" th:content="${descripcion}">
 	<meta property="og:type" content="website">
@@ -31,13 +31,13 @@
 			{
 				"@type": "Organization",
 				"@id": "/#organizacion",
-				"name": "Marvel Catalog",
+				"name": "Pulsar Catalog",
 				"url": "/",
-				"description": "Catálogo oficial de personajes del Universo Marvel con fichas detalladas, arcos argumentales y estadísticas.",
+				"description": "Catálogo de modelos Bajaj Pulsar con fichas detalladas, categorías, cilindrada y precios referenciales en Soles.",
 				"sameAs": [ "https://github.com/miguelgom0509-byte/java-testing" ],
 				"contactPoint": {
 					"@type": "ContactPoint",
-					"email": "hola@marvelcatalog.dev",
+					"email": "hola@pulsarcatalog.dev",
 					"contactType": "customer support",
 					"availableLanguage": "es"
 				}
@@ -45,7 +45,7 @@
 			{
 				"@type": "WebSite",
 				"@id": "/#sitio",
-				"name": "Marvel Catalog",
+				"name": "Pulsar Catalog",
 				"url": "/",
 				"inLanguage": "es",
 				"publisher": { "@id": "/#organizacion" }
@@ -58,24 +58,24 @@
 
 <header th:fragment="cabecera(seccion)" class="cabecera">
 	<div class="cabecera-interna">
-		<a class="marca" th:href="@{/}" aria-label="Marvel Catalog, inicio">
-			<img class="marca-logo" th:src="@{/img/marvel-logo.svg}" alt="" width="89" height="36">
-			<span class="marca-texto">Catalog</span>
-			<span class="marca-version" aria-hidden="true">v22</span>
+		<a class="marca" th:href="@{/}" aria-label="Pulsar Catalog, inicio">
+			<img class="marca-logo" th:src="@{/img/marvel-logo.svg}" alt="Pulsar" width="89" height="36">
+			<span class="marca-texto">PULSAR CATALOG</span>
+			<span class="marca-version" aria-hidden="true">v1</span>
 		</a>
 
 		<form class="buscador" role="search" method="get" th:action="@{/personajes}">
 			<span class="buscador-icono" aria-hidden="true">⌕</span>
 			<input id="buscador-global" name="q" type="search" inputmode="search" enterkeyhint="search" th:value="${busqueda}"
-				placeholder="Buscar héroe o alias..." aria-label="Buscar personajes de Marvel">
+				placeholder="Buscar modelo, cilindrada o categoría..." aria-label="Buscar modelos Bajaj Pulsar">
 			<button class="buscador-btn" type="submit">Buscar</button>
 		</form>
 
 		<nav class="nav-principal" id="nav-principal" aria-label="Navegación principal">
 			<a id="nav-personajes" th:href="@{/personajes}" th:classappend="${seccion == 'personajes'} ? 'activo'"
-				th:attr="aria-current=${seccion == 'personajes' ? 'page' : null}">Personajes</a>
+				th:attr="aria-current=${seccion == 'personajes' ? 'page' : null}">Motos</a>
 			<a id="nav-ruta" th:href="@{/ruta}" th:classappend="${seccion == 'ruta'} ? 'activo'"
-				th:attr="aria-current=${seccion == 'ruta' ? 'page' : null}">Universos</a>
+				th:attr="aria-current=${seccion == 'ruta' ? 'page' : null}">Categorías</a>
 			<a id="nav-proyecto" th:href="@{/} + '#proyecto'">Proyecto</a>
 			<a id="nav-contacto" th:href="@{/contacto}" th:classappend="${seccion == 'contacto'} ? 'activo'"
 				th:attr="aria-current=${seccion == 'contacto' ? 'page' : null}">Contacto</a>
@@ -101,44 +101,45 @@
 	<div class="pie-interna">
 		<div class="pie-columna pie-presentacion">
 			<div class="pie-marca">
-				<img class="marca-logo" th:src="@{/img/marvel-logo.svg}" alt="Marvel" width="84" height="34">
-				<span class="pie-marca-texto">Catalog</span>
+				<img class="marca-logo" th:src="@{/img/marvel-logo.svg}" alt="Pulsar" width="84" height="34">
+				<span class="pie-marca-texto">PULSAR CATALOG</span>
 			</div>
-			<p>El catálogo definitivo de personajes del Universo Marvel. Fichas detalladas, arcos argumentales, poderes y estadísticas oficiales.</p>
+			<p>El catálogo de modelos Bajaj Pulsar: fichas técnicas, categorías, cilindrada y precios referenciales en Soles.</p>
 			<a class="pie-enlace-destacado" href="https://github.com/miguelgom0509-byte/java-testing"
 				target="_blank" rel="noopener noreferrer"
 				aria-label="Ver el proyecto en GitHub (se abre en una pestaña nueva)">Ver el proyecto en GitHub →</a>
 		</div>
 
-		<nav class="pie-columna" aria-label="Personajes">
-			<h2>Personajes</h2>
-			<a th:href="@{/personajes}">Todos los personajes</a>
-			<a th:href="@{/personajes(universo='Marvel 616')}">Marvel 616</a>
-			<a th:href="@{/personajes(universo='Cosmico')}">Cósmicos</a>
-			<a th:href="@{/personajes(universo='Mutante')}">Mutantes</a>
-			<a th:href="@{/personajes(universo='Mistico')}">Místicos</a>
+		<nav class="pie-columna" aria-label="Motos">
+			<h2>Motos</h2>
+			<a th:href="@{/personajes}">Todas las motos</a>
+			<a th:href="@{/personajes(universo='N-SERIES')}">N-SERIES</a>
+			<a th:href="@{/personajes(universo='NS-SERIES')}">NS-SERIES</a>
+			<a th:href="@{/personajes(universo='FI / UG')}">FI / UG</a>
+			<a th:href="@{/personajes(universo='SPORT')}">SPORT</a>
+			<a th:href="@{/personajes(universo='URBANAS')}">URBANAS</a>
 		</nav>
 
 		<nav class="pie-columna" aria-label="Explorar">
 			<h2>Explorar</h2>
-			<a th:href="@{/ruta}">Universos y sagas</a>
+			<a th:href="@{/ruta}">Categorías y modelos</a>
 			<a th:href="@{/} + '#proyecto'">Proyecto técnico</a>
-			<a th:href="@{/acerca}">Sobre Marvel Catalog</a>
+			<a th:href="@{/acerca}">Sobre Pulsar Catalog</a>
 			<a th:href="@{/contacto}">Contacto</a>
 		</nav>
 
 		<div class="pie-columna">
 			<h2>Contacto</h2>
-			<p class="pie-dato">¿Sugerencias, correcciones o nuevos personajes? Escríbenos.</p>
-			<a class="pie-enlace-destacado" href="mailto:hola@marvelcatalog.dev">hola@marvelcatalog.dev</a>
+			<p class="pie-dato">¿Sugerencias, correcciones o nuevos modelos? Escríbenos.</p>
+			<a class="pie-enlace-destacado" href="mailto:hola@pulsarcatalog.dev">hola@pulsarcatalog.dev</a>
 			<p class="pie-dato">Lunes a viernes · 9:00–18:00</p>
 		</div>
 	</div>
 
 	<div class="pie-legal">
-		<p>© 2026 Marvel Catalog. Proyecto educativo Java Testing. Personajes © Marvel Entertainment, LLC.</p>
-		<p>Datos con fines educativos y de demostración.</p>
-		<p class="pie-diseno">Diseño v22 · Tema Marvel Catalog metálico</p>
+		<p>© 2026 Pulsar Catalog. Proyecto educativo Java Testing. Bajaj Pulsar es marca de Bajaj Auto Ltd.</p>
+		<p>Precios referenciales en Soles, sujetos a cambio sin previo aviso. Fines educativos y de demostración.</p>
+		<p class="pie-diseno">Diseño v1 · Tema Pulsar Catalog metálico</p>
 	</div>
 </footer>
 

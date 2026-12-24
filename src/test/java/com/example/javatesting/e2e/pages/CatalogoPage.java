@@ -5,7 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
- * Catálogo de personajes: búsqueda por texto, filtros por universo y apertura de una ficha.
+ * Catálogo de motos: búsqueda por texto, filtros por categoría y apertura de una ficha.
  */
 public class CatalogoPage extends PaginaBase {
 
@@ -29,7 +29,7 @@ public class CatalogoPage extends PaginaBase {
 	public CatalogoPage filtrarPorUniverso(String universo) {
 		click(By.xpath("//nav[contains(@class,'filtros')]//a[normalize-space()='" + universo + "']"));
 		espera.until(ExpectedConditions.urlContains("universo=" + universo.replace(" ", "%20")));
-		espera.until(ExpectedConditions.textToBePresentInElementLocated(FILTRO_ACTIVO, "Universo: " + universo));
+		espera.until(ExpectedConditions.textToBePresentInElementLocated(FILTRO_ACTIVO, "Categoría: " + universo));
 		esperarConteoEstable();
 		return this;
 	}

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head('Contacto · Marvel Catalog', 'Contacta con Marvel Catalog para sugerir personajes, reportar errores en fichas, proponer arcos argumentales o colaborar con el catálogo.')}"></head>
+<head th:replace="~{fragmentos/layout :: head('Contacto · Pulsar Catalog', 'Contacta con Pulsar Catalog para sugerir modelos Bajaj Pulsar, reportar errores en fichas, corregir precios referenciales o colaborar con el catálogo.')}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -19,7 +19,7 @@
 			<p class="seccion-etiqueta">Contacto</p>
 			<h1 id="titulo-contacto">Hablemos</h1>
 			<p class="pagina-hero-texto">
-				¿Falta tu personaje favorito? ¿Encontraste un error en una ficha? ¿Quieres proponer un arco argumental?
+				¿Falta tu modelo Bajaj Pulsar favorito? ¿Encontraste un precio o dato incorrecto? ¿Quieres proponer una mejora?
 				Escríbenos y lo revisamos.
 			</p>
 			<ul class="hero-metricas pagina-metricas" aria-label="Compromisos de respuesta">
@@ -35,7 +35,7 @@
 			<div class="contacto-principal">
 				<p class="seccion-etiqueta">Escríbenos</p>
 				<h2 id="titulo-formulario">Envíanos un mensaje</h2>
-				<p class="contacto-intro" id="contacto-intro">Sugiere personajes, corrige datos, propone arcos o colabora con el catálogo. Cada mensaje lo revisa un fan.</p>
+				<p class="contacto-intro" id="contacto-intro">Sugiere modelos, corrige datos o precios en Soles, propone categorías o colabora con el catálogo. Cada mensaje lo revisa un fan.</p>
 
 				<div class="alerta exito" id="mensaje-exito" role="status"
 					th:if="${exito}" th:text="${exito}"></div>
@@ -72,7 +72,7 @@
 						</div>
 						<textarea id="mensaje" name="mensaje" rows="7" maxlength="1000" required aria-required="true"
 							aria-describedby="ayuda-mensaje contador-mensaje"
-							placeholder="¿Qué personaje falta? ¿Qué error encontraste? ¿Qué arco propones? Cuéntanos."
+							placeholder="¿Qué modelo falta? ¿Qué dato o precio encontraste incorrecto? Cuéntanos."
 							th:text="${mensaje}"></textarea>
 					</div>
 
@@ -91,7 +91,7 @@
 					<ul class="contacto-datos">
 						<li>
 							<span aria-hidden="true">✉️</span>
-							<a href="mailto:hola@marvelcatalog.dev">hola@marvelcatalog.dev</a>
+							<a href="mailto:hola@pulsarcatalog.dev">hola@pulsarcatalog.dev</a>
 						</li>
 						<li>
 							<span aria-hidden="true">🕘</span>
@@ -108,24 +108,24 @@
 					<h3>Preguntas frecuentes</h3>
 					<div class="faq" role="group" aria-label="Preguntas frecuentes">
 						<details>
-							<summary>¿Puedo sugerir un personaje que falte?</summary>
-							<p>¡Por supuesto! El catálogo crece con la comunidad. Indica nombre, alias, poderes y arco principal.</p>
+							<summary>¿Puedo sugerir un modelo que falte?</summary>
+							<p>¡Por supuesto! El catálogo crece con la comunidad. Indica modelo, categoría, cilindrada y precio referencial.</p>
 						</details>
 						<details>
 							<summary>¿Cómo reporto un error en una ficha?</summary>
-							<p>Indica el slug del personaje (ej. spider-man), el campo incorrecto y la fuente canónica (cómic, número, página).</p>
+							<p>Indica el slug del modelo (ej. pulsar-n160-fi-2027), el campo incorrecto y la fuente de referencia.</p>
 						</details>
 						<details>
-							<summary>¿Añadís personajes de MCU o solo cómics?</summary>
-							<p>El catálogo base es Marvel 616 (cómics). Las variantes MCU se documentan en la ficha como 'Adaptación MCU'.</p>
+							<summary>¿Los precios son oficiales?</summary>
+							<p>Son precios referenciales en Soles para el mercado peruano, editables en PersonajeService.java y sujetos a cambio sin previo aviso.</p>
 						</details>
 					</div>
 				</div>
 
 				<div class="lateral-card lateral-oscura">
 					<p class="lateral-etiqueta">¿Prefieres explorar?</p>
-					<p>Consulta el catálogo completo y descubre los 18 personajes ya disponibles.</p>
-					<a class="btn btn-claro btn-bloque" th:href="@{/personajes}">Ver personajes</a>
+					<p>Consulta el catálogo completo y descubre los 13 modelos ya disponibles.</p>
+					<a class="btn btn-claro btn-bloque" th:href="@{/personajes}">Ver motos</a>
 				</div>
 			</aside>
 		</div>
@@ -138,18 +138,18 @@
 		"mainEntity": [
 			{
 				"@type": "Question",
-				"name": "¿Puedo sugerir un personaje que falte?",
-				"acceptedAnswer": { "@type": "Answer", "text": "¡Por supuesto! El catálogo crece con la comunidad. Indica nombre, alias, poderes y arco principal." }
+				"name": "¿Puedo sugerir un modelo que falte?",
+				"acceptedAnswer": { "@type": "Answer", "text": "¡Por supuesto! El catálogo crece con la comunidad. Indica modelo, categoría, cilindrada y precio referencial." }
 			},
 			{
 				"@type": "Question",
 				"name": "¿Cómo reporto un error en una ficha?",
-				"acceptedAnswer": { "@type": "Answer", "text": "Indica el slug del personaje (ej. spider-man), el campo incorrecto y la fuente canónica (cómic, número, página)." }
+				"acceptedAnswer": { "@type": "Answer", "text": "Indica el slug del modelo (ej. pulsar-n160-fi-2027), el campo incorrecto y la fuente de referencia." }
 			},
 			{
 				"@type": "Question",
-				"name": "¿Añadís personajes de MCU o solo cómics?",
-				"acceptedAnswer": { "@type": "Answer", "text": "El catálogo base es Marvel 616 (cómics). Las variantes MCU se documentan en la ficha como 'Adaptación MCU'." }
+				"name": "¿Los precios son oficiales?",
+				"acceptedAnswer": { "@type": "Answer", "text": "Son precios referenciales en Soles para el mercado peruano, editables en PersonajeService.java y sujetos a cambio sin previo aviso." }
 			}
 		]
 	}
@@ -158,16 +158,16 @@
 	{
 		"@context": "https://schema.org",
 		"@type": "ContactPage",
-		"name": "Contacto · Marvel Catalog",
-		"description": "Contacta con Marvel Catalog para sugerir personajes, reportar errores en fichas, proponer arcos argumentales o colaborar.",
+		"name": "Contacto · Pulsar Catalog",
+		"description": "Contacta con Pulsar Catalog para sugerir modelos Bajaj Pulsar, reportar errores en fichas, corregir precios o colaborar.",
 		"inLanguage": "es",
 		"isPartOf": { "@id": "/#sitio" },
 		"mainEntity": {
 			"@type": "Organization",
-			"name": "Marvel Catalog",
+			"name": "Pulsar Catalog",
 			"contactPoint": {
 				"@type": "ContactPoint",
-				"email": "hola@marvelcatalog.dev",
+				"email": "hola@pulsarcatalog.dev",
 				"contactType": "customer support",
 				"availableLanguage": "es"
 			}

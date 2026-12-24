@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragmentos/layout :: head(${personaje.nombre} + ' / ' + ${personaje.alias} + ' · Marvel Catalog', ${personaje.descripcion})}"></head>
+<head th:replace="~{fragmentos/layout :: head(${personaje.nombre} + ' / ' + ${personaje.alias} + ' · Pulsar Catalog', ${personaje.descripcion})}"></head>
 <body>
 
 <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
@@ -14,14 +14,14 @@
 			<nav class="migas" aria-label="Ruta de navegación">
 				<a th:href="@{/}">Inicio</a>
 				<span aria-hidden="true">/</span>
-				<a th:href="@{/personajes}">Personajes</a>
+				<a th:href="@{/personajes}">Motos</a>
 				<span aria-hidden="true">/</span>
-				<span aria-current="page" th:text="${personaje.nombre} + ' / ' + ${personaje.alias}">Personaje</span>
+				<span aria-current="page" th:text="${personaje.nombre} + ' / ' + ${personaje.alias}">Bajaj Pulsar</span>
 			</nav>
 
 			<div class="detalle-cabecera">
 				<div class="detalle-icono" th:classappend="|miniatura-${personaje.estilo} miniatura-${personaje.slug}|">
-					<span class="detalle-icono-inicial" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">S</span>
+					<span class="detalle-icono-inicial" aria-hidden="true" th:text="${#strings.substring(personaje.alias, 0, 1)}">N</span>
 					<img class="detalle-icono-img" th:src="${personaje.imagenUrl}"
 						th:alt="|Ilustración de ${personaje.alias} (${personaje.nombre})|"
 						width="400" height="560" decoding="async" fetchpriority="high"
@@ -29,33 +29,33 @@
 				</div>
 				<div class="detalle-texto">
 					<div class="detalle-badges">
-						<span class="detalle-badge" th:text="${personaje.universo}">Universo</span>
+						<span class="detalle-badge" th:text="${personaje.universo}">Categoría</span>
 						<span class="detalle-badge detalle-badge-suave" th:if="${!#strings.isEmpty(personaje.rareza)}"
-							th:text="${personaje.rareza}">Legendario</span>
-						<span class="detalle-actualizado" th:text="|Actualizado: ${personaje.actualizado}|">Actualizado en noviembre 2026</span>
+							th:text="${personaje.rareza}">NUEVO 2027</span>
+						<span class="detalle-actualizado" th:text="|Actualizado: ${personaje.actualizado}|">Actualizado en diciembre 2026</span>
 					</div>
-					<h1 id="titulo-personaje" th:text="${personaje.nombre} + ' / ' + ${personaje.alias}">Personaje</h1>
-					<p class="detalle-subtitulo" th:text="${personaje.descripcion}">Subtítulo del personaje.</p>
-					<p class="detalle-descripcion" th:text="${personaje.biografia}">Biografía del personaje.</p>
+					<h1 id="titulo-personaje" th:text="${personaje.nombre} + ' / ' + ${personaje.alias}">Bajaj Pulsar</h1>
+					<p class="detalle-subtitulo" th:text="${personaje.descripcion}">Descripción del modelo.</p>
+					<p class="detalle-descripcion" th:text="${personaje.biografia}">Precio referencial y ficha técnica.</p>
 					<div class="detalle-meta">
 						<div class="curso-rating">
 							<span class="estrellas" aria-hidden="true">★★★★★</span>
 							<strong th:text="${#numbers.formatDecimal(personaje.popularidad, 1, 1)}">9.5</strong>
-							<span th:text="|(${personaje.apariciones} apariciones)|">(1000 apariciones)</span>
+							<span th:text="|(${personaje.apariciones} cc)|">(165 cc)</span>
 						</div>
 						<span class="detalle-separador" aria-hidden="true">·</span>
-						<span th:text="|Universo: ${personaje.universo}|">Marvel 616</span>
+						<span th:text="|Categoría: ${personaje.universo}|">Categoría: N-SERIES</span>
 						<span class="detalle-separador" aria-hidden="true">·</span>
-						<span th:text="|Año debut: ${personaje.anioDebut}|">1962</span>
+						<span th:text="|Año modelo: ${personaje.anioDebut}|">2027</span>
 						<span class="detalle-separador" aria-hidden="true">·</span>
-						<span th:text="|${personaje.arcosCount()} arcos · ${personaje.totalCapitulos()} capítulos|">4 arcos · 16 capítulos</span>
+						<span th:text="|${personaje.arcosCount()} secciones · ${personaje.totalCapitulos()} puntos clave|">3 secciones · 8 puntos clave</span>
 					</div>
 					<div class="curso-temas detalle-temas">
-						<span th:each="poder : ${personaje.poderes}" th:text="${poder}">Poder</span>
+						<span th:each="poder : ${personaje.poderes}" th:text="${poder}">Característica</span>
 					</div>
 					<div class="detalle-acciones">
 						<button class="btn btn-fantasma btn-grande" id="btn-compartir" type="button"
-							aria-describedby="estado-compartir">Compartir personaje</button>
+							aria-describedby="estado-compartir">Compartir modelo</button>
 						<p class="sr-only" id="estado-compartir" role="status" aria-live="polite"></p>
 					</div>
 				</div>
@@ -63,72 +63,72 @@
 		</div>
 	</section>
 
-	<section class="detalle-cuerpo" aria-label="Información del personaje">
+	<section class="detalle-cuerpo" aria-label="Información del modelo">
 		<div class="detalle-grid">
 			<div class="detalle-contenido">
 				<section aria-labelledby="titulo-poderes">
-					<p class="seccion-etiqueta">Poderes y habilidades</p>
-					<h2 id="titulo-poderes">Poderes principales</h2>
+					<p class="seccion-etiqueta">Equipamiento y diseño</p>
+					<h2 id="titulo-poderes">Características principales</h2>
 					<ul class="checklist checklist-doble">
-						<li th:each="poder : ${personaje.poderes}" th:text="${poder}">Poder</li>
+						<li th:each="poder : ${personaje.poderes}" th:text="${poder}">Característica</li>
 					</ul>
 				</section>
 
 				<section class="detalle-incluye" aria-labelledby="titulo-habilidades">
-					<p class="seccion-etiqueta">Habilidades destacadas</p>
-					<h2 id="titulo-habilidades">Habilidades y talentos</h2>
+					<p class="seccion-etiqueta">Prestaciones</p>
+					<h2 id="titulo-habilidades">Habilidades destacadas</h2>
 					<div class="incluye-grid">
 						<div class="incluye-item" th:each="habilidad : ${personaje.habilidades}">
 							<span aria-hidden="true">⚡</span>
-							<div><strong th:text="${habilidad}">Habilidad</strong><span>Nivel experto</span></div>
+							<div><strong th:text="${habilidad}">Prestación</strong><span>Uso urbano y carretera</span></div>
 						</div>
 					</div>
 				</section>
 
 				<section aria-labelledby="titulo-equipos">
-					<p class="seccion-etiqueta">Equipos y afiliaciones</p>
-					<h2 id="titulo-equipos">Equipos principales</h2>
-					<div class="equipos-lista" role="list" aria-label="Equipos del personaje">
+					<p class="seccion-etiqueta">Categorías y líneas</p>
+					<h2 id="titulo-equipos">Categorías principales</h2>
+					<div class="equipos-lista" role="list" aria-label="Categorías del modelo">
 						<span th:each="equipo : ${personaje.equipos}" class="equipo-item" role="listitem">
-							<span class="equipo-logo" th:attr="title=${equipo}" role="img" th:aria-label="|Logo de ${equipo}|">
-								<img th:src="@{/img/teams/{slug}(slug=${#strings.toLowerCase(#strings.replace(equipo, ' ', '-'))} + '.png')}" th:alt="|Logo de ${equipo}|" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-								<span class="equipo-fallback" style="display:none;" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">AVG</span>
+							<span class="equipo-logo" th:attr="title=${equipo}" role="img" th:aria-label="|Insignia de ${equipo}|">
+								<img th:src="@{/img/teams/{slug}(slug=${#strings.toLowerCase(#strings.replace(equipo, ' ', '-'))} + '.png')}" th:alt="|Insignia de ${equipo}|" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+								<span class="equipo-fallback" style="display:none;" th:text="${#strings.substring(equipo, 0, 3).toUpperCase()}">N-S</span>
 							</span>
-							<span th:text="${equipo}">Equipo</span>
+							<span th:text="${equipo}">Categoría</span>
 						</span>
 					</div>
 				</section>
 
 				<section aria-labelledby="titulo-aliados">
-					<p class="seccion-etiqueta">Aliados clave</p>
-					<h2 id="titulo-aliados">Aliados y conexiones</h2>
+					<p class="seccion-etiqueta">Comparables</p>
+					<h2 id="titulo-aliados">Modelos relacionados</h2>
 					<ul class="checklist checklist-doble">
-						<li th:each="aliado : ${personaje.aliados}" th:text="${aliado}">Aliado</li>
+						<li th:each="aliado : ${personaje.aliados}" th:text="${aliado}">Modelo</li>
 					</ul>
 				</section>
 
 				<section aria-labelledby="titulo-arcos">
 					<div class="temario-cabecera">
 						<div>
-							<p class="seccion-etiqueta">Historia y arcos</p>
-							<h2 id="titulo-arcos">Arcos argumentales principales</h2>
+							<p class="seccion-etiqueta">Ficha técnica y precio</p>
+							<h2 id="titulo-arcos">Secciones de la ficha</h2>
 						</div>
-						<p class="temario-resumen" th:text="|${personaje.arcosCount()} arcos · ${personaje.totalCapitulos()} capítulos|">4 arcos · 16 capítulos</p>
+						<p class="temario-resumen" th:text="|${personaje.arcosCount()} secciones · ${personaje.totalCapitulos()} puntos clave|">3 secciones · 8 puntos clave</p>
 					</div>
 					<div class="modulos">
 						<details class="modulo" th:each="arco, estado : ${personaje.arcos}" th:open="${estado.index == 0}">
 							<summary class="modulo-cabecera">
 								<span class="modulo-numero" th:text="${estado.count}">1</span>
 								<span class="modulo-titulo">
-									<strong th:text="${arco.titulo}">Arco</strong>
-									<span th:text="${arco.descripcion}">Descripción del arco</span>
+									<strong th:text="${arco.titulo}">Sección</strong>
+									<span th:text="${arco.descripcion}">Descripción de la sección</span>
 								</span>
-								<span class="modulo-meta" th:text="|${arco.duracionMin} min · ${arco.capitulos} capítulos|">95 min · 4 cap.</span>
+								<span class="modulo-meta" th:text="|${arco.duracionMin} cc · ${arco.capitulos} puntos|">165 cc · 3 puntos</span>
 							</summary>
 							<ul class="lecciones">
 								<li th:each="evento : ${arco.eventosClave}">
 									<span class="leccion-icono" aria-hidden="true">▷</span>
-									<span th:text="${evento}">Evento clave</span>
+									<span th:text="${evento}">Detalle clave</span>
 								</li>
 							</ul>
 						</details>
@@ -137,53 +137,53 @@
 
 				<section class="detalle-dos-columnas" aria-labelledby="titulo-creador">
 					<div>
-						<p class="seccion-etiqueta">Creador</p>
-						<h2 id="titulo-creador">Creado por</h2>
+						<p class="seccion-etiqueta">Fabricante</p>
+						<h2 id="titulo-creador">Fabricado por</h2>
 						<ul class="checklist">
-							<li th:text="${personaje.creador}">Stan Lee, Jack Kirby</li>
+							<li th:text="${personaje.creador}">Bajaj Auto</li>
 						</ul>
 					</div>
 					<div>
-						<p class="seccion-etiqueta">Rol en las historias</p>
-						<h2 id="titulo-rol">Rol principal</h2>
+						<p class="seccion-etiqueta">Perfil de uso</p>
+						<h2 id="titulo-rol">Enfoque principal</h2>
 						<ul class="checklist checklist-personas">
-							<li th:text="${personaje.rol}">Vengador / Líder</li>
+							<li th:text="${personaje.rol}">Urbana · Deportiva ligera</li>
 						</ul>
 					</div>
 				</section>
 			</div>
 
-			<aside class="detalle-inscripcion" aria-label="Datos del personaje">
-				<p class="inscripcion-etiqueta">Estadísticas de combate</p>
+			<aside class="detalle-inscripcion" aria-label="Datos del modelo">
+				<p class="inscripcion-etiqueta">Ficha rápida</p>
 				<div class="inscripcion-datos">
 					<div>
 						<strong th:text="${#numbers.formatDecimal(personaje.popularidad, 1, 1)}">9.5</strong>
-						<span>Popularidad</span>
+						<span>Valoración</span>
 					</div>
 					<div>
-						<strong th:text="${personaje.apariciones}">1000</strong>
-						<span>Apariciones</span>
+						<strong th:text="${personaje.apariciones}">165</strong>
+						<span>Cilindrada (cc)</span>
 					</div>
 					<div>
-						<strong th:text="${personaje.anioDebut}">1962</strong>
-						<span>Año debut</span>
+						<strong th:text="${personaje.anioDebut}">2027</strong>
+						<span>Año modelo</span>
 					</div>
 				</div>
 				<div class="inscripcion-datos">
 					<div>
-						<strong th:text="${personaje.arcosCount()}">4</strong>
-						<span>Arcos</span>
+						<strong th:text="${personaje.arcosCount()}">3</strong>
+						<span>Secciones</span>
 					</div>
 					<div>
-						<strong th:text="${personaje.totalCapitulos()}">16</strong>
-						<span>Capítulos</span>
+						<strong th:text="${personaje.totalCapitulos()}">8</strong>
+						<span>Puntos clave</span>
 					</div>
 					<div>
-						<strong th:text="${personaje.universo}">616</strong>
-						<span>Universo</span>
+						<strong th:text="${personaje.universo}">N-SERIES</strong>
+						<span>Categoría</span>
 					</div>
 				</div>
-				<p class="inscripcion-nota">Datos canónicos Marvel 616 · Actualizado 2026</p>
+				<p class="inscripcion-nota">Precios referenciales en Soles · Editable en PersonajeService.java · Actualizado 2026</p>
 			</aside>
 		</div>
 	</section>
@@ -192,8 +192,8 @@
 		<div class="relacionados-interna">
 			<div class="seccion-cabecera">
 				<div>
-					<p class="seccion-etiqueta">Más personajes</p>
-					<h2 id="titulo-relacionados">Relacionados y aliados</h2>
+					<p class="seccion-etiqueta">Más motos</p>
+					<h2 id="titulo-relacionados">Modelos relacionados</h2>
 				</div>
 				<a class="enlace-ver" th:href="@{/personajes}">Ver catálogo completo →</a>
 			</div>
@@ -208,23 +208,26 @@
 	<script type="application/ld+json" th:inline="javascript">
 	{
 		"@context": "https://schema.org",
-		"@type": "Person",
-		"name": /*[[${personaje.nombre}]]*/ "Peter Parker",
-		"alternateName": /*[[${personaje.alias}]]*/ "Spider-Man",
-		"description": /*[[${personaje.descripcion}]]*/ "El trepamuros de Queens...",
+		"@type": "Product",
+		"name": /*[[${personaje.nombre}]]*/ "Bajaj Pulsar N160 FI 2027",
+		"alternateName": /*[[${personaje.alias}]]*/ "N160 FI",
+		"description": /*[[${personaje.descripcion}]]*/ "Diseño aerodinámico, foco LED y enfoque urbano.",
 		"inLanguage": "es",
-		"creator": {
+		"brand": {
+			"@type": "Brand",
+			"name": "Bajaj Pulsar"
+		},
+		"manufacturer": {
 			"@type": "Organization",
-			"name": "Marvel Entertainment, LLC"
+			"name": "Bajaj Auto"
 		},
 		"sourceOrganization": {
 			"@type": "Organization",
-			"name": "Marvel Catalog",
+			"name": "Pulsar Catalog",
 			"url": "/"
 		},
-		"knowsAbout": /*[[${personaje.poderes}]]*/ ["Sentido arácnido", "Fuerza"],
-		"affiliation": /*[[${personaje.equipos}]]*/ ["Vengadores", "Fantastic Four"],
-		"knows": /*[[${personaje.aliados}]]*/ ["Iron Man", "Capitán América"]
+		"category": /*[[${personaje.universo}]]*/ "N-SERIES",
+		"additionalProperty": /*[[${personaje.poderes}]]*/ ["Motor 165 cc FI", "Foco LED", "Diseño aerodinámico"]
 	}
 	</script>
 	<script type="application/ld+json" th:inline="javascript">
@@ -241,14 +244,14 @@
 			{
 				"@type": "ListItem",
 				"position": 2,
-				"name": "Personajes",
+				"name": "Motos",
 				"item": /*[[@{/personajes}]]*/ "/personajes"
 			},
 			{
 				"@type": "ListItem",
 				"position": 3,
-				"name": /*[[${personaje.nombre} + ' / ' + ${personaje.alias}]]*/ "Personaje",
-				"item": /*[[@{/personajes/{slug}(slug=${personaje.slug})}]]*/ "/personajes/personaje"
+				"name": /*[[${personaje.nombre} + ' / ' + ${personaje.alias}]]*/ "Bajaj Pulsar",
+				"item": /*[[@{/personajes/{slug}(slug=${personaje.slug})}]]*/ "/personajes/pulsar-n160-fi-2027"
 			}
 		]
 	}

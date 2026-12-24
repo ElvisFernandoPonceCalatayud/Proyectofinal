@@ -16,61 +16,62 @@ class PersonajeServiceTest {
 	private final PersonajeService service = new PersonajeService();
 
 	@Test
-	void listaDieciochoPersonajes() {
-		assertEquals(34, service.listar().size());
+	void listaTreceModelos() {
+		assertEquals(13, service.listar().size());
 	}
 
 	@Test
-	void buscaUnPersonajePorSuSlug() {
-		Personaje personaje = service.buscarPorSlug("spider-man");
+	void buscaUnModeloPorSuSlug() {
+		Personaje personaje = service.buscarPorSlug("pulsar-n160-fi-2027");
 
-		assertEquals("Peter Parker", personaje.nombre());
-		assertEquals("Spider-Man", personaje.alias());
-		assertEquals("Marvel 616", personaje.universo());
-		assertEquals("Stan Lee, Steve Ditko", personaje.creador());
+		assertEquals("Bajaj Pulsar N160 FI 2027", personaje.nombre());
+		assertEquals("N160 FI 2027", personaje.alias());
+		assertEquals("N-SERIES", personaje.universo());
+		assertEquals("Bajaj Auto", personaje.creador());
+		assertTrue(personaje.biografia().contains("S/ 10,545"));
 	}
 
 	@Test
 	void fallaAlBuscarUnSlugInexistente() {
-		assertThrows(PersonajeNoEncontradoException.class, () -> service.buscarPorSlug("personaje-fantasma"));
+		assertThrows(PersonajeNoEncontradoException.class, () -> service.buscarPorSlug("modelo-fantasma"));
 	}
 
 	@Test
-	void filtraPorUniversoSinImportarMayusculasNiEspacios() {
-		List<Personaje> personajes = service.listarPorUniverso("  marvel 616 ");
+	void filtraPorCategoriaSinImportarMayusculasNiEspacios() {
+		List<Personaje> personajes = service.listarPorUniverso("  n-series ");
 
-		assertEquals(20, personajes.size());
-		assertTrue(personajes.stream().allMatch(p -> p.universo().equals("Marvel 616")));
+		assertEquals(3, personajes.size());
+		assertTrue(personajes.stream().allMatch(p -> p.universo().equals("N-SERIES")));
 	}
 
 	@Test
-	void devuelveTodosLosPersonajesCuandoElUniversoEstaVacio() {
-		assertEquals(34, service.listarPorUniverso(null).size());
-		assertEquals(34, service.listarPorUniverso("   ").size());
+	void devuelveTodosLosModelosCuandoLaCategoriaEstaVacia() {
+		assertEquals(13, service.listarPorUniverso(null).size());
+		assertEquals(13, service.listarPorUniverso("   ").size());
 	}
 
 	@Test
-	void devuelveUnaListaVaciaParaUnUniversoDesconocido() {
+	void devuelveUnaListaVaciaParaUnaCategoriaDesconocida() {
 		assertTrue(service.listarPorUniverso("Desconocido").isEmpty());
 	}
 
 	@Test
-	void listaLosUniversosSinRepetir() {
+	void listaLasCategoriasSinRepetir() {
 		List<String> universos = service.universos();
 		assertEquals(5, universos.size());
-		assertTrue(universos.contains("Marvel 616"));
-		assertTrue(universos.contains("Mutante"));
-		assertTrue(universos.contains("Cosmico"));
-		assertTrue(universos.contains("Simbionte"));
-		assertTrue(universos.contains("Mistico"));
+		assertTrue(universos.contains("N-SERIES"));
+		assertTrue(universos.contains("NS-SERIES"));
+		assertTrue(universos.contains("FI / UG"));
+		assertTrue(universos.contains("SPORT"));
+		assertTrue(universos.contains("URBANAS"));
 	}
 
 	@Test
-	void devuelveTresPersonajesDestacados() {
+	void devuelveTresModelosDestacados() {
 		List<Personaje> destacados = service.destacados();
 
 		assertEquals(3, destacados.size());
-		assertEquals("spider-man", destacados.get(0).slug());
+		assertEquals("pulsar-n160-fi-2027", destacados.get(0).slug());
 	}
 
 	@Test
@@ -81,7 +82,7 @@ class PersonajeServiceTest {
 	}
 
 	@Test
-	void todosLosPersonajesTienenPoderesHabilidadesYArco() {
+	void todosLosModelosTienenCaracteristicasPrestacionesYCategorias() {
 		assertTrue(service.listar()
 			.stream()
 			.allMatch(p -> !p.poderes().isEmpty() && !p.habilidades().isEmpty()
@@ -90,36 +91,39 @@ class PersonajeServiceTest {
 	}
 
 	@Test
-	void buscaPorNombreAliasYPoderSinImportarAcentosNiMayusculas() {
-		List<Personaje> personajes = service.buscar(null, "ARACNIDO");
+	void buscaPorCaracteristicasSinImportarAcentosNiMayusculas() {
+		List<Personaje> personajes = service.buscar(null, "AERODINAMICO");
 
 		assertFalse(personajes.isEmpty());
-		assertTrue(personajes.stream().anyMatch(p -> p.slug().equals("spider-man")));
+		assertTrue(personajes.stream().anyMatch(p -> p.slug().equals("pulsar-n160-fi-2027")));
 	}
 
 	@Test
-	void buscaPorCreadorYEquipo() {
-		// "stan lee" no está en el contenido buscable (creador no está en contenido())
-		assertEquals(0, service.buscar(null, "stan lee").size());
-		// "vengadores" está en equipos/afiliacion de muchos personajes (33)
-		assertEquals(33, service.buscar(null, "vengadores").size());
-		// "guardianes" está en equipos de varios personajes cósmicos
-		assertEquals(13, service.buscar(null, "guardianes").size());
+	void buscaPorCategoriaYCilindrada() {
+		// "actualizado" no está en el contenido buscable
+		assertEquals(0, service.buscar(null, "actualizado").size());
+		// "bajaj pulsar" está en equipos de todos los modelos
+		assertEquals(13, service.buscar(null, "bajaj pulsar").size());
+		// "n-series" está en la categoría/equipos de los modelos N-SERIES
+		assertEquals(3, service.buscar(null, "n-series").size());
+		// "373" coincide con la cilindrada de la NS400Z
+		assertEquals(1, service.buscar(null, "373").size());
 	}
 
 	@Test
-	void combinaUniversoYTextoDeBusqueda() {
-		List<Personaje> personajes = service.buscar("Marvel 616", "stark");
+	void combinaCategoriaYTextoDeBusqueda() {
+		// NS400Z coincide por alias y NS200 la menciona como aliada
+		List<Personaje> personajes = service.buscar("NS-SERIES", "400");
 
-		assertEquals(3, personajes.size());
-		assertTrue(personajes.stream().allMatch(p -> p.universo().equals("Marvel 616")));
+		assertEquals(2, personajes.size());
+		assertTrue(personajes.stream().allMatch(p -> p.universo().equals("NS-SERIES")));
 	}
 
 	@Test
 	void calculaLasEstadisticasDelCatalogo() {
 		Estadisticas estadisticas = service.estadisticas();
 
-		assertEquals(34, estadisticas.totalPersonajes());
+		assertEquals(13, estadisticas.totalPersonajes());
 		assertEquals(service.listar().stream().mapToInt(Personaje::apariciones).sum(), estadisticas.totalApariciones());
 		assertTrue(estadisticas.popularidadMedia() >= 9.0 && estadisticas.popularidadMedia() <= 10.0);
 	}
